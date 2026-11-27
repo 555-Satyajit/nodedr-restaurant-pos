@@ -9,7 +9,7 @@ import { subscribeDisplay, type DisplayState } from "@/lib/customer-display";
 import { useI18n } from "@/lib/i18n/context";
 import { LOCALE_TAGS } from "@/lib/i18n/locales";
 import { formatCurrency } from "@/lib/format";
-import { useBranch } from "@/hooks/use-branch";
+import { BranchProvider, useBranch } from "@/hooks/use-branch";
 import { useDisplaySettings } from "@/hooks/use-settings";
 
 interface View {
@@ -40,7 +40,7 @@ export default function CustomerDisplayPage() {
 
 function Router() {
   const t = useSearchParams().get("t");
-  return t ? <ServerDisplay token={t} /> : <LocalDisplay />;
+  return t ? <ServerDisplay token={t} /> : <BranchProvider><LocalDisplay /></BranchProvider>;
 }
 
 // ---- the live order, payment and thank-you pictures (shared) --------------------------------------
