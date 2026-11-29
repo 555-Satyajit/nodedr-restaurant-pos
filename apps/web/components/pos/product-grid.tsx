@@ -2,7 +2,7 @@
 
 import { useStaffFormat } from "@/hooks/use-staff-format";
 import { useI18n } from "@/lib/i18n/context";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { PauseBadge } from "@/components/menu/pause-badge";
 import { Input } from "@/components/ui/input";
 import { QueryError } from "@/components/ui/query-error";

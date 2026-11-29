@@ -55,7 +55,6 @@ function PosPageInner() {
   const { data: settings } = useDisplaySettings(branchId);
   const pauseLabels = useMenuPauseLabels(allItems, settings?.restaurant.timezone);
   const taxMode = settings?.branch.taxMode ?? "INCLUSIVE";
-  const ticketMode = settings?.branch.ticketMode ?? "KDS";
   const { note, clear: clearNote, toast } = useNoteToast();
   const floorsQuery = useFloors(branchId);
   const floors = floorsQuery.data;
@@ -177,7 +176,6 @@ function PosPageInner() {
   // Keyboard-wedge barcode scanner: it types the code as a fast burst + Enter. Listen anywhere on the page except
   // inside a text field (the search box handles its own Enter), look the code up across all categories and add it.
   const scanRef = useRef({ buf: { text: "", last: 0 } as ScanBuffer, items: allItems, select: handleSelect, toast });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     scanRef.current.items = allItems;
     scanRef.current.select = handleSelect;
@@ -346,7 +344,6 @@ function PosPageInner() {
     setCartOpen(false);
     // The sent cart is gone; other tables' unsent drafts stay.
     setLines([]);
-    setDrafts({});
     setSelectedBillId(null);
     setTableIdRaw("");
     setActiveCustomer(null);
@@ -493,7 +490,6 @@ function PosPageInner() {
                 onScheduledForChange={setScheduledFor}
                 branchId={branchId}
                 taxMode={taxMode}
-                ticketMode={ticketMode}
               />
             )}
           </Card>

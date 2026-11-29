@@ -3596,5 +3596,20 @@
   "✅ **Action Approved & Persisted to Database**\n\n{message}": "✅ **Azione approvata e salvata nel database**\n\n{message}",
   "❌ **Action Cancelled**\n\nNo changes were applied to your restaurant records. System remains in current state.": "❌ **Azione annullata**\n\nI dati del ristorante sono rimasti invariati. Il sistema mantiene lo stato attuale.",
   "You can permanently delete finished bills that have no payment history, refund history or VERI*FACTU invoice. Every selected bill must qualify. The Audit Log records each deletion. Enter your admin password to confirm.": "Puoi eliminare definitivamente i conti chiusi privi di pagamenti, rimborsi o fatture VERI*FACTU. Ogni conto selezionato deve soddisfare tutte queste condizioni. Ogni eliminazione viene annotata nel registro di audit. Inserisci la password di amministratore per confermare.",
-  "To correct this paid bill, issue a refund from the Dashboard. Bills with payment or refund history stay on record.": "Per correggere questo conto pagato, emetti un rimborso dal pannello di controllo. I conti con pagamenti o rimborsi restano registrati."
+  "To correct this paid bill, issue a refund from the Dashboard. Bills with payment or refund history stay on record.": "Per correggere questo conto pagato, emetti un rimborso dal pannello di controllo. I conti con pagamenti o rimborsi restano registrati.",
+  "Accept reservation for {name}": "Accetta la prenotazione di {name}",
+  "Combo components for {name}": "Componenti del combo {name}",
+  "Delete category {name}": "Elimina la categoria {name}",
+  "Delete customer {name}": "Elimina il cliente {name}",
+  "Delete item {name}": "Elimina l’articolo {name}",
+  "Delete table {name}": "Elimina il tavolo {name}",
+  "Edit category {name}": "Modifica la categoria {name}",
+  "Edit customer {name}": "Modifica il cliente {name}",
+  "Edit item {name}": "Modifica l’articolo {name}",
+  "Edit table {name}": "Modifica il tavolo {name}",
+  "More options": "Altre opzioni",
+  "Refresh printer status": "Aggiorna lo stato della stampante",
+  "Reject reservation for {name}": "Rifiuta la prenotazione di {name}",
+  "Show production cost": "Mostra il costo di produzione",
+  "View cart · 1 item": "Vedi carrello · 1 articolo"
 }
