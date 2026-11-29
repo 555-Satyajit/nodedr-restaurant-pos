@@ -13,7 +13,7 @@ Everything below says what was actually run. Nothing was pushed or deployed.
 | Backend unit tests (jest) | 710 passed, 13 skipped (env-gated), 6.5 s |
 | Web unit tests (node:test) | 110 passed, 0 failed |
 | Backend eslint | no errors, 22.6 s, 3.0 GB peak |
-| e2e suites (need PostgreSQL) | NOT run in this pass |
+| e2e suites, PostgreSQL 18 throwaway server, every `*_E2E` flag on | first run 565 passed, 17 failed (3 suites); after the fix below 582 passed, 13 skipped, 0 failed, 63 suites |
 | Web build, mobile tests, load tests, Lighthouse | NOT run in this pass |
 
 ## Bug hunt: what was read and what was found
@@ -24,8 +24,19 @@ I read the refund, cancel/withdraw and sign-up paths. No new confirmed defect wa
   window cannot be produced by any path I found, so this is a question, not a finding.
 - `withdrawOrder()` flips status with a conditional `updateMany` (open, no payments), so cancel racing checkout is refused.
 - Sign-up is closed after first run (d49cda3), which also covers the one fork idea about closing registration.
-Not yet reviewed in this pass: gateway webhook duplicate handling, inventory deduction under simultaneous checkouts,
-offline sync batch limits. These need the e2e database to verify rather than reading alone.
+Not yet reviewed beyond the existing passing e2e suites: gateway webhook duplicate handling, inventory deduction under
+simultaneous checkouts, offline sync batch limits.
+
+## Confirmed defect fixed: foreign-key blocks on PostgreSQL 18
+
+Reproduced with the e2e suites against PostgreSQL 18: deleting an order that has a payment or refund, and deleting a staff
+account with history, returned HTTP 500 instead of the intended 409 / 400. PostgreSQL 18 reports an `ON DELETE RESTRICT`
+block as SQLSTATE 23001; earlier versions use 23503, which Prisma maps to P2003. Prisma does not map 23001, so the three
+`P2003` checks never matched. Shipped Docker, CasaOS, .deb and MSIX installs pin PostgreSQL 16, so no shipped install was
+affected; a self-hoster pointing `DATABASE_URL` at PostgreSQL 18 would have been. Fix: `common/foreign-key-error.ts`
+(`foreignKeyViolation`, unit-tested for both shapes) used by order deletion and staff deletion, and by the constraint tests.
+The remaining `sync-offline` failures in the first run were my own test setup (a unix-socket `DATABASE_URL` broke a
+`prisma migrate deploy` subprocess); on TCP they pass.
 
 ## Fork evaluation
 
@@ -61,8 +72,8 @@ concurrent worker. Neither condition has been observed. No C. No prototype was b
 
 ## Remaining work, in priority order
 
-1. Run the e2e suites against PostgreSQL and review webhook duplicate handling and simultaneous-checkout stock deduction.
-   Done when each has a regression test that fails on a deliberately broken version.
+1. Review webhook duplicate handling and simultaneous-checkout stock deduction (e2e suites for both exist and pass; the
+   question is whether they fail on a deliberately broken version).
 2. Profile sync batch import and CSV import with a representative 50k-row file.
 3. Decide on the Greek myDATA fork as its own feature PR.
 4. Cold-cache build and typecheck timings (the figures above are incremental).

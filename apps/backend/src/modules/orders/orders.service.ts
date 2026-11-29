@@ -6,6 +6,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
+import { foreignKeyViolation } from '../../common/foreign-key-error';
 import { Prisma } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import { websiteBlockedItemsWhere } from './website-orderable';
@@ -929,14 +930,14 @@ export class OrdersService {
         // A fiscal rejection below rolls back this entire batch as well.
         await tx.order.deleteMany({ where: { id: { in: ids }, branchId } });
       } catch (error) {
+        const fk = foreignKeyViolation(error);
         if (
-          error instanceof Prisma.PrismaClientKnownRequestError &&
-          error.code === 'P2003' &&
+          fk &&
           [
             'payments_orderId_fkey',
             'refunds_orderId_fkey',
             'gateway_order_history',
-          ].includes(String(error.meta?.constraint))
+          ].includes(fk.constraint)
         ) {
           throw new ConflictException(
             'Orders with payment or refund history cannot be deleted. Refund or void the transaction as appropriate, or review pending gateway activity.',
