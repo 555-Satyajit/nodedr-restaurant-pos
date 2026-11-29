@@ -76,4 +76,5 @@ concurrent worker. Neither condition has been observed. No C. No prototype was b
    question is whether they fail on a deliberately broken version).
 2. Profile sync batch import and CSV import with a representative 50k-row file.
 3. Decide on the Greek myDATA fork as its own feature PR.
-4. Cold-cache build and typecheck timings (the figures above are incremental).
+4. ~~Cold-cache typecheck timings~~ measured with `tsconfig.tsbuildinfo` removed: backend 2.7 s / 892 MB, web 10.5 s / 972 MB.
+   Other build caches may still have helped, so treat these as warm-ish, not a true cold CI figure.
