@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { round2 } from '../../common/money';
 import {
   BadRequestException,
@@ -125,6 +126,97 @@ export class ReportsService {
     return REPORT_CATALOG.filter((r) => canViewReport(permissions, r.key));
   }
 
+  /**
+   * Per-day sales. Grouped in PostgreSQL so the work is one row per day, not one row per order: a busy branch over
+   * a five-year range used to pull hundreds of thousands of orders into Node and sum them on the event loop.
+   * Every zone conversion is explicit: "billedAt" is a zone-less UTC timestamp, so neither the comparison nor the
+   * day bucketing may depend on the PostgreSQL session time zone (host-local on a deb or Windows install).
+   * Falls back to the in-process path if PostgreSQL rejects the zone name (Intl accepts a few spellings it does not).
+   */
+  private async salesDailyRows(
+    branchId: string,
+    range: { gte: Date; lt: Date },
+    tz: string,
+  ): Promise<CsvValue[][]> {
+    try {
+      const rows = await this.prisma.$queryRaw<
+        {
+          d: string;
+          n: number;
+          sales: Prisma.Decimal;
+          tax: Prisma.Decimal;
+          disc: Prisma.Decimal;
+          tips: Prisma.Decimal;
+        }[]
+      >`
+        SELECT to_char((("billedAt" AT TIME ZONE 'UTC') AT TIME ZONE ${tz})::date, 'YYYY-MM-DD') AS d,
+               count(*)::int AS n,
+               sum("totalAmount" - "tipAmount") AS sales,
+               sum("taxAmount") AS tax,
+               sum("discountAmount") AS disc,
+               sum("tipAmount") AS tips
+        FROM orders
+        WHERE "branchId" = ${branchId} AND status = 'PAID'
+          AND "billedAt" >= (${range.gte}::timestamptz AT TIME ZONE 'UTC')
+          AND "billedAt" < (${range.lt}::timestamptz AT TIME ZONE 'UTC')
+        GROUP BY 1
+        ORDER BY 1
+      `;
+      return rows.map((r) => [
+        r.d,
+        Number(r.n),
+        round2(Number(r.sales)),
+        round2(Number(r.tax)),
+        round2(Number(r.disc)),
+        round2(Number(r.tips)),
+      ]);
+    } catch (e) {
+      if (!(e instanceof Prisma.PrismaClientKnownRequestError)) throw e;
+      return this.salesDailyRowsInProcess(branchId, range, tz);
+    }
+  }
+
+  private async salesDailyRowsInProcess(
+    branchId: string,
+    range: { gte: Date; lt: Date },
+    tz: string,
+  ): Promise<CsvValue[][]> {
+    const orders = await this.prisma.order.findMany({
+      where: { branchId, status: 'PAID', billedAt: range },
+      select: {
+        billedAt: true,
+        totalAmount: true,
+        tipAmount: true,
+        taxAmount: true,
+        discountAmount: true,
+      },
+    });
+    const byDay = new Map<
+      string,
+      { n: number; sales: number; tax: number; disc: number; tips: number }
+    >();
+    for (const o of orders) {
+      const d = localDate(o.billedAt!, tz);
+      const row = byDay.get(d) ?? { n: 0, sales: 0, tax: 0, disc: 0, tips: 0 };
+      row.n++;
+      row.sales += Number(o.totalAmount) - Number(o.tipAmount);
+      row.tax += Number(o.taxAmount);
+      row.disc += Number(o.discountAmount);
+      row.tips += Number(o.tipAmount);
+      byDay.set(d, row);
+    }
+    return [...byDay.entries()]
+      .sort()
+      .map(([d, r]) => [
+        d,
+        r.n,
+        round2(r.sales),
+        round2(r.tax),
+        round2(r.disc),
+        round2(r.tips),
+      ]);
+  }
+
   async run(
     key: string,
     branchId: string,
@@ -161,46 +253,7 @@ export class ReportsService {
 
     switch (key) {
       case 'sales-daily': {
-        const orders = await this.prisma.order.findMany({
-          where: { branchId, status: 'PAID', billedAt: range },
-          select: {
-            billedAt: true,
-            totalAmount: true,
-            tipAmount: true,
-            taxAmount: true,
-            discountAmount: true,
-          },
-        });
-        const byDay = new Map<
-          string,
-          { n: number; sales: number; tax: number; disc: number; tips: number }
-        >();
-        for (const o of orders) {
-          const d = localDate(o.billedAt!, tz);
-          const row = byDay.get(d) ?? {
-            n: 0,
-            sales: 0,
-            tax: 0,
-            disc: 0,
-            tips: 0,
-          };
-          row.n++;
-          row.sales += Number(o.totalAmount) - Number(o.tipAmount);
-          row.tax += Number(o.taxAmount);
-          row.disc += Number(o.discountAmount);
-          row.tips += Number(o.tipAmount);
-          byDay.set(d, row);
-        }
-        const dailyRows = [...byDay.entries()]
-          .sort()
-          .map(([d, r]) => [
-            d,
-            r.n,
-            round2(r.sales),
-            round2(r.tax),
-            round2(r.disc),
-            round2(r.tips),
-          ]);
+        const dailyRows = await this.salesDailyRows(branchId, range, tz);
         return out(
           [
             'Date',

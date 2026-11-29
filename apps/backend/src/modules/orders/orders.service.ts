@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
+import { websiteBlockedItemsWhere } from './website-orderable';
 import {
   canTransitionKot,
   KOT_STARTED_STATUSES,
@@ -143,11 +144,7 @@ export class OrdersService {
     menuItemIds: string[],
   ) {
     const hidden = await this.prisma.menuItem.findMany({
-      where: {
-        id: { in: menuItemIds },
-        branchId,
-        category: { showOnWebsite: false },
-      },
+      where: websiteBlockedItemsWhere(branchId, menuItemIds),
       select: { name: true },
     });
     if (hidden.length > 0) {
