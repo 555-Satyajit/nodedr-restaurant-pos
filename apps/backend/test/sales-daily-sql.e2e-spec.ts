@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access -- private-method access and raw rows in a test */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-return -- private-method access and raw rows in a test */
 // The per-day sales report is grouped in PostgreSQL. It must give exactly the rows the in-process fallback gives,
 // for orders either side of local midnight, in zones with and without DST, whatever the database session zone is.
 // Opt-in:
