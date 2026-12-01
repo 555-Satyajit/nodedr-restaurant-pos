@@ -24,6 +24,8 @@ dine-in, takeaway, delivery and kitchen operations.
 
 Developed by [NodeDR Infotech Private Limited](https://www.nodedr.com/)
 
+**Powered by [SendLayer](https://sendlayer.com/).**
+
 **[Try OrderRestro](https://orderrestro.nodedr.com/)** · **[Case study](https://www.raktimranjit.com/projects/orderrestro)** · **[Maintainer: Raktim Ranjit](https://www.raktimranjit.com/)**
 
 <p align="center">
