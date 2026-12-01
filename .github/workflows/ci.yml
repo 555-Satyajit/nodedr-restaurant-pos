@@ -46,9 +46,12 @@ jobs:
         run: |
           pnpm exec prisma generate
           pnpm exec prisma migrate deploy
-          # First-run setup (setup token, one-owner race) can only be proven on an empty database,
-          # so it runs here, before the seed creates the demo restaurant.
-          FIRST_RUN_E2E=1 JWT_SECRET="$(openssl rand -hex 32)" pnpm exec jest --config ./test/jest-e2e.json --runInBand --testTimeout=60000 auth-first-run
+          # First-run setup (setup token, one-owner race) can only be proven on an EMPTY database, so it
+          # runs against its own scratch database; the seeded `orr` database below keeps the demo restaurant
+          # as the server's first (instance-operator) restaurant.
+          export FIRST_RUN_DATABASE_URL=postgresql://postgres:ci@localhost:5432/orr_first_run
+          DATABASE_URL="$FIRST_RUN_DATABASE_URL" pnpm exec prisma migrate deploy
+          DATABASE_URL="$FIRST_RUN_DATABASE_URL" FIRST_RUN_E2E=1 JWT_SECRET="$(openssl rand -hex 32)" pnpm exec jest --config ./test/jest-e2e.json --runInBand --testTimeout=60000 auth-first-run
           pnpm exec prisma db seed
       - name: Typecheck
         run: pnpm -r --if-present typecheck
