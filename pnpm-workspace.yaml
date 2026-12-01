@@ -3,6 +3,9 @@ packages:
   - "packages/*"
 overrides:
   lodash: ^4.18.1
+  # GHSA-ghv9-86vm-4v8m (critical) and GHSA-v775-f652-7rv6 (Engine.IO DoS), both transitive.
+  cross-spawn: ^7.1.2
+  engine.io: ^6.6.13
   # Command injection / path traversal / prototype pollution advisories; reached only through the shadcn dev CLI.
   systeminformation: ^5.33.23
   # ReDoS in Schema.TemplateLiteral (<=3.22.0); reached only through prisma's config loader.
