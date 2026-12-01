@@ -131,4 +131,38 @@ run('Order notes through merge, split and the kitchen ticket (e2e)', () => {
       res.text.indexOf(`Noodles ${tag}`),
     );
   });
+
+  it('an allergy note typed at order entry reaches the KDS ticket data and the kitchen printout', async () => {
+    const t = await post(`/tables${q}`, {
+      floorId,
+      number: `K${++seq}-${tag}`,
+      capacity: 2,
+    }).expect(201);
+    const o = await post(`/orders${q}`, {
+      type: 'DINE_IN',
+      tableId: t.body.id,
+      notes: 'ALLERGY: milk',
+      items: [
+        {
+          menuItemId: item,
+          quantity: 1,
+          modifierIds: [],
+          kitchenNote: 'ALLERGY: no butter',
+        },
+      ],
+    }).expect(201);
+    const tickets = (await get(`/kds/tickets${q}`).expect(200)).body as {
+      orderId: string;
+      order: { notes: string | null };
+      items: { orderItem: { kitchenNote: string | null } }[];
+    }[];
+    const mine = tickets.find((k) => k.orderId === o.body.id);
+    expect(mine).toBeDefined();
+    expect(mine!.order.notes).toBe('ALLERGY: milk');
+    expect(mine!.items[0].orderItem.kitchenNote).toBe('ALLERGY: no butter');
+
+    const kot = (await get(`/orders/${o.body.id}/kot${q}`).expect(200)).text;
+    expect(kot).toContain('ORDER NOTE: ALLERGY: milk');
+    expect(kot).toContain('Note: ALLERGY: no butter');
+  });
 });
