@@ -524,6 +524,8 @@ docs/           Screenshots and supplementary docs
 
 ## Documentation
 
+- [Set up transactional email with SendLayer](docs/sendlayer-email.md) (optional SMTP provider; each installation uses its own account).
+
 | Doc | What's in it |
 |---|---|
 | [`PROJECT.md`](./PROJECT.md) | Source of truth — full vision, non-negotiable principles, complete 20-module scope, current status |
@@ -573,6 +575,10 @@ docs/           Screenshots and supplementary docs
   negative rather than fail a paid order over a recipe-modeling gap; waste
   logging uses the same function with `allowNegative: false`, since it has
   no such urgency. See `apps/backend/src/modules/inventory/stock.service.ts`.
+
+## Email sponsor
+
+**Powered by [SendLayer](https://sendlayer.com/).** SendLayer sponsors OrderRestro with email service for the project. Self-hosted users can choose SendLayer or another SMTP provider. See the [SendLayer setup guide](docs/sendlayer-email.md).
 
 ## Sponsor OrderRestro
 
