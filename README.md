@@ -24,7 +24,7 @@ dine-in, takeaway, delivery and kitchen operations.
 
 Developed by [NodeDR Infotech Private Limited](https://www.nodedr.com/)
 
-**Powered by [SendLayer](https://sendlayer.com/).**
+**Powered by [SendLayer](https://sendlayer.com/?utm_source=orderrestro&utm_campaign=opensource-sponsorship).**
 
 **[Try OrderRestro](https://orderrestro.nodedr.com/)** · **[Case study](https://www.raktimranjit.com/projects/orderrestro)** · **[Maintainer: Raktim Ranjit](https://www.raktimranjit.com/)**
 
@@ -580,7 +580,7 @@ docs/           Screenshots and supplementary docs
 
 ## Email sponsor
 
-**Powered by [SendLayer](https://sendlayer.com/).** SendLayer sponsors OrderRestro with email service for the project. Self-hosted users can choose SendLayer or another SMTP provider. See the [SendLayer setup guide](docs/sendlayer-email.md).
+**Powered by [SendLayer](https://sendlayer.com/?utm_source=orderrestro&utm_campaign=opensource-sponsorship).** SendLayer sponsors OrderRestro with email service for the project. Self-hosted users can choose SendLayer or another SMTP provider. See the [SendLayer setup guide](docs/sendlayer-email.md).
 
 ## Sponsor OrderRestro
 
