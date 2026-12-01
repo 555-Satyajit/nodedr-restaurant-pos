@@ -213,6 +213,10 @@ and on the guest QR ordering page. Staff can switch languages from the top bar w
 The browser remembers the choice. Restaurant records, including customer and dish names, keep
 the text entered by staff.
 
+### What's new in 1.47.1
+
+Security: first-run setup needs a server-side setup token, sign-up stays closed after the first owner, and the app asks search engines not to index it. See [FIRST-RUN-SETUP](docs/FIRST-RUN-SETUP.md).
+
 ### What's new in 1.47.0
 
 The staff dashboard follows the language picker on every page; a Paused view in Menu; paid bills, refunds, supplier payments and points history are never lost when an order, invoice or customer is deleted. See [CHANGELOG-1.47.0](docs/CHANGELOG-1.47.0.md).
