@@ -63,7 +63,7 @@ Pick the one that fits. The server (back office, tills, kitchen display) runs on
 | **Windows 10/11** | [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NRG9BVFCMN5), or run `winget install --id 9NRG9BVFCMN5 --source msstore` in PowerShell ([build notes](windows/msix/README.md)) |
 | **Downloads and checksums** | [Latest release](https://github.com/Raktim94/nodedr-restaurant-pos/releases/latest) (`.deb` for amd64 and arm64, with `.sha256` files) |
 
-After the server is up, open it in a browser and create your restaurant at `/signup`. Details, Docker setup and manual install are in [Quick start](#quick-start).
+After the server is up, open it in a browser and create your restaurant at `/signup`. First-run setup asks for a setup token that only the server operator can read; see [docs/FIRST-RUN-SETUP.md](docs/FIRST-RUN-SETUP.md). Details, Docker setup and manual install are in [Quick start](#quick-start).
 
 ## Integrate with AI Coding Agents
 

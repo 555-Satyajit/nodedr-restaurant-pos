@@ -178,8 +178,10 @@ x-casaos:
         `/DATA/AppData/nodedr-restaurant-pos/`, following CasaOS/ZimaOS's
         standard backup/restore convention.
 
-        After install, sign up for a new restaurant account from the app's
-        `/signup` page — no manual configuration or demo data needed.
+        After install, create the restaurant account on the app's `/signup`
+        page. It asks for a one-time setup token (backend container logs, or
+        the state/setup-token file in the app's data folder) so nobody else can
+        claim your server. Sign-up closes for good once you have an owner.
   index: /
   scheme: http
   port_map: "1995"

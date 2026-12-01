@@ -19,6 +19,8 @@ and the Docker/CasaOS/Windows packaging. Out of scope: denial of service by
 volume, social engineering, and issues requiring an already-compromised server.
 
 ## Hardening defaults
+- First-run setup needs a server-side setup token, and sign-up is closed once a restaurant exists (see
+  [docs/FIRST-RUN-SETUP.md](docs/FIRST-RUN-SETUP.md)); the app sends `noindex` on every response.
 - Sign-up is closed once a restaurant exists. `ALLOW_PUBLIC_SIGNUP=true` puts several restaurants on one server. Backup,
   update and sync settings act on the whole server, so with more than one restaurant only the restaurant that set the
   server up may use them; every other restaurant is refused. Even so, treat a shared server as a hosted service you

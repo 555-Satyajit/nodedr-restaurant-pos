@@ -372,5 +372,11 @@
   "Order not found": "Pedido não encontrado.",
   "Choose 1 to 5 stars": "Escolha de 1 a 5 estrelas.",
   "You can rate once your order is complete and paid": "Você poderá avaliar o pedido depois que ele for concluído e pago.",
-  "Thank you, this order was already rated": "Obrigado, este pedido já recebeu uma avaliação."
+  "Thank you, this order was already rated": "Obrigado, este pedido já recebeu uma avaliação.",
+  "signup.closedTitle": "O registo está fechado",
+  "signup.closedBody": "Esta instalação do OrderRestro já foi configurada. Inicie sessão ou contacte o administrador do restaurante para obter acesso.",
+  "signup.statusError": "Não foi possível contactar o servidor agora, por isso o registo não está disponível. Verifique a ligação e tente novamente.",
+  "signup.retry": "Tentar novamente",
+  "signup.setupToken": "Token de configuração",
+  "signup.setupTokenHint": "Aparece na consola do servidor ou no ficheiro setup-token do servidor. Só o operador do servidor o pode ver."
 }

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: "OrderRestro",
   description: "Offline-first restaurant management system",
   manifest: "/manifest.json",
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   icons: {
     icon: [{ url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" }],
     apple: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],

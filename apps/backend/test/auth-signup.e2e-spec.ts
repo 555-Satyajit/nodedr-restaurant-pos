@@ -7,7 +7,11 @@ import { Test } from '@nestjs/testing';
 import { ThrottlerStorage } from '@nestjs/throttler';
 import { randomUUID } from 'crypto';
 import cookieParser from 'cookie-parser';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
 import request from 'supertest';
+import { SetupTokenService } from './../src/auth/setup-token.service';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
 import { PrismaService } from './../src/prisma/prisma.service';
@@ -27,7 +31,10 @@ run('Sign-up is closed after first run (e2e)', () => {
   });
   let previous: string | undefined;
 
+  const TOKEN = 'e2e-setup-token-0123456789';
+
   beforeAll(async () => {
+    process.env.SETUP_TOKEN = TOKEN;
     previous = process.env.ALLOW_PUBLIC_SIGNUP;
     delete process.env.ALLOW_PUBLIC_SIGNUP;
     const mod = await Test.createTestingModule({ imports: [AppModule] })
@@ -50,6 +57,7 @@ run('Sign-up is closed after first run (e2e)', () => {
   });
 
   afterAll(async () => {
+    delete process.env.SETUP_TOKEN;
     if (previous === undefined) delete process.env.ALLOW_PUBLIC_SIGNUP;
     else process.env.ALLOW_PUBLIC_SIGNUP = previous;
     await app.close();
@@ -98,6 +106,106 @@ run('Sign-up is closed after first run (e2e)', () => {
     } finally {
       delete process.env.ALLOW_PUBLIC_SIGNUP;
     }
+  });
+
+  it('stays closed with default production settings (flag unset or not exactly "true")', async () => {
+    for (const v of [undefined, '', 'false', '1', 'TRUE', 'yes']) {
+      if (v === undefined) delete process.env.ALLOW_PUBLIC_SIGNUP;
+      else process.env.ALLOW_PUBLIC_SIGNUP = v;
+      await request(app.getHttpServer())
+        .post('/api/v1/auth/register')
+        .send({ ...body(`flag-${v}`), setupToken: TOKEN })
+        .expect(403);
+    }
+    delete process.env.ALLOW_PUBLIC_SIGNUP;
+    const res = await request(app.getHttpServer())
+      .get('/api/v1/auth/setup-status')
+      .expect(200);
+    expect(res.body).toMatchObject({ isSetup: true, signupOpen: false });
+  });
+
+  it('a staff member created by an owner cannot create a restaurant, and owners keep working', async () => {
+    const seeded = await prisma.user.findFirstOrThrow({
+      where: { role: { name: 'OWNER' } },
+      include: { branches: true },
+    });
+    // log in as whichever owner exists is not possible without a password, so create an owner in-test
+    process.env.ALLOW_PUBLIC_SIGNUP = 'true';
+    const owner = request.agent(app.getHttpServer());
+    const mine = body('staff-owner');
+    await owner.post('/api/v1/auth/register').send(mine).expect(201);
+    delete process.env.ALLOW_PUBLIC_SIGNUP;
+    const me = await owner.get('/api/v1/auth/me').expect(200);
+    const roles = (await owner.get('/api/v1/users/roles').expect(200)).body as {
+      id: string;
+      name: string;
+    }[];
+    const waiter = roles.find((r) => r.name === 'WAITER') ?? roles[0];
+    const [branch] = (await owner.get('/api/v1/branches').expect(200)).body as {
+      id: string;
+    }[];
+    const staffEmail = `staff-${tag}@example.com`;
+    await owner
+      .post('/api/v1/users')
+      .send({
+        name: 'Staff',
+        email: staffEmail,
+        password: 'Password123!',
+        roleId: waiter.id,
+        branchIds: [branch.id],
+      })
+      .expect(201);
+    expect(me.body.user.restaurantId).not.toBe(seeded.restaurantId);
+    const staff = request.agent(app.getHttpServer());
+    await staff
+      .post('/api/v1/auth/login')
+      .send({ email: staffEmail, password: 'Password123!' })
+      .expect(201);
+    const before = await prisma.restaurant.count();
+    // Signed-in staff (cookie) still cannot register another restaurant.
+    await staff
+      .post('/api/v1/auth/register')
+      .send({ ...body('staff-try'), setupToken: TOKEN })
+      .expect(403);
+    expect(await prisma.restaurant.count()).toBe(before);
+    // ...and cannot touch server-wide actions.
+    await staff.get('/api/v1/backups').expect(403);
+  });
+
+  it('only the restaurant that set the server up may run server-wide actions', async () => {
+    process.env.ALLOW_PUBLIC_SIGNUP = 'true';
+    const second = request.agent(app.getHttpServer());
+    await second
+      .post('/api/v1/auth/register')
+      .send(body('tenant2'))
+      .expect(201);
+    delete process.env.ALLOW_PUBLIC_SIGNUP;
+    await second.get('/api/v1/backups').expect(403);
+  });
+
+  it('upgrade: an existing install keeps its data and leaves no setup token behind', async () => {
+    const before = {
+      restaurants: await prisma.restaurant.count(),
+      users: await prisma.user.count(),
+      branches: await prisma.branch.count(),
+    };
+    const svc = app.get(SetupTokenService);
+    const file = path.join(
+      fs.mkdtempSync(path.join(os.tmpdir(), 'upg-')),
+      'setup-token',
+    );
+    fs.writeFileSync(file, 'stale-token-left-over\n');
+    const prev = process.env.SETUP_TOKEN_FILE;
+    process.env.SETUP_TOKEN_FILE = file;
+    await svc.onApplicationBootstrap();
+    expect(fs.existsSync(file)).toBe(false);
+    if (prev === undefined) delete process.env.SETUP_TOKEN_FILE;
+    else process.env.SETUP_TOKEN_FILE = prev;
+    expect({
+      restaurants: await prisma.restaurant.count(),
+      users: await prisma.user.count(),
+      branches: await prisma.branch.count(),
+    }).toEqual(before);
   });
 
   describe('regional settings at sign-up', () => {
@@ -223,7 +331,7 @@ run('Sign-up is closed after first run (e2e)', () => {
   it('login and existing owners are unaffected', async () => {
     await request(app.getHttpServer())
       .post('/api/v1/auth/login')
-      .send({ email: 'owner@demo.local', password: 'Password123!' })
+      .send({ email: body('staff-owner').email, password: 'Password123!' })
       .expect(201);
   });
 });

@@ -21,6 +21,10 @@ import {
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { TwoFactorService } from './two-factor.service';
+import { SetupTokenService } from './setup-token.service';
+
+// Arbitrary constant: the Postgres advisory lock that serialises sign-ups.
+const SIGNUP_LOCK_KEY = 7_402_911_001;
 import {
   effectivePermissions,
   permissionInclude,
@@ -33,6 +37,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
     private readonly twoFactor: TwoFactorService,
+    private readonly setupToken: SetupTokenService,
   ) {}
 
   private toSessionUser(user: {
@@ -196,12 +201,18 @@ export class AuthService {
     // the network creating another would get an OWNER role - which carries the
     // instance-wide backup, update and sync permissions - so it stays closed
     // unless the host opts in (ALLOW_PUBLIC_SIGNUP=true) to run several tenants.
-    if (
-      process.env.ALLOW_PUBLIC_SIGNUP !== 'true' &&
-      (await this.hasAnyRestaurant())
-    ) {
+    // The very first owner always needs the server-side setup token, so a
+    // freshly exposed install cannot be claimed by whoever finds the URL.
+    const allowPublic = process.env.ALLOW_PUBLIC_SIGNUP === 'true';
+    const hasRestaurant = await this.hasAnyRestaurant();
+    if (hasRestaurant && !allowPublic) {
       throw new ForbiddenException(
         'Sign-up is closed on this server. Ask the restaurant owner to create your account.',
+      );
+    }
+    if (!hasRestaurant && !this.setupToken.verify(dto.setupToken)) {
+      throw new ForbiddenException(
+        'A valid setup token is required to set up this server. The server operator can find it in the server console or setup-token file.',
       );
     }
     const existing = await this.prisma.user.findFirst({
@@ -229,6 +240,15 @@ export class AuthService {
 
     const region = dto.regionalSettings;
     const owner = await this.prisma.$transaction(async (tx) => {
+      // Serialise every sign-up: two simultaneous first-run requests must not
+      // both pass the "no restaurant yet" check above.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(${SIGNUP_LOCK_KEY})`;
+      const count = await tx.restaurant.count();
+      if (count > 0 && (!allowPublic || !hasRestaurant)) {
+        throw new ForbiddenException(
+          'Sign-up is closed on this server. Ask the restaurant owner to create your account.',
+        );
+      }
       const restaurant = await tx.restaurant.create({
         data: {
           name: dto.restaurantName,
@@ -287,7 +307,19 @@ export class AuthService {
       return user;
     });
 
+    if (!hasRestaurant) this.setupToken.invalidate();
     return this.issueSession(owner);
+  }
+
+  /** What the sign-up UI may know. Reveals nothing about the restaurant. */
+  async signupState() {
+    const isSetup = await this.hasAnyRestaurant();
+    const publicSignup = process.env.ALLOW_PUBLIC_SIGNUP === 'true';
+    return {
+      isSetup,
+      signupOpen: !isSetup || publicSignup,
+      setupTokenRequired: !isSetup,
+    };
   }
 
   async hasAnyRestaurant(): Promise<boolean> {

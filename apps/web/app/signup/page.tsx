@@ -1,6 +1,8 @@
 "use client";
 
 import { registerSchema, type RegisterDto } from "@nodedr-restaurant/types";
+import { useSetupStatus } from "@/hooks/use-setup-status";
+import { useQueryClient } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -24,7 +26,44 @@ const RegionalFields = dynamic(() => import("./regional-fields").then(module => 
 
 export default function SignupPage() {
   const { locale, t } = useI18n();
+  const status = useSetupStatus();
+  // Fail closed: an unreachable backend is never permission to show the form.
+  if (status.isLoading) return <main lang={LOCALE_TAGS[locale]} className="flex flex-1 items-center justify-center" aria-busy="true" />;
+  if (status.isError || !status.data) {
+    return (
+      <SignupNotice title={t("signup.closedTitle")} body={t("signup.statusError")}>
+        <Button type="button" className="h-11" onClick={() => void status.refetch()}>{t("signup.retry")}</Button>
+      </SignupNotice>
+    );
+  }
+  if (!status.data.signupOpen) {
+    return (
+      <SignupNotice title={t("signup.closedTitle")} body={t("signup.closedBody")}>
+        <Link href="/login" className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground">{t("signup.signIn")}</Link>
+      </SignupNotice>
+    );
+  }
+  return <SignupForm setupTokenRequired={status.data.setupTokenRequired} />;
+}
+
+function SignupNotice({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
+  const { locale } = useI18n();
+  return (
+    <main lang={LOCALE_TAGS[locale]} className="flex flex-1 items-center justify-center bg-background px-4 py-10">
+      <div className="flex w-full max-w-md flex-col items-center gap-4 text-center">
+        <Link href="/"><Logo size={44} /></Link>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{title}</h1>
+        <p role="status" className="text-sm text-muted-foreground">{body}</p>
+        {children}
+      </div>
+    </main>
+  );
+}
+
+function SignupForm({ setupTokenRequired }: { setupTokenRequired: boolean }) {
+  const { locale, t } = useI18n();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const register = useRegister();
   const { note, clear, toast } = useNoteToast();
   const prefersReducedMotion = useReducedMotion();
@@ -46,7 +85,10 @@ export default function SignupPage() {
 
   const onSubmit = (dto: RegisterDto) => {
     register.mutate(dto, {
-      onSuccess: () => router.push("/dashboard"),
+      onSuccess: () => {
+        void queryClient.invalidateQueries({ queryKey: ["auth", "setup-status"] });
+        router.push("/dashboard");
+      },
       onError: (err) => {
         toast.error(err instanceof ApiError ? err.message : "signup.failed");
       },
@@ -146,6 +188,14 @@ export default function SignupPage() {
               <p id="password-error" className="text-xs text-destructive">{t("signup.passwordHint")}</p>
             )}
           </div>
+
+          {setupTokenRequired && (
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="setupToken">{t("signup.setupToken")}</Label>
+              <PasswordInput id="setupToken" autoComplete="off" spellCheck={false} aria-describedby="setup-token-hint" {...field("setupToken")} />
+              <p id="setup-token-hint" className="text-xs text-muted-foreground">{t("signup.setupTokenHint")}</p>
+            </div>
+          )}
 
           <RegionalFields form={form} />
           {errors.regionalSettings?.country && <p role="alert" className="text-xs text-destructive">{t("signup.chooseCountry")}</p>}

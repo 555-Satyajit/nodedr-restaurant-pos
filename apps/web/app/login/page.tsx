@@ -14,6 +14,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { useLogin } from "@/hooks/use-auth";
 import { useDemoInfo } from "@/hooks/use-demo";
+import { useSetupStatus } from "@/hooks/use-setup-status";
 import { ApiError } from "@/lib/api";
 import { formResolver } from "@/lib/form-validation";
 import { useI18n } from "@/lib/i18n/context";
@@ -24,6 +25,8 @@ export default function LoginPage() {
   const router = useRouter();
   const login = useLogin();
   const { data: demo } = useDemoInfo();
+  // Only offer registration when the server really accepts it (fresh install or opted-in hosting).
+  const { data: setup } = useSetupStatus();
   // Set once the server says this account uses two-factor authentication.
   const [needsCode, setNeedsCode] = useState(false);
   // Shown inline under the form (a toast vanishes before it can be read).
@@ -161,12 +164,14 @@ export default function LoginPage() {
           )}
         </form>
 
-        <p className="mt-8 text-center text-xs text-muted-foreground">
-          {t("login.newRestaurant")}{" "}
-          <Link href="/signup" className="font-medium text-foreground hover:underline">
-            {t("signup.create")}
-          </Link>
-        </p>
+        {setup?.signupOpen && (
+          <p className="mt-8 text-center text-xs text-muted-foreground">
+            {t("login.newRestaurant")}{" "}
+            <Link href="/signup" className="font-medium text-foreground hover:underline">
+              {t("signup.create")}
+            </Link>
+          </p>
+        )}
       </motion.div>
     </main>
   );
