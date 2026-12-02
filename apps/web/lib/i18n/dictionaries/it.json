@@ -379,6 +379,7 @@
   "signup.retry": "Riprova",
   "signup.setupToken": "Token di configurazione",
   "signup.setupTokenHint": "Mostrato nella console del server o salvato nel file setup-token sul server. Solo l'operatore del server può vederlo.",
+  "order.orderPlacedAnnouncement": "Ordine {number} effettuato con successo",
   "Allergen declarations reviewed": "Dichiarazioni sugli allergeni verificate",
   "Allergen information": "Informazioni sugli allergeni",
   "Allergen information incomplete — ask staff before ordering.": "Informazioni sugli allergeni incomplete: chiedi al personale prima di ordinare.",
