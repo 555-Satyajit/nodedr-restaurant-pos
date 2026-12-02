@@ -33,6 +33,7 @@ import { useDisplaySettings } from "@/hooks/use-settings";
 import { api, ApiError } from "@/lib/api";
 import { discountSummary, parseMoney, planPayment } from "@/lib/bill";
 import { cn } from "@/lib/utils";
+import { uuid } from "@/lib/uuid";
 import { publishDisplay } from "@/lib/customer-display";
 import { playPaymentReceived } from "@/lib/celebrate";
 import { buildUpiUri } from "@/lib/upi";
@@ -264,7 +265,7 @@ export function CheckoutPanel({
   const requestIdFor = (payload: unknown) => {
     const key = JSON.stringify(payload);
     if (attempt.current?.key !== key) {
-      attempt.current = { key, id: crypto.randomUUID() };
+      attempt.current = { key, id: uuid() };
     }
     return attempt.current.id;
   };
