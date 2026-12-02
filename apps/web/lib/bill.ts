@@ -71,3 +71,14 @@ export function parseMoney(value: string): number | null {
   const n = Number(t);
   return Number.isFinite(n) ? round2(n) : Number.NaN;
 }
+
+/**
+ * Cash handed over in another currency, converted to the bill currency.
+ * `rate` is how many bill-currency units one foreign unit is worth. Returns
+ * null until both numbers are usable, so the field stays blank rather than 0.
+ */
+export function foreignCashToBase(foreign: number | null, rate: number | null): number | null {
+  if (foreign === null || rate === null) return null;
+  if (!Number.isFinite(foreign) || !Number.isFinite(rate) || foreign <= 0 || rate <= 0) return null;
+  return round2(foreign * rate);
+}
