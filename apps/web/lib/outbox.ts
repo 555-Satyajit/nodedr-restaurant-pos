@@ -1,3 +1,4 @@
+import { uuid } from "@/lib/uuid";
 // Updates made on a phone with no connection (a rider marking a delivery
 // picked up or delivered, the kitchen moving a ticket) wait here and are sent,
 // in order, when the server is reachable again. Money actions are never queued.
@@ -68,7 +69,7 @@ export const outbox = {
   /** Returns false when the phone could not save it (storage full): the caller must tell the user. */
   add(item: Omit<OutboxItem, "key" | "at" | "userId">): boolean {
     const kept = item.group ? read().filter((x) => x.group !== item.group) : read();
-    const ok = write([...kept, { ...item, userId: currentUser ?? undefined, key: crypto.randomUUID(), at: Date.now() }]);
+    const ok = write([...kept, { ...item, userId: currentUser ?? undefined, key: uuid(), at: Date.now() }]);
     if (ok) scheduleRetry(0);
     return ok;
   },

@@ -1,5 +1,6 @@
 "use client";
 
+import { uuid } from "@/lib/uuid";
 import { useStaffFormat } from "@/hooks/use-staff-format";
 import { useI18n } from "@/lib/i18n/context";
 import * as React from "react";
@@ -293,7 +294,7 @@ export default function AskAssistantPage() {
       setAttachedFiles((prev) => [
         ...prev,
         {
-          id: crypto.randomUUID(),
+          id: uuid(),
           name: file.name || translate("Pasted image"),
           mimeType: file.type || "image/png",
           data: base64Data,
