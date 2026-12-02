@@ -31,7 +31,7 @@ import {
 import { usePrintKot, usePrintOrderUsb, type PrintJobResult } from "@/hooks/use-print";
 import { useDisplaySettings } from "@/hooks/use-settings";
 import { api, ApiError } from "@/lib/api";
-import { discountSummary, foreignCashToBase, parseMoney, planPayment } from "@/lib/bill";
+import { discountSummary, parseMoney, planPayment } from "@/lib/bill";
 import { cn } from "@/lib/utils";
 import { publishDisplay } from "@/lib/customer-display";
 import { playPaymentReceived } from "@/lib/celebrate";
@@ -59,13 +59,6 @@ function useDebounced<T>(value: T, ms = 300): T {
     return () => clearTimeout(t);
   }, [value, ms]);
   return debounced;
-}
-
-function readFx(key: "code" | "rate", fallback: string): string {
-  try { return (typeof window !== "undefined" && localStorage.getItem("pos.fx." + key)) || fallback; } catch { return fallback; }
-}
-function writeFx(key: "code" | "rate", value: string) {
-  try { localStorage.setItem("pos.fx." + key, value); } catch { /* not remembered */ }
 }
 
 export function CheckoutPanel({
@@ -96,12 +89,6 @@ export function CheckoutPanel({
     : orderSnapshot;
   const [selectedMethod, setMethod] = useState<PaymentMethodDto>("CASH");
   const [amountText, setAmountText] = useState("");
-  // Cash handed over in another currency. The code and rate are remembered on
-  // this device; the converted amount feeds the normal cash field below.
-  const [fxOpen, setFxOpen] = useState(false);
-  const [fxCash, setFxCash] = useState("");
-  const [fxCode, setFxCode] = useState(() => readFx("code", "USD"));
-  const [fxRate, setFxRate] = useState(() => readFx("rate", ""));
   // The cashier enters either a percentage or a fixed cash amount; the server
   // prices both the same way (and enforces the cap and the reason rule).
   const [discountMode, setDiscountMode] = useState<"PERCENT" | "FLAT">("PERCENT");
@@ -221,12 +208,6 @@ export function CheckoutPanel({
   const entered = parseMoney(amountText);
   const plan = planPayment({ remaining: remainingDue, entered, method });
   const split = Math.max(1, Math.floor(Number(splitCount) || 1));
-  const fxConverted = foreignCashToBase(parseMoney(fxCash), parseMoney(fxRate));
-  const changeFx = (cash: string, rate: string) => {
-    setFxCash(cash);
-    const converted = foreignCashToBase(parseMoney(cash), parseMoney(rate));
-    setAmountText(converted === null ? "" : String(converted));
-  };
 
   const checkGiftCard = async () => {
     if (!giftCardCode) return;
@@ -702,66 +683,8 @@ export function CheckoutPanel({
                 className="h-12 text-lg tabular-nums"
                 value={amountText}
                 placeholder={String(remainingDue)}
-                onChange={(e) => { setAmountText(e.target.value); setFxCash(""); }}
+                onChange={(e) => setAmountText(e.target.value)}
               />
-              {method === "CASH" && (
-                <div className="flex flex-col gap-2">
-                  <button
-                    type="button"
-                    className="self-start text-sm font-medium text-primary underline-offset-2 hover:underline"
-                    aria-expanded={fxOpen}
-                    aria-controls="fx-cash"
-                    onClick={() => setFxOpen((v) => !v)}
-                  >
-                    {t("Guest paid in another currency")}
-                  </button>
-                  {fxOpen && (
-                    <div id="fx-cash" className="grid grid-cols-2 gap-2 rounded-lg border border-border p-3">
-                      <div className="flex flex-col gap-1">
-                        <Label htmlFor="fx-code">{t("Currency code")}</Label>
-                        <Input
-                          id="fx-code"
-                          className="h-11 uppercase"
-                          maxLength={5}
-                          value={fxCode}
-                          onChange={(e) => { setFxCode(e.target.value); writeFx("code", e.target.value); }}
-                        />
-                      </div>
-                      <div className="flex flex-col gap-1">
-                        <Label htmlFor="fx-rate">{t("Rate: 1 {code} =", { code: fxCode || "?" })}</Label>
-                        <Input
-                          id="fx-rate"
-                          type="number"
-                          inputMode="decimal"
-                          min="0"
-                          step="0.01"
-                          className="h-11 tabular-nums"
-                          value={fxRate}
-                          onChange={(e) => { setFxRate(e.target.value); writeFx("rate", e.target.value); changeFx(fxCash, e.target.value); }}
-                        />
-                      </div>
-                      <div className="col-span-2 flex flex-col gap-1">
-                        <Label htmlFor="fx-cash-input">{t("Cash received ({code})", { code: fxCode || "?" })}</Label>
-                        <Input
-                          id="fx-cash-input"
-                          type="number"
-                          inputMode="decimal"
-                          min="0"
-                          step="0.01"
-                          className="h-11 text-lg tabular-nums"
-                          value={fxCash}
-                          onChange={(e) => changeFx(e.target.value, fxRate)}
-                        />
-                      </div>
-                      {fxConverted !== null && (
-                        <p className="col-span-2 text-sm tabular-nums text-muted-foreground" role="status">
-                          {t("{foreign} {code} converted: {amount}", { foreign: fxCash, code: fxCode, amount: fmt.currency(fxConverted) })}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
               {plan.valid && plan.change > 0 && (
                 <p className="rounded-lg bg-success/10 px-3 py-2 text-base font-semibold tabular-nums text-success" role="status">{t("Change due {formatCurrency}", { formatCurrency: fmt.currency(plan.change) })}</p>
               )}

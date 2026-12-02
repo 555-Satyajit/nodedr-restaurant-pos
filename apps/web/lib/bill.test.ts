@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { discountSummary, foreignCashToBase, parseMoney, planPayment } from "./bill.ts";
+import { discountSummary, parseMoney, planPayment } from "./bill.ts";
 
 test("a blank entry pays the whole balance", () => {
   const p = planPayment({ remaining: 180, entered: null, method: "UPI" });
@@ -59,29 +59,4 @@ test("money input parsing", () => {
   assert.equal(parseMoney("  "), null);
   assert.equal(parseMoney("12.345"), 12.35);
   assert.ok(Number.isNaN(parseMoney("abc")));
-});
-
-test("a $20 note against a 300 bill at 25 per dollar leaves 200 change", () => {
-  const converted = foreignCashToBase(20, 25);
-  assert.equal(converted, 500);
-  const p = planPayment({ remaining: 300, entered: converted, method: "CASH" });
-  assert.equal(p.tendered, 500);
-  assert.equal(p.change, 200);
-  assert.equal(p.balanceAfter, 0);
-});
-
-test("foreign cash stays blank until the amount and rate are both usable", () => {
-  assert.equal(foreignCashToBase(null, 25), null);
-  assert.equal(foreignCashToBase(20, null), null);
-  assert.equal(foreignCashToBase(20, 0), null);
-  assert.equal(foreignCashToBase(-5, 25), null);
-  assert.equal(foreignCashToBase(Number.NaN, 25), null);
-  assert.equal(foreignCashToBase(12.345, 25.5), 314.80);
-});
-
-test("foreign cash below the bill is a part payment, not change", () => {
-  const p = planPayment({ remaining: 300, entered: foreignCashToBase(5, 25), method: "CASH" });
-  assert.equal(p.change, 0);
-  assert.equal(p.partial, true);
-  assert.equal(p.balanceAfter, 175);
 });

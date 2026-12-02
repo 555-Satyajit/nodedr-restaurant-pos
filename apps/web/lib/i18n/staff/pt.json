@@ -3729,10 +3729,5 @@
   "Product status": "Status do produto",
   "Ingredient has allergen evidence on record — deactivate instead of deleting": "O ingrediente tem evidências de alérgenos registradas — desative em vez de excluir",
   "Supplier has allergen evidence on record — deactivate instead of deleting": "O fornecedor tem evidências de alérgenos registradas — desative em vez de excluir",
-  "This option group has allergen evidence on record. Remove it from the menu items instead of deleting it.": "Este grupo de opções tem evidências de alérgenos registradas. Remova o vínculo com os itens do cardápio em vez de excluir o grupo.",
-  "Guest paid in another currency": "O cliente pagou em outra moeda",
-  "Currency code": "Código da moeda",
-  "Cash received ({code})": "Dinheiro recebido ({code})",
-  "Rate: 1 {code} =": "Taxa: 1 {code} =",
-  "{foreign} {code} converted: {amount}": "{foreign} {code} convertidos: {amount}"
+  "This option group has allergen evidence on record. Remove it from the menu items instead of deleting it.": "Este grupo de opções tem evidências de alérgenos registradas. Remova o vínculo com os itens do cardápio em vez de excluir o grupo."
 }
