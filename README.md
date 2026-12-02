@@ -215,6 +215,10 @@ and on the guest QR ordering page. Staff can switch languages from the top bar w
 The browser remembers the choice. Restaurant records, including customer and dish names, keep
 the text entered by staff.
 
+### What's new in 1.47.5
+
+The sidebar no longer opens by itself on hover or keyboard focus; the compact icons are plain links you can click straight away, and only the toggle in the top bar opens or closes it. See [CHANGELOG-1.47.5](docs/CHANGELOG-1.47.5.md).
+
 ### What's new in 1.47.4
 
 UPI payment QR codes open correctly in UPI apps for personal and BharatPe-style ids ("bank name can't load" is fixed); new tables no longer stack on top of existing ones; sidebar pin button reachable; KDS and POS announce changes to screen readers; optional allergen declarations (off by default). See [CHANGELOG-1.47.4](docs/CHANGELOG-1.47.4.md).
