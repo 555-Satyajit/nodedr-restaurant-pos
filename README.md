@@ -215,6 +215,10 @@ and on the guest QR ordering page. Staff can switch languages from the top bar w
 The browser remembers the choice. Restaurant records, including customer and dish names, keep
 the text entered by staff.
 
+### What's new in 1.47.4
+
+UPI payment QR codes open correctly in UPI apps for personal and BharatPe-style ids ("bank name can't load" is fixed); new tables no longer stack on top of existing ones; sidebar pin button reachable; KDS and POS announce changes to screen readers; optional allergen declarations (off by default). See [CHANGELOG-1.47.4](docs/CHANGELOG-1.47.4.md).
+
 ### What's new in 1.47.3
 
 Security: restaurants sharing one server are kept apart even when a request omits the branch; PIN sign-in locks per account. Allergy notes survive merging and splitting orders. See [CHANGELOG-1.47.3](docs/CHANGELOG-1.47.3.md). Earlier in 1.47.2: first-run setup needs a server-side setup token, sign-up stays closed after the first owner, and the app asks search engines not to index it. See [FIRST-RUN-SETUP](docs/FIRST-RUN-SETUP.md).
