@@ -3734,7 +3734,5 @@
   "Currency code": "Codice valuta",
   "Cash received ({code})": "Contanti ricevuti ({code})",
   "Rate: 1 {code} =": "Cambio: 1 {code} =",
-  "{foreign} {code} converted: {amount}": "{foreign} {code} convertiti: {amount}",
-  "Give back {amount}": "Dare di resto {amount}",
-  "Still short {amount}": "Mancano {amount}"
+  "{foreign} {code} converted: {amount}": "{foreign} {code} convertiti: {amount}"
 }
