@@ -23,7 +23,7 @@ services:
       - nodedr-restaurant-pos
 
   backend:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.47.5
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.47.7
     container_name: nodedr-restaurant-pos-backend
     hostname: nodedr-restaurant-pos-backend
     restart: unless-stopped
@@ -85,7 +85,7 @@ services:
             en_US: Auto-generated login security key. Created automatically on first launch — leave it alone.
 
   web:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.47.5
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.47.7
     container_name: nodedr-restaurant-pos-web
     hostname: nodedr-restaurant-pos-web
     restart: unless-stopped
@@ -186,9 +186,10 @@ x-casaos:
   scheme: http
   port_map: "1995"
   version: "1.39.2"
-  update_at: "2026-12-01"
+  update_at: "2026-12-02"
   release_notes:
     en_US: |-
+      1.47.7: POS menu cards are uniform and fit their pane; payments and the offline queue work on plain-http local network servers; the app stays signed in when the server is briefly unreachable. No database changes.
       1.47.5: The sidebar no longer opens by itself on hover or keyboard focus, and the compact icons are plain links; only the toggle in the top bar opens or closes it. No database changes.
       1.47.4: UPI payment QR codes now open in UPI apps for personal and BharatPe-style ids; new tables no longer stack on existing ones; sidebar pin button reachable; screen-reader announcements in the kitchen display and POS; optional allergen declarations (off by default). Adds tables for allergen declarations; existing data is untouched.
       1.47.3: Security. Restaurants sharing one server are now kept apart even when a request leaves out the branch; PIN sign-in locks per account after 8 wrong PINs; allergy notes survive merging and splitting orders and print on the browser kitchen ticket. No database changes.

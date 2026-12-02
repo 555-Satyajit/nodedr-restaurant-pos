@@ -215,6 +215,10 @@ and on the guest QR ordering page. Staff can switch languages from the top bar w
 The browser remembers the choice. Restaurant records, including customer and dish names, keep
 the text entered by staff.
 
+### What's new in 1.47.7
+
+The POS menu cards are now all the same size and fit the pane they sit in, so names no longer split mid-word and a dish with a production-cost line no longer stretches its row. Payments and the offline queue work on plain-http local network servers, the app stays signed in when the server is briefly unreachable, and a phone-only sale refused by the server syncs once the dish exists there. See [CHANGELOG-1.47.7](docs/CHANGELOG-1.47.7.md).
+
 ### What's new in 1.47.5
 
 The sidebar no longer opens by itself on hover or keyboard focus; the compact icons are plain links you can click straight away, and only the toggle in the top bar opens or closes it. See [CHANGELOG-1.47.5](docs/CHANGELOG-1.47.5.md).
