@@ -222,11 +222,9 @@ export function CheckoutPanel({
   const plan = planPayment({ remaining: remainingDue, entered, method });
   const split = Math.max(1, Math.floor(Number(splitCount) || 1));
   const fxConverted = foreignCashToBase(parseMoney(fxCash), parseMoney(fxRate));
-  const changeFx = (cash: string, rate: string) => {
-    setFxCash(cash);
-    const converted = foreignCashToBase(parseMoney(cash), parseMoney(rate));
-    setAmountText(converted === null ? "" : String(converted));
-  };
+  // Display only: what to hand back for foreign cash. It never touches the
+  // payment amount, which is recorded in the bill currency as before.
+  const fxChange = fxConverted === null ? null : round2(fxConverted - remainingDue);
 
   const checkGiftCard = async () => {
     if (!giftCardCode) return;
@@ -702,7 +700,7 @@ export function CheckoutPanel({
                 className="h-12 text-lg tabular-nums"
                 value={amountText}
                 placeholder={String(remainingDue)}
-                onChange={(e) => { setAmountText(e.target.value); setFxCash(""); }}
+                onChange={(e) => setAmountText(e.target.value)}
               />
               {method === "CASH" && (
                 <div className="flex flex-col gap-2">
@@ -737,7 +735,7 @@ export function CheckoutPanel({
                           step="0.01"
                           className="h-11 tabular-nums"
                           value={fxRate}
-                          onChange={(e) => { setFxRate(e.target.value); writeFx("rate", e.target.value); changeFx(fxCash, e.target.value); }}
+                          onChange={(e) => { setFxRate(e.target.value); writeFx("rate", e.target.value); }}
                         />
                       </div>
                       <div className="col-span-2 flex flex-col gap-1">
@@ -750,13 +748,20 @@ export function CheckoutPanel({
                           step="0.01"
                           className="h-11 text-lg tabular-nums"
                           value={fxCash}
-                          onChange={(e) => changeFx(e.target.value, fxRate)}
+                          onChange={(e) => setFxCash(e.target.value)}
                         />
                       </div>
-                      {fxConverted !== null && (
-                        <p className="col-span-2 text-sm tabular-nums text-muted-foreground" role="status">
-                          {t("{foreign} {code} converted: {amount}", { foreign: fxCash, code: fxCode, amount: fmt.currency(fxConverted) })}
-                        </p>
+                      {fxConverted !== null && fxChange !== null && (
+                        <div className="col-span-2 flex flex-col gap-1" role="status">
+                          <p className="text-sm tabular-nums text-muted-foreground">
+                            {t("{foreign} {code} converted: {amount}", { foreign: fxCash, code: fxCode, amount: fmt.currency(fxConverted) })}
+                          </p>
+                          <p className={cn("rounded-lg px-3 py-2 text-base font-semibold tabular-nums", fxChange >= 0 ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive")}>
+                            {fxChange >= 0
+                              ? t("Give back {amount}", { amount: fmt.currency(fxChange) })
+                              : t("Still short {amount}", { amount: fmt.currency(-fxChange) })}
+                          </p>
+                        </div>
                       )}
                     </div>
                   )}

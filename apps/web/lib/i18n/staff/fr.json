@@ -3734,5 +3734,7 @@
   "Currency code": "Code de la devise",
   "Cash received ({code})": "Espèces reçues ({code})",
   "Rate: 1 {code} =": "Taux : 1 {code} =",
-  "{foreign} {code} converted: {amount}": "{foreign} {code} convertis : {amount}"
+  "{foreign} {code} converted: {amount}": "{foreign} {code} convertis : {amount}",
+  "Give back {amount}": "Rendre {amount}",
+  "Still short {amount}": "Il manque {amount}"
 }

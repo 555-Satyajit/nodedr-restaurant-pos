@@ -3734,5 +3734,7 @@
   "Currency code": "Código de moneda",
   "Cash received ({code})": "Efectivo recibido ({code})",
   "Rate: 1 {code} =": "Tipo de cambio: 1 {code} =",
-  "{foreign} {code} converted: {amount}": "{foreign} {code} convertidos: {amount}"
+  "{foreign} {code} converted: {amount}": "{foreign} {code} convertidos: {amount}",
+  "Give back {amount}": "Devolver {amount}",
+  "Still short {amount}": "Faltan {amount}"
 }
