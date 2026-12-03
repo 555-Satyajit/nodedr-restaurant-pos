@@ -3,6 +3,8 @@ packages:
   - "packages/*"
 overrides:
   lodash: ^4.18.1
+  # Dependabot #164 (terser, patched 5.51.3), transitive via terser-webpack-plugin.
+  terser: ^5.51.3
   # GHSA-ghv9-86vm-4v8m (critical) and GHSA-v775-f652-7rv6 (Engine.IO DoS), both transitive.
   cross-spawn: ^7.1.2
   engine.io: ^6.6.13
