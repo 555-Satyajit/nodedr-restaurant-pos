@@ -4,7 +4,7 @@ import { useStaffFormat } from "@/hooks/use-staff-format";
 import { useI18n } from "@/lib/i18n/context";
 import { ApiError } from "@/lib/api";
 import { CloudOff, Flame, Globe, Printer, Star, Timer, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { StatusNote, useNoteToast } from "@/components/ui/status-note";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -21,6 +21,7 @@ import {
   type KotTicket,
 } from "@/hooks/use-kds";
 import { cn } from "@/lib/utils";
+import { clearFocusPending, consumeFocusPending, markFocusPending } from "@/lib/kds-focus";
 
 const STATUS_LABEL: Record<string, string> = {
   NEW: "Accept",
@@ -70,6 +71,15 @@ export function TicketCard({ ticket, branchId }: { ticket: KotTicket; branchId: 
   const reject = useRejectKot(branchId);
   const callBuzzer = useCallBuzzer(branchId);
   const { data: me } = useCurrentUser();
+  // Status changes move the card between columns, so it can remount. A ref
+  // alone would be lost on remount; the pending-focus set survives it. An
+  // effect keyed on the ticket's status focuses the next button once it lands.
+  const nextStatusRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (nextStatusRef.current && consumeFocusPending(ticket.id)) {
+      nextStatusRef.current.focus();
+    }
+  }, [ticket.id, ticket.status]);
   // Rejecting before cooking starts is for anyone on the kitchen screen; food
   // already on the stove is a manager's call (the server enforces the same).
   const started = ticket.status === "PREPARING";
@@ -79,6 +89,7 @@ export function TicketCard({ ticket, branchId }: { ticket: KotTicket; branchId: 
 
   return (
     <Card
+      data-ticket-id={ticket.id}
       className={cn(
         "flex shrink-0 flex-col gap-3 p-4",
         (isLate || ticket.isPriority) && "border-warning/50 ring-1 ring-warning/30",
@@ -201,24 +212,36 @@ export function TicketCard({ ticket, branchId }: { ticket: KotTicket; branchId: 
         )}
         {nextStatus && (
           <Button
+            ref={nextStatusRef}
             className="h-12 w-full text-base"
             disabled={updateStatus.isPending}
-            onClick={() =>
+            onClick={() => {
+              // Set the intent before mutate: React Query skips per-call
+              // callbacks once the calling component unmounts, and the card
+              // remounts when its status moves it to another column.
+              markFocusPending(ticket.id);
               updateStatus.mutate(
                 { id: ticket.id, status: nextStatus },
                 {
-                  onError: (err) =>
+                  onError: (err) => {
+                    // The status did not change, so nothing will move and the
+                    // effect must not steal focus on a later update.
+                    clearFocusPending(ticket.id);
                     toast.error(
                       err instanceof ApiError
                         ? err.message
                         : t("Could not update the ticket. Check the connection and try again."),
-                    ),
+                    );
+                  },
                   onSuccess: (res) => {
-                    if (res === null) toast.success(t("Saved on this phone - it will be sent when the connection is back"));
+                    if (res === null)
+                      toast.success(
+                        t("Saved on this phone - it will be sent when the connection is back"),
+                      );
                   },
                 },
-              )
-            }
+              );
+            }}
           >
             {updateStatus.isPending ? t("Updating…") : fmt.label(STATUS_LABEL[ticket.status])}
           </Button>
