@@ -3167,11 +3167,16 @@ export class OrdersService {
       },
       include: { items: true },
     });
+    if (due.length === 0) return 0;
+    const branches = await this.prisma.branch.findMany({
+      where: { id: { in: [...new Set(due.map((o) => o.branchId))] } },
+      select: { id: true, ticketMode: true },
+    });
+    const ticketModeByBranch = new Map(
+      branches.map((b) => [b.id, b.ticketMode]),
+    );
     for (const order of due) {
-      const branch = await this.prisma.branch.findUnique({
-        where: { id: order.branchId },
-        select: { ticketMode: true },
-      });
+      const branch = { ticketMode: ticketModeByBranch.get(order.branchId) };
       // BILL_ONLY branches have no kitchen to release to for counter-service
       // (staff POS) orders — skip them so they don't get re-processed.
       if (branch?.ticketMode === 'BILL_ONLY' && order.channel === 'STAFF') {
