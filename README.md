@@ -215,6 +215,10 @@ and on the guest QR ordering page. Staff can switch languages from the top bar w
 The browser remembers the choice. Restaurant records, including customer and dish names, keep
 the text entered by staff.
 
+### What's new in 1.47.8
+
+Kitchen tickets can be held and fired for course pacing (a separate Hold button; the normal Accept step is unchanged). Two new reports compare what recipes say you should have used with what production actually consumed: production variance and sales vs actual usage. Public QR orders are size-bounded, a report-only Content-Security-Policy with nonces is rolled out, setup errors and allergen validation follow the staff language, and scheduled-order release is batched. Three additive database migrations; update straight from 1.47.7. See [CHANGELOG-1.47.8](docs/CHANGELOG-1.47.8.md).
+
 ### What's new in 1.47.7
 
 The POS menu cards are now all the same size and fit the pane they sit in, so names no longer split mid-word and a dish with a production-cost line no longer stretches its row. Payments and the offline queue work on plain-http local network servers, the app stays signed in when the server is briefly unreachable, and a phone-only sale refused by the server syncs once the dish exists there. See [CHANGELOG-1.47.7](docs/CHANGELOG-1.47.7.md).
