@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "이후 코스의 주방 티켓은 시작될 때까지 보류됩니다. 순서가 중요하며 낮은 번호가 먼저 시작됩니다.",
   "Delete the \"{name}\" course? This cannot be undone.": "\"{name}\" 코스를 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
   "\"{name}\" added": "\"{name}\"을(를) 추가했습니다",
-  "\"{name}\" deleted": "\"{name}\"을(를) 삭제했습니다"
+  "\"{name}\" deleted": "\"{name}\"을(를) 삭제했습니다",
+  "Gross (grams)": "총중량(그램)",
+  "Tare (grams)": "용기 무게(그램)"
 }

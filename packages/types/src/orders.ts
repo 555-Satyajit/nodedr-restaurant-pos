@@ -66,6 +66,11 @@ export const cartItemSchema = z.object({
   // belongs to the branch and is active; omitted = the item's default
   // course, if any.
   courseId: z.string().optional(),
+  // Gross/tare capture for weighed lines: when grossWeightGrams is sent,
+  // the server derives net = gross - tare and checks it against
+  // weightGrams when both are sent.
+  grossWeightGrams: z.number().int().positive().max(1_000_000).optional(),
+  tareWeightGrams: z.number().int().nonnegative().max(1_000_000).optional(),
 });
 export type CartItemDto = z.infer<typeof cartItemSchema>;
 

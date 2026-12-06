@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "తర్వాతి కోర్సుల కిచెన్ టికెట్లు ప్రారంభించే వరకు హోల్డ్‌లో ఉంటాయి. క్రమం ముఖ్యం: చిన్న సంఖ్యలు ముందుగా ప్రారంభమవుతాయి.",
   "Delete the \"{name}\" course? This cannot be undone.": "\"{name}\" కోర్స్‌ను తొలగించాలా? దీన్ని రద్దు చేయలేరు.",
   "\"{name}\" added": "\"{name}\" జోడించబడింది",
-  "\"{name}\" deleted": "\"{name}\" తొలగించబడింది"
+  "\"{name}\" deleted": "\"{name}\" తొలగించబడింది",
+  "Gross (grams)": "మొత్తం బరువు (గ్రాములు)",
+  "Tare (grams)": "పాత్ర బరువు (గ్రాములు)"
 }

@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "பிந்தைய கோர்ஸ்களின் சமையலறை டிக்கெட்டுகள் தொடங்கப்படும் வரை நிறுத்தி வைக்கப்படும். வரிசை முக்கியம்: சிறிய எண்கள் முதலில் தொடங்கும்.",
   "Delete the \"{name}\" course? This cannot be undone.": "\"{name}\" கோர்ஸை நீக்கவா? இதை மீட்க முடியாது.",
   "\"{name}\" added": "\"{name}\" சேர்க்கப்பட்டது",
-  "\"{name}\" deleted": "\"{name}\" நீக்கப்பட்டது"
+  "\"{name}\" deleted": "\"{name}\" நீக்கப்பட்டது",
+  "Gross (grams)": "மொத்த எடை (கிராம்)",
+  "Tare (grams)": "பாத்திர எடை (கிராம்)"
 }

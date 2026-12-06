@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "Sonraki servislerin mutfak fişleri başlatılana kadar beklemede kalır. Sıra önemlidir: küçük numaralar önce başlar.",
   "Delete the \"{name}\" course? This cannot be undone.": "\"{name}\" servisi silinsin mi? Bu işlem geri alınamaz.",
   "\"{name}\" added": "\"{name}\" eklendi",
-  "\"{name}\" deleted": "\"{name}\" silindi"
+  "\"{name}\" deleted": "\"{name}\" silindi",
+  "Gross (grams)": "Brüt (gram)",
+  "Tare (grams)": "Dara (gram)"
 }

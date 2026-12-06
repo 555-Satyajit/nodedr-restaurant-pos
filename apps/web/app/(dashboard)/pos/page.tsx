@@ -8,7 +8,7 @@ import { StatusNote, useNoteToast } from "@/components/ui/status-note";
 import { publishDisplay } from "@/lib/customer-display";
 import { BranchNotice } from "@/components/layout/branch-notice";
 import { CartPanel, type DeliveryDetails, type PosOrderType, type TakeawayDetails } from "@/components/pos/cart-panel";
-import { cartLineKey, cartLineName, type CartLine, type DinerAssignment, type Portion } from "@/components/pos/cart-line";
+import { cartLineKey, cartLineName, type CartLine, type DinerAssignment, type Portion, type Weighing } from "@/components/pos/cart-line";
 import { clearDraft, switchTableDraft, type Drafts } from "@/lib/pos-drafts";
 import { CheckoutPanel } from "@/components/pos/checkout-panel";
 import { KitchenProgressWidget } from "@/components/pos/kitchen-progress-widget";
@@ -177,8 +177,9 @@ function PosPageInner() {
     courseId?: string,
     weightGrams?: number,
     diner?: DinerAssignment,
+    weighing?: Weighing,
   ) => {
-    const key = cartLineKey(menuItemId, modifierIds, portion, courseId, weightGrams, diner?.seatNumber, diner?.allergyNote);
+    const key = cartLineKey(menuItemId, modifierIds, portion, courseId, weightGrams, diner?.seatNumber, diner?.allergyNote, weighing?.grossWeightGrams, weighing?.tareWeightGrams);
     setLines((prev) => {
       // Weighed lines never merge into a quantity: each weighing is its
       // own line (the server only accepts quantity 1 for them).
@@ -188,7 +189,7 @@ function PosPageInner() {
           return prev.map((l) => (l.key === key ? { ...l, quantity: l.quantity + 1 } : l));
         }
       }
-      return [...prev, { key, menuItemId, name, unitPrice, quantity: 1, modifierIds, modifierLabel, portion, courseId, courseName: courseId ? courseNameById.get(courseId) : undefined, weightGrams, seatNumber: diner?.seatNumber, allergyNote: diner?.allergyNote }];
+      return [...prev, { key, menuItemId, name, unitPrice, quantity: 1, modifierIds, modifierLabel, portion, courseId, courseName: courseId ? courseNameById.get(courseId) : undefined, weightGrams, seatNumber: diner?.seatNumber, allergyNote: diner?.allergyNote, grossWeightGrams: weighing?.grossWeightGrams, tareWeightGrams: weighing?.tareWeightGrams }];
     });
     setCartAnnouncement(translate("{name} added to cart", { name }));
   };
@@ -252,7 +253,7 @@ function PosPageInner() {
     return () => window.removeEventListener("keydown", onKey);
   }, [translate, pickerItem]);
 
-  const handleModifierConfirm = (modifierIds: string[], modifierLabel: string, portion?: Portion, weightGrams?: number, diner?: DinerAssignment) => {
+  const handleModifierConfirm = (modifierIds: string[], modifierLabel: string, portion?: Portion, weightGrams?: number, diner?: DinerAssignment, weighing?: Weighing) => {
     if (!pickerItem || pauseLabels.has(pickerItem.id)) return;
     const modifierTotal = modifierIds.reduce((sum, id) => {
       const mod = pickerItem.modifierGroups
@@ -281,6 +282,7 @@ function PosPageInner() {
       pickerItem.defaultCourseId ?? undefined,
       weightGrams,
       diner,
+      weighing,
     );
   };
 
@@ -290,7 +292,7 @@ function PosPageInner() {
         if (l.key !== key) return l;
         return {
           ...l,
-          key: cartLineKey(l.menuItemId, l.modifierIds, l.portion, courseId, l.weightGrams, l.seatNumber, l.allergyNote),
+          key: cartLineKey(l.menuItemId, l.modifierIds, l.portion, courseId, l.weightGrams, l.seatNumber, l.allergyNote, l.grossWeightGrams, l.tareWeightGrams),
           courseId,
           courseName: courseId ? courseNameById.get(courseId) : undefined,
         };
@@ -347,6 +349,9 @@ function PosPageInner() {
       ...(l.allergyNote ? { allergyNote: l.allergyNote } : {}),
       ...(l.weightGrams != null ? { weightGrams: l.weightGrams } : {}),
       ...(l.courseId ? { courseId: l.courseId } : {}),
+      ...(l.grossWeightGrams != null
+        ? { grossWeightGrams: l.grossWeightGrams, tareWeightGrams: l.tareWeightGrams ?? 0 }
+        : {}),
       ...(l.portion
         ? {
             portion: l.portion.kind,

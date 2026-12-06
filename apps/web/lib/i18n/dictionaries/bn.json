@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "পরবর্তী কোর্সের কিচেন টিকিট চালু না হওয়া পর্যন্ত আটকে থাকে। ক্রম গুরুত্বপূর্ণ: ছোট সংখ্যা আগে চালু হয়।",
   "Delete the \"{name}\" course? This cannot be undone.": "\"{name}\" কোর্স মুছবেন? এটি ফেরানো যাবে না।",
   "\"{name}\" added": "\"{name}\" যোগ করা হয়েছে",
-  "\"{name}\" deleted": "\"{name}\" মুছে ফেলা হয়েছে"
+  "\"{name}\" deleted": "\"{name}\" মুছে ফেলা হয়েছে",
+  "Gross (grams)": "মোট ওজন (গ্রাম)",
+  "Tare (grams)": "পাত্রের ওজন (গ্রাম)"
 }

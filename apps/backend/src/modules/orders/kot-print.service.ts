@@ -153,6 +153,8 @@ export class KotPrintService {
             kitchenNote: orderItem.kitchenNote,
             seatNumber: orderItem.seatNumber,
             allergyNote: orderItem.allergyNote,
+            grossWeightGrams: orderItem.grossWeightGrams,
+            tareWeightGrams: orderItem.tareWeightGrams,
             modifiers: orderItem.modifiers.map((m) => ({
               nameSnapshot: m.nameSnapshot,
             })),

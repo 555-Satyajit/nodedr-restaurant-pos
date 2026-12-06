@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "नंतरच्या कोर्सची किचन तिकिटे सुरू करेपर्यंत थांबवलेली असतात. क्रम महत्त्वाचा आहे: लहान क्रमांक आधी सुरू होतात.",
   "Delete the \"{name}\" course? This cannot be undone.": "\"{name}\" कोर्स हटवायचा? हे पूर्ववत करता येणार नाही.",
   "\"{name}\" added": "\"{name}\" जोडले",
-  "\"{name}\" deleted": "\"{name}\" हटवले"
+  "\"{name}\" deleted": "\"{name}\" हटवले",
+  "Gross (grams)": "एकूण वजन (ग्रॅम)",
+  "Tare (grams)": "भांड्याचे वजन (ग्रॅम)"
 }

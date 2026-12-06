@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "後続コースのキッチンチケットは、出すまで保留されます。順序が重要で、小さい番号から出されます。",
   "Delete the \"{name}\" course? This cannot be undone.": "「{name}」コースを削除しますか？この操作は元に戻せません。",
   "\"{name}\" added": "「{name}」を追加しました",
-  "\"{name}\" deleted": "「{name}」を削除しました"
+  "\"{name}\" deleted": "「{name}」を削除しました",
+  "Gross (grams)": "総重量（グラム）",
+  "Tare (grams)": "風袋（グラム）"
 }

@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "Küchentickets für spätere Gänge sind zurückgestellt, bis sie freigegeben werden. Die Reihenfolge zählt: Niedrigere Nummern werden zuerst freigegeben.",
   "Delete the \"{name}\" course? This cannot be undone.": "Den Gang „{name}“ löschen? Das kann nicht rückgängig gemacht werden.",
   "\"{name}\" added": "„{name}“ hinzugefügt",
-  "\"{name}\" deleted": "„{name}“ gelöscht"
+  "\"{name}\" deleted": "„{name}“ gelöscht",
+  "Gross (grams)": "Brutto (Gramm)",
+  "Tare (grams)": "Tara (Gramm)"
 }

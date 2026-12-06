@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "Phiếu bếp của các lượt món sau sẽ tạm giữ cho đến khi được kích hoạt. Thứ tự quan trọng: số nhỏ hơn được làm trước.",
   "Delete the \"{name}\" course? This cannot be undone.": "Xóa lượt món \"{name}\"? Không thể hoàn tác.",
   "\"{name}\" added": "Đã thêm \"{name}\"",
-  "\"{name}\" deleted": "Đã xóa \"{name}\""
+  "\"{name}\" deleted": "Đã xóa \"{name}\"",
+  "Gross (grams)": "Tổng (gam)",
+  "Tare (grams)": "Bì (gam)"
 }

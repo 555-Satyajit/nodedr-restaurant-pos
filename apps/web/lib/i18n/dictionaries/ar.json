@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "تبقى تذاكر المطبخ للأطباق اللاحقة معلّقة حتى يتم إطلاقها. الترتيب مهم: الأرقام الأصغر تُطلق أولًا.",
   "Delete the \"{name}\" course? This cannot be undone.": "حذف الطبق \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء.",
   "\"{name}\" added": "تمت إضافة \"{name}\"",
-  "\"{name}\" deleted": "تم حذف \"{name}\""
+  "\"{name}\" deleted": "تم حذف \"{name}\"",
+  "Gross (grams)": "الوزن الإجمالي (غرام)",
+  "Tare (grams)": "وزن الحاوية (غرام)"
 }

@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "后续轮次的厨房单会先挂起，直到被触发。顺序很重要：数字小的先触发。",
   "Delete the \"{name}\" course? This cannot be undone.": "删除“{name}”轮次？此操作无法撤销。",
   "\"{name}\" added": "已添加“{name}”",
-  "\"{name}\" deleted": "已删除“{name}”"
+  "\"{name}\" deleted": "已删除“{name}”",
+  "Gross (grams)": "毛重（克）",
+  "Tare (grams)": "皮重（克）"
 }

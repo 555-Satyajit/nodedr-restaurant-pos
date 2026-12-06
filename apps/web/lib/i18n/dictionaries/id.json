@@ -445,5 +445,7 @@
   "Kitchen tickets for later courses start on hold until fired. Order matters: lower numbers fire first.": "Tiket dapur untuk hidangan berikutnya ditahan sampai dijalankan. Urutan penting: angka lebih kecil dijalankan lebih dulu.",
   "Delete the \"{name}\" course? This cannot be undone.": "Hapus hidangan \"{name}\"? Tindakan ini tidak dapat dibatalkan.",
   "\"{name}\" added": "\"{name}\" ditambahkan",
-  "\"{name}\" deleted": "\"{name}\" dihapus"
+  "\"{name}\" deleted": "\"{name}\" dihapus",
+  "Gross (grams)": "Kotor (gram)",
+  "Tare (grams)": "Tara (gram)"
 }
