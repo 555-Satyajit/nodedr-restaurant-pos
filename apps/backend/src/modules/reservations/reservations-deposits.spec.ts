@@ -109,6 +109,7 @@ function makeService() {
     realtime as never,
     {} as never,
     {} as never,
+    {} as never,
   );
   return { svc, state, tx };
 }
