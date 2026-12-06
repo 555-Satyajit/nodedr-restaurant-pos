@@ -533,6 +533,8 @@ export class OrdersService {
               unitPriceSnapshot: line.menuItem.price,
               taxRateSnapshot: line.menuItem.taxRatePercent,
               recipeVersion: line.menuItem.recipeVersion,
+              weightGrams: line.weighted?.weightGrams ?? null,
+              weightPricePerKgSnapshot: line.weighted?.weightPricePerKg ?? null,
               // Nested create validates as the checked input (menuItem is
               // a connect), which takes the course relation, not the FK
               // scalar — passing courseId here is a runtime validation
@@ -715,6 +717,8 @@ export class OrdersService {
               unitPriceSnapshot: line.menuItem.price,
               taxRateSnapshot: line.menuItem.taxRatePercent,
               recipeVersion: line.menuItem.recipeVersion,
+              weightGrams: line.weighted?.weightGrams ?? null,
+              weightPricePerKgSnapshot: line.weighted?.weightPricePerKg ?? null,
               courseId: line.course?.id ?? null,
               courseNameSnapshot: line.course?.name ?? null,
               quantity: line.cartItem.quantity,
@@ -3160,7 +3164,39 @@ export class OrdersService {
     // snapshot, so KOTs, receipts, KDS and reports all show "(Half)" etc.
     let portionBase = Number(menuItem.price);
     let portionSuffix = '';
-    if (cartItem.portion === 'HALF' || cartItem.portion === 'FULL') {
+    let weighted: { weightGrams: number; weightPricePerKg: number } | null =
+      null;
+    if (menuItem.soldByWeight) {
+      // Weighed lines price from the scale/manual weight, never from a
+      // client-sent price: charge = per-kg price x grams, rounded once
+      // here (the same round2 the rest of pricing uses), then treated
+      // exactly like a portion base below (modifier gross-up etc.).
+      if (cartItem.portion) {
+        throw new BadRequestException(
+          `${menuItem.name} is sold by weight and has no portions`,
+        );
+      }
+      if (cartItem.quantity !== 1) {
+        throw new BadRequestException(
+          `${menuItem.name} is sold by weight as one weighed line`,
+        );
+      }
+      if (menuItem.weightPricePerKg == null) {
+        throw new BadRequestException(
+          `${menuItem.name} has no per-kg price configured`,
+        );
+      }
+      const grams = cartItem.weightGrams;
+      if (grams == null) {
+        throw new BadRequestException(`${menuItem.name} needs a weight`);
+      }
+      const perKg = Number(menuItem.weightPricePerKg);
+      portionBase = round2((perKg * grams) / 1000);
+      weighted = { weightGrams: grams, weightPricePerKg: perKg };
+      portionSuffix = ` (${grams} g)`;
+    } else if (cartItem.weightGrams != null) {
+      throw new BadRequestException(`${menuItem.name} is not sold by weight`);
+    } else if (cartItem.portion === 'HALF' || cartItem.portion === 'FULL') {
       if (menuItem.halfPrice == null) {
         throw new BadRequestException(
           `${menuItem.name} has no half/full portions`,
@@ -3233,6 +3269,7 @@ export class OrdersService {
       },
       selectedModifiers,
       priced,
+      weighted,
       course,
     };
   }

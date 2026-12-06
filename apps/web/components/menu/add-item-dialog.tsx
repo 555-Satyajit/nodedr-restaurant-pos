@@ -50,6 +50,8 @@ export function AddItemDialog({
   const [defaultCourseId, setDefaultCourseId] = useState<string>("");
   const [price, setPrice] = useState("");
   const [halfPrice, setHalfPrice] = useState("");
+  const [soldByWeight, setSoldByWeight] = useState(false);
+  const [weightPricePerKg, setWeightPricePerKg] = useState("");
   const [taxRatePercent, setTaxRatePercent] = useState("5");
   const [isVeg, setIsVeg] = useState(true);
   const [optionDrafts, setOptionDrafts] = useState<GroupDraft[]>([]);
@@ -73,6 +75,9 @@ export function AddItemDialog({
     setStationId("");
     setDefaultCourseId("");
     setPrice("");
+    setHalfPrice("");
+    setSoldByWeight(false);
+    setWeightPricePerKg("");
     setTaxRatePercent("5");
     setIsVeg(true);
     setOptionDrafts([]);
@@ -126,7 +131,9 @@ export function AddItemDialog({
         stationId: stationId || undefined,
         defaultCourseId: defaultCourseId || null,
         price: Number(price),
-        halfPrice: halfPrice.trim() === "" ? undefined : Number(halfPrice),
+        halfPrice: soldByWeight || halfPrice.trim() === "" ? undefined : Number(halfPrice),
+        soldByWeight,
+        weightPricePerKg: soldByWeight ? Number(weightPricePerKg) : undefined,
         taxRatePercent: Number(taxRatePercent),
         isVeg,
         isVegan: false,
@@ -289,6 +296,33 @@ export function AddItemDialog({
               <p className="text-xs text-muted-foreground">
                 {t("When set, the POS asks Half / Full / Custom. The price above is the Full portion.")}
               </p>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between rounded-xl border border-border/70 px-3.5 py-2.5">
+                <Label htmlFor="add-by-weight" className="cursor-pointer font-medium">
+                  {t("Sold by weight")}
+                </Label>
+                <Switch id="add-by-weight" checked={soldByWeight} onCheckedChange={setSoldByWeight} />
+              </div>
+              {soldByWeight && (
+                <>
+                  <Label htmlFor="add-per-kg">{t("Price per kg")}</Label>
+                  <Input
+                    id="add-per-kg"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={weightPricePerKg}
+                    onChange={(e) => setWeightPricePerKg(e.target.value)}
+                    required
+                    className="rounded-xl"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {t("Weighed items are priced by weight at the till; they cannot have portions or be combos.")}
+                  </p>
+                </>
+              )}
             </div>
 
             <div className="flex flex-col gap-2">
