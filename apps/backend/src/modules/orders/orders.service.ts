@@ -546,6 +546,8 @@ export class OrdersService {
               quantity: line.cartItem.quantity,
               lineTotal: line.priced.lineTotal,
               kitchenNote: line.cartItem.kitchenNote,
+              seatNumber: line.seat.seatNumber,
+              allergyNote: line.seat.allergyNote,
               // Half / Full / Custom as ordered (the name also says it); kept so a line can be told apart later.
               portion: line.cartItem.portion ?? null,
               modifiers: {
@@ -724,6 +726,8 @@ export class OrdersService {
               quantity: line.cartItem.quantity,
               lineTotal: line.priced.lineTotal,
               kitchenNote: line.cartItem.kitchenNote,
+              seatNumber: line.seat.seatNumber,
+              allergyNote: line.seat.allergyNote,
               // Half / Full / Custom as ordered (the name also says it); kept so a line can be told apart later.
               portion: line.cartItem.portion ?? null,
               modifiers: {
@@ -3041,6 +3045,8 @@ export class OrdersService {
             quantity: q,
             lineTotal: moved,
             kitchenNote: item.kitchenNote,
+            seatNumber: item.seatNumber,
+            allergyNote: item.allergyNote,
             status: item.status,
             portion: item.portion,
             portionRatio: item.portionRatio,
@@ -3269,6 +3275,12 @@ export class OrdersService {
       },
       selectedModifiers,
       priced,
+      // Per-diner assignment (#203), passed through for persistence.
+      // Trimmed here so whitespace-only notes store as null.
+      seat: {
+        seatNumber: cartItem.seatNumber ?? null,
+        allergyNote: cartItem.allergyNote?.trim() || null,
+      },
       weighted,
       course,
     };

@@ -12,9 +12,18 @@ export interface CartLine {
   weightGrams?: number;
   courseId?: string;
   courseName?: string;
+  // Per-diner assignment (#203): seat + staff allergy note for this line.
+  seatNumber?: number;
+  allergyNote?: string;
 }
 
 export type PortionKind = "HALF" | "FULL" | "CUSTOM";
+
+/** Per-diner assignment picked in the modifier dialog (#203). */
+export interface DinerAssignment {
+  seatNumber?: number;
+  allergyNote?: string;
+}
 
 export interface Portion {
   kind: PortionKind;
@@ -36,8 +45,8 @@ export function cartLineName(line: CartLine, t: (key: string) => string = (key) 
   return `${name} (${label})`;
 }
 
-export function cartLineKey(menuItemId: string, modifierIds: string[], portion?: Portion, courseId?: string, weightGrams?: number): string {
+export function cartLineKey(menuItemId: string, modifierIds: string[], portion?: Portion, courseId?: string, weightGrams?: number, seatNumber?: number, allergyNote?: string): string {
   const p = portion ? `${portion.kind}:${portion.customLabel ?? ""}:${portion.customPrice ?? ""}` : "";
   const w = weightGrams != null ? `w:${weightGrams}` : "";
-  return `${menuItemId}::${[...modifierIds].sort().join(",")}::${p}::${courseId ?? ""}::${w}`;
+  return `${menuItemId}::${[...modifierIds].sort().join(",")}::${p}::${courseId ?? ""}::${w}::${seatNumber ?? ""}::${allergyNote ?? ""}`;
 }

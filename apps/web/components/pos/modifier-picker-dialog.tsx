@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import type { Portion, PortionKind } from "@/components/pos/cart-line";
+import type { DinerAssignment, Portion, PortionKind } from "@/components/pos/cart-line";
 
 // Structural subset of an item, so both the staff POS menu and the public
 // QR menu can use this picker.
@@ -70,7 +70,7 @@ function ModifierPickerBody({
   pauseLabel?: string;
   formatPrice: (amount: number | string) => string;
   allowCustom: boolean;
-  onConfirm: (modifierIds: string[], modifierLabel: string, portion?: Portion, weightGrams?: number) => void;
+  onConfirm: (modifierIds: string[], modifierLabel: string, portion?: Portion, weightGrams?: number, diner?: DinerAssignment) => void;
 }) {
   const fmt = useStaffFormat();
   const { t } = useI18n();
@@ -86,6 +86,8 @@ function ModifierPickerBody({
   });
   const customPrice = prices[portionKind];
   const [selected, setSelected] = useState<Record<string, Set<string>>>(() => defaultSelection(item));
+  const [seatInput, setSeatInput] = useState("");
+  const [allergyInput, setAllergyInput] = useState("");
 
   const groups = item.modifierGroups.map((g) => g.modifierGroup);
 
@@ -113,6 +115,18 @@ function ModifierPickerBody({
       }
       weightGrams = grams;
     }
+    let diner: DinerAssignment | undefined;
+    {
+      const seat = seatInput.trim() === "" ? undefined : Number(seatInput);
+      if (seat !== undefined && (!Number.isFinite(seat) || !Number.isInteger(seat) || seat <= 0)) {
+        toast.error(t("Enter a seat number"));
+        return;
+      }
+      const allergyNote = allergyInput.trim() || undefined;
+      if (seat !== undefined || allergyNote) {
+        diner = { seatNumber: seat, allergyNote };
+      }
+    }
     let portion: Portion | undefined;
     if (hasPortions) {
       const price = Number(customPrice);
@@ -138,7 +152,7 @@ function ModifierPickerBody({
       .flatMap((g) => [...(selected[g.id] ?? [])].map((id) => g.modifiers.find((m) => m.id === id)?.name))
       .filter(Boolean)
       .join(", ");
-    onConfirm(allSelected, label, portion, weightGrams);
+    onConfirm(allSelected, label, portion, weightGrams, diner);
   };
 
   return (
@@ -224,6 +238,28 @@ function ModifierPickerBody({
             )}
           </div>
         )}
+        <div className="flex flex-col gap-2">
+          <h3 className="text-sm font-medium text-foreground">{t("Diner")}</h3>
+          <div className="grid grid-cols-[7rem_1fr] gap-2">
+            <Input
+              type="number"
+              inputMode="numeric"
+              min="1"
+              max="99"
+              placeholder={t("Seat (optional)")}
+              value={seatInput}
+              onChange={(e) => setSeatInput(e.target.value)}
+              aria-label={t("Seat (optional)")}
+            />
+            <Input
+              placeholder={t("Allergy note (optional)")}
+              maxLength={500}
+              value={allergyInput}
+              onChange={(e) => setAllergyInput(e.target.value)}
+              aria-label={t("Allergy note (optional)")}
+            />
+          </div>
+        </div>
         {groups.map((group) => (
           <div
             key={group.id}
@@ -289,7 +325,7 @@ export function ModifierPickerDialog({
   formatPrice?: (amount: number | string) => string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onConfirm: (modifierIds: string[], modifierLabel: string, portion?: Portion, weightGrams?: number) => void;
+  onConfirm: (modifierIds: string[], modifierLabel: string, portion?: Portion, weightGrams?: number, diner?: DinerAssignment) => void;
   allowCustom?: boolean;
 }) {
   const fmt = useStaffFormat();
@@ -303,8 +339,8 @@ export function ModifierPickerDialog({
             pauseLabel={pauseLabel}
             formatPrice={formatPrice ?? fmt.currency}
             allowCustom={allowCustom}
-            onConfirm={(modifierIds, label, portion, weightGrams) => {
-              onConfirm(modifierIds, label, portion, weightGrams);
+            onConfirm={(modifierIds, label, portion, weightGrams, diner) => {
+              onConfirm(modifierIds, label, portion, weightGrams, diner);
               onOpenChange(false);
             }}
           />

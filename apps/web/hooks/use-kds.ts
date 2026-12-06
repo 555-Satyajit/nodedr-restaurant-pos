@@ -37,6 +37,8 @@ export interface KotTicket {
       nameSnapshot: string;
       quantity: number;
       kitchenNote: string | null;
+      seatNumber: number | null;
+      allergyNote: string | null;
       modifiers: { nameSnapshot: string }[];
     };
   }[];

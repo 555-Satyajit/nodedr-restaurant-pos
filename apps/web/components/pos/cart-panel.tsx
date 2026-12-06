@@ -354,6 +354,15 @@ export function CartPanel({
                     {line.modifierLabel && (
                       <p className="text-xs text-muted-foreground">{line.modifierLabel}</p>
                     )}
+                    {line.allergyNote ? (
+                      <p className="text-xs font-semibold text-destructive">
+                        {line.seatNumber != null
+                          ? t("ALLERGY — Seat {seat}: {note} — please confirm with server", { seat: line.seatNumber, note: line.allergyNote })
+                          : t("ALLERGY: {note} — please confirm with server", { note: line.allergyNote })}
+                      </p>
+                    ) : line.seatNumber != null ? (
+                      <p className="text-xs text-muted-foreground">{t("Seat {number}", { number: line.seatNumber })}</p>
+                    ) : null}
                     {courses.length > 0 && onCourseChange && (
                       <Select
                         value={line.courseId ?? ""}
