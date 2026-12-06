@@ -394,5 +394,11 @@
   "Saved information may be out of date. Confirm with staff.": "সংরক্ষিত তথ্য পুরোনো হতে পারে। কর্মীদের সঙ্গে নিশ্চিত করে নিন।",
   "Unknown": "অজানা",
   "signup.setupTokenInvalid": "সঠিক সেটআপ টোকেন লিখুন। বর্তমান টোকেনের জন্য সার্ভার পরিচালককে জিজ্ঞাসা করুন।",
-  "signup.emailExists": "এই ইমেল দিয়ে আগেই একটি অ্যাকাউন্ট আছে। সাইন ইন করুন, অথবা অন্য একটি ইমেল ব্যবহার করুন।"
+  "signup.emailExists": "এই ইমেল দিয়ে আগেই একটি অ্যাকাউন্ট আছে। সাইন ইন করুন, অথবা অন্য একটি ইমেল ব্যবহার করুন।",
+  "Windows printer name": "Windows প্রিন্টারের নাম",
+  "Windows printer: {name}": "Windows প্রিন্টার: {name}",
+  "On Windows, printing goes through the installed printer queue above. Leave blank to auto-detect a POS printer on this PC.": "Windows-এ প্রিন্টিং উপরের ইনস্টল করা প্রিন্টার কিউয়ের মাধ্যমে হয়। এই পিসিতে POS প্রিন্টার স্বয়ংক্রিয়ভাবে শনাক্ত করতে ফাঁকা রাখুন।",
+  "Printer name saved": "প্রিন্টারের নাম সংরক্ষিত হয়েছে",
+  "Save printer name": "প্রিন্টারের নাম সংরক্ষণ করুন",
+  "Could not save the printer name": "প্রিন্টারের নাম সংরক্ষণ করা যায়নি"
 }

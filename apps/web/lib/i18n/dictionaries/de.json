@@ -394,5 +394,11 @@
   "Saved information may be out of date. Confirm with staff.": "Gespeicherte Angaben sind möglicherweise veraltet. Bitte beim Personal bestätigen.",
   "Unknown": "Unbekannt",
   "signup.setupTokenInvalid": "Geben Sie ein gültiges Einrichtungs-Token ein. Das aktuelle Token erhalten Sie vom Serverbetreiber.",
-  "signup.emailExists": "Mit dieser E-Mail-Adresse besteht bereits ein Konto. Melden Sie sich an oder verwenden Sie eine andere Adresse."
+  "signup.emailExists": "Mit dieser E-Mail-Adresse besteht bereits ein Konto. Melden Sie sich an oder verwenden Sie eine andere Adresse.",
+  "Windows printer name": "Windows-Druckername",
+  "Windows printer: {name}": "Windows-Drucker: {name}",
+  "On Windows, printing goes through the installed printer queue above. Leave blank to auto-detect a POS printer on this PC.": "Unter Windows wird über die oben installierte Druckerwarteschlange gedruckt. Leer lassen, um einen Kassendrucker an diesem PC automatisch zu erkennen.",
+  "Printer name saved": "Druckername gespeichert",
+  "Save printer name": "Druckernamen speichern",
+  "Could not save the printer name": "Der Druckername konnte nicht gespeichert werden"
 }

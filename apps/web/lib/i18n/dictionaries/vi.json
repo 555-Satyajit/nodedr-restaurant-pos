@@ -394,5 +394,11 @@
   "Saved information may be out of date. Confirm with staff.": "Thông tin đã lưu có thể đã cũ. Hãy xác nhận với nhân viên.",
   "Unknown": "Không rõ",
   "signup.setupTokenInvalid": "Nhập mã thiết lập hợp lệ. Hãy hỏi người vận hành máy chủ để lấy mã hiện tại.",
-  "signup.emailExists": "Email này đã có tài khoản. Hãy đăng nhập hoặc dùng email khác."
+  "signup.emailExists": "Email này đã có tài khoản. Hãy đăng nhập hoặc dùng email khác.",
+  "Windows printer name": "Tên máy in Windows",
+  "Windows printer: {name}": "Máy in Windows: {name}",
+  "On Windows, printing goes through the installed printer queue above. Leave blank to auto-detect a POS printer on this PC.": "Trên Windows, việc in đi qua hàng đợi máy in đã cài ở trên. Để trống để tự động nhận diện máy in POS trên máy tính này.",
+  "Printer name saved": "Đã lưu tên máy in",
+  "Save printer name": "Lưu tên máy in",
+  "Could not save the printer name": "Không thể lưu tên máy in"
 }

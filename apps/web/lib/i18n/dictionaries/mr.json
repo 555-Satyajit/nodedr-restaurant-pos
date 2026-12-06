@@ -394,5 +394,11 @@
   "Saved information may be out of date. Confirm with staff.": "जतन केलेली माहिती जुनी असू शकते. कर्मचाऱ्यांकडून खात्री करून घ्या.",
   "Unknown": "अज्ञात",
   "signup.setupTokenInvalid": "योग्य सेटअप टोकन टाका. सध्याच्या टोकनसाठी सर्व्हर चालवणाऱ्याला विचारा.",
-  "signup.emailExists": "या ईमेलने आधीच एक खाते आहे. साइन इन करा किंवा दुसरा ईमेल वापरा."
+  "signup.emailExists": "या ईमेलने आधीच एक खाते आहे. साइन इन करा किंवा दुसरा ईमेल वापरा.",
+  "Windows printer name": "Windows प्रिंटरचे नाव",
+  "Windows printer: {name}": "Windows प्रिंटर: {name}",
+  "On Windows, printing goes through the installed printer queue above. Leave blank to auto-detect a POS printer on this PC.": "Windows वर प्रिंटिंग वर स्थापित केलेल्या प्रिंटर रांगेतून होते. या पीसीवरील POS प्रिंटर आपोआप शोधण्यासाठी रिकामे ठेवा.",
+  "Printer name saved": "प्रिंटरचे नाव जतन केले",
+  "Save printer name": "प्रिंटरचे नाव जतन करा",
+  "Could not save the printer name": "प्रिंटरचे नाव जतन करता आले नाही"
 }
