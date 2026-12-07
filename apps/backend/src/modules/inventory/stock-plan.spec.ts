@@ -146,6 +146,75 @@ describe('planStockUsage', () => {
     ]);
   });
 
+  it('scales weighed DIRECT lines by recorded grams (quantities are per kg)', () => {
+    const items = map(
+      item({
+        id: 'cheese',
+        soldByWeight: true,
+        tracking: 'DIRECT',
+        stockIngredientId: 'cheese-wheel',
+        stockQuantityPerSale: 1,
+      }),
+    );
+    // 250 g of a per-kg-configured item deducts 0.25, not a full unit.
+    expect(
+      planStockUsage(
+        [{ menuItemId: 'cheese', quantity: 1, weightGrams: 250 }],
+        items,
+        [],
+      ).needs.get('cheese-wheel'),
+    ).toBe(0.25);
+    // 2 kg across two weighed lines deducts 2.
+    expect(
+      planStockUsage(
+        [
+          { menuItemId: 'cheese', quantity: 1, weightGrams: 1500 },
+          { menuItemId: 'cheese', quantity: 1, weightGrams: 500 },
+        ],
+        items,
+        [],
+      ).needs.get('cheese-wheel'),
+    ).toBe(2);
+  });
+
+  it('scales weighed RECIPE lines by recorded grams', () => {
+    const items = map(
+      item({
+        id: 'biryani',
+        soldByWeight: true,
+        tracking: 'RECIPE',
+        recipe: [{ ingredientId: 'rice', quantity: 0.8 }],
+      }),
+    );
+    // 500 g at 0.8/kg of rice -> 0.4.
+    expect(
+      planStockUsage(
+        [{ menuItemId: 'biryani', quantity: 1, weightGrams: 500 }],
+        items,
+        [],
+      ).needs.get('rice'),
+    ).toBe(0.4);
+  });
+
+  it('keeps per-unit behaviour when a weighed item has no recorded grams', () => {
+    const items = map(
+      item({
+        id: 'cheese',
+        soldByWeight: true,
+        tracking: 'DIRECT',
+        stockIngredientId: 'cheese-wheel',
+        stockQuantityPerSale: 1,
+      }),
+    );
+    expect(
+      planStockUsage(
+        [{ menuItemId: 'cheese', quantity: 2 }],
+        items,
+        [],
+      ).needs.get('cheese-wheel'),
+    ).toBe(2);
+  });
+
   it('ignores zero or negative quantities', () => {
     const items = map(
       item({

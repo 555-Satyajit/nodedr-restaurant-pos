@@ -315,7 +315,11 @@ export class InventoryService {
     branchId: string,
     userId: string,
     orderId: string,
-    lines: { menuItemId: string; quantity: number }[],
+    lines: {
+      menuItemId: string;
+      quantity: number;
+      weightGrams?: number | null;
+    }[],
   ): Promise<{ skipped: StockPlan['skipped'] }> {
     if (lines.length === 0) return { skipped: [] };
     const already = await tx.stockMovement.count({
@@ -353,7 +357,11 @@ export class InventoryService {
     branchId: string,
     userId: string,
     orderId: string,
-    lines: { menuItemId: string; quantity: number }[],
+    lines: {
+      menuItemId: string;
+      quantity: number;
+      weightGrams?: number | null;
+    }[],
   ): Promise<{ restored: number }> {
     const plan = await this.planFor(tx, lines);
     let restored = 0;
@@ -373,7 +381,11 @@ export class InventoryService {
 
   private async planFor(
     tx: Tx,
-    lines: { menuItemId: string; quantity: number }[],
+    lines: {
+      menuItemId: string;
+      quantity: number;
+      weightGrams?: number | null;
+    }[],
   ): Promise<StockPlan> {
     const ids = [...new Set(lines.map((l) => l.menuItemId))];
     const combos = await tx.comboComponent.findMany({
@@ -393,6 +405,7 @@ export class InventoryService {
           id: m.id,
           name: m.name,
           isCombo: m.isCombo,
+          soldByWeight: m.soldByWeight,
           tracking: m.inventoryTracking,
           stockIngredientId: m.stockIngredientId,
           stockQuantityPerSale: Number(m.stockQuantityPerSale),
