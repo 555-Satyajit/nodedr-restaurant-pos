@@ -286,6 +286,26 @@ function PosPageInner() {
     );
   };
 
+  // Per-line diner quick-entry from the cart (any line, including direct
+  // tap-to-add items that never went through the picker dialog).
+  const updateLineDiner = (
+    key: string,
+    seatNumber: number | undefined,
+    allergyNote: string | undefined,
+  ) => {
+    setLines((prev) =>
+      prev.map((l) => {
+        if (l.key !== key) return l;
+        return {
+          ...l,
+          key: cartLineKey(l.menuItemId, l.modifierIds, l.portion, l.courseId, l.weightGrams, seatNumber, allergyNote, l.grossWeightGrams, l.tareWeightGrams),
+          seatNumber,
+          allergyNote,
+        };
+      }),
+    );
+  };
+
   const updateLineCourse = (key: string, courseId: string | undefined) => {
     setLines((prev) =>
       prev.map((l) => {
@@ -595,6 +615,7 @@ function PosPageInner() {
                 ticketMode={ticketMode}
                 courses={activeCourses}
                 onCourseChange={updateLineCourse}
+                onDinerChange={updateLineDiner}
               />
             )}
           </Card>

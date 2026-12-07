@@ -63,6 +63,7 @@ export function CartPanel({
   ticketMode = "KDS",
   courses = [],
   onCourseChange,
+  onDinerChange,
 }: {
   lines: CartLine[];
   pauseLabels: ReadonlyMap<string, string>;
@@ -98,6 +99,12 @@ export function CartPanel({
   /** Active branch courses for the per-line course picker (empty = feature off). */
   courses?: { id: string; name: string }[];
   onCourseChange?: (key: string, courseId: string | undefined) => void;
+  /** Per-line diner seat/allergy quick-entry (any cart line, not just picker-added ones). */
+  onDinerChange?: (
+    key: string,
+    seatNumber: number | undefined,
+    allergyNote: string | undefined,
+  ) => void;
 }) {
   const fmt = useStaffFormat();
   const { t: translate, t } = useI18n();
@@ -120,6 +127,38 @@ export function CartPanel({
   const [minSchedule, setMinSchedule] = useState("");
   const canSubmit =
     lines.length > 0 && !hasPaused && (orderType !== "DINE_IN" || !!tableId) && deliveryReady && takeawayReady && !isSubmitting && !checkingTable;
+  // Per-line diner quick-entry draft. Kept local to the panel and committed
+  // on Done/Enter/toggle (never per keystroke): committing changes the
+  // line key (seat/allergy are part of it), which would remount the row
+  // and drop input focus mid-typing.
+  const [dinerDraft, setDinerDraft] = useState<{
+    key: string;
+    seat: string;
+    allergy: string;
+  } | null>(null);
+  const commitDinerDraft = () => {
+    if (!dinerDraft || !onDinerChange) return;
+    const seat = Number.parseInt(dinerDraft.seat, 10);
+    onDinerChange(
+      dinerDraft.key,
+      Number.isFinite(seat) && seat > 0 ? seat : undefined,
+      dinerDraft.allergy.trim() || undefined,
+    );
+  };
+  const toggleDinerDraft = (line: CartLine) => {
+    if (dinerDraft?.key === line.key) {
+      commitDinerDraft();
+      setDinerDraft(null);
+      return;
+    }
+    // Switching lines commits the previous draft first so nothing is lost.
+    commitDinerDraft();
+    setDinerDraft({
+      key: line.key,
+      seat: line.seatNumber != null ? String(line.seatNumber) : "",
+      allergy: line.allergyNote ?? "",
+    });
+  };
 
   return (
     <div className="flex h-full flex-col gap-4">
@@ -363,6 +402,53 @@ export function CartPanel({
                     ) : line.seatNumber != null ? (
                       <p className="text-xs text-muted-foreground">{t("Seat {number}", { number: line.seatNumber })}</p>
                     ) : null}
+                    {onDinerChange && (
+                      <div className="mt-0.5">
+                        <button
+                          type="button"
+                          className="text-xs font-medium text-primary hover:underline"
+                          aria-expanded={dinerDraft?.key === line.key}
+                          onClick={() => toggleDinerDraft(line)}
+                        >
+                          {translate("Seat & allergy")}
+                        </button>
+                        {dinerDraft?.key === line.key && (
+                          <form
+                            className="mt-1 flex flex-col gap-1"
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              commitDinerDraft();
+                              setDinerDraft(null);
+                            }}
+                          >
+                            <div className="flex gap-1">
+                              <Input
+                                className="h-9 w-24"
+                                inputMode="numeric"
+                                placeholder={translate("Seat (optional)")}
+                                aria-label={translate("Seat (optional)")}
+                                value={dinerDraft.seat}
+                                onChange={(e) =>
+                                  setDinerDraft({ ...dinerDraft, seat: e.target.value })
+                                }
+                              />
+                              <Button type="submit" variant="outline" size="sm" className="h-9 shrink-0">
+                                {translate("Done")}
+                              </Button>
+                            </div>
+                            <Input
+                              className="h-9"
+                              placeholder={translate("Allergy note (optional)")}
+                              aria-label={translate("Allergy note (optional)")}
+                              value={dinerDraft.allergy}
+                              onChange={(e) =>
+                                setDinerDraft({ ...dinerDraft, allergy: e.target.value })
+                              }
+                            />
+                          </form>
+                        )}
+                      </div>
+                    )}
                     {courses.length > 0 && onCourseChange && (
                       <Select
                         value={line.courseId ?? ""}
