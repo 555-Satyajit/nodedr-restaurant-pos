@@ -30,6 +30,8 @@ interface PublicMenuItem {
   name: string;
   description: string | null;
   price: string;
+  soldByWeight?: boolean;
+  weightPricePerKg?: string | null;
   taxRatePercent: string;
   pausedUntil: string | null;
   isVeg: boolean;
@@ -54,6 +56,9 @@ interface CartLine {
   label: string;
   unitPrice: number;
   quantity: number;
+  weightGrams?: number;
+  grossWeightGrams?: number;
+  tareWeightGrams?: number;
 }
 
 interface PublicStatus {
@@ -275,7 +280,19 @@ export default function PublicMenuPage({
     onError: (e) => setPayError(e instanceof ApiError ? e.message : "order.changeFailed"),
   });
 
-  const items = cart.map((l) => ({ menuItemId: l.menuItemId, quantity: l.quantity, modifierIds: l.modifierIds }));
+  const items = cart.map((l) => ({
+    menuItemId: l.menuItemId,
+    quantity: l.quantity,
+    modifierIds: l.modifierIds,
+    ...(l.weightGrams
+      ? {
+          weightGrams: l.weightGrams,
+          ...(l.grossWeightGrams != null
+            ? { grossWeightGrams: l.grossWeightGrams, tareWeightGrams: l.tareWeightGrams ?? 0 }
+            : {}),
+        }
+      : {}),
+  }));
   const orderRequest = { items, payment: payChoice, guestName };
   const placeOrder = useMutation({
     mutationFn: (body: typeof orderRequest) => {
@@ -328,20 +345,52 @@ export default function PublicMenuPage({
   const quantityOfItem = (itemId: string) =>
     cart.filter((l) => l.menuItemId === itemId).reduce((sum, l) => sum + l.quantity, 0);
 
-  const addLine = (item: PublicMenuItem, modifierIds: string[], label: string, extra: number) => {
+  const addLine = (
+    item: PublicMenuItem,
+    modifierIds: string[],
+    label: string,
+    extra: number,
+    weightGrams?: number,
+    weighing?: { grossWeightGrams: number; tareWeightGrams: number },
+  ) => {
     if (pauseLabels.has(item.id)) return;
-    const key = `${item.id}:${[...modifierIds].sort().join(",")}`;
+    const key = `${item.id}:${[...modifierIds].sort().join(",")}:${weightGrams ?? ""}:${weighing?.grossWeightGrams ?? ""}:${weighing?.tareWeightGrams ?? ""}`;
+    // Weighed lines are quantity-1 by construction: each weighing is its
+    // own line (the shared picker collects grams whenever the item is
+    // sold by weight; the server prices per kg authoritatively).
+    const unitPrice = weightGrams
+      ? toInclusivePrice(
+          Math.round((Number(item.weightPricePerKg ?? 0) * weightGrams) / 1000 * 100) / 100 + extra,
+          Number(item.taxRatePercent ?? 0),
+          data?.taxMode ?? "INCLUSIVE",
+        )
+      : displayPrice(item, extra);
+    const lineLabel = weightGrams
+      ? [label, `${weightGrams} g`].filter(Boolean).join(" · ")
+      : label;
     setCart((prev) => {
-      const existing = prev.find((l) => l.key === key);
-      if (existing) return prev.map((l) => (l.key === key ? { ...l, quantity: l.quantity + 1 } : l));
+      if (!weightGrams) {
+        const existing = prev.find((l) => l.key === key);
+        if (existing) return prev.map((l) => (l.key === key ? { ...l, quantity: l.quantity + 1 } : l));
+      }
       return [
         ...prev,
-        { key, menuItemId: item.id, modifierIds, label, unitPrice: displayPrice(item, extra), quantity: 1 },
+        {
+          key,
+          menuItemId: item.id,
+          modifierIds,
+          label: lineLabel,
+          unitPrice,
+          quantity: 1,
+          weightGrams,
+          grossWeightGrams: weighing?.grossWeightGrams,
+          tareWeightGrams: weighing?.tareWeightGrams,
+        },
       ];
     });
   };
   const handleAdd = (item: PublicMenuItem) => {
-    if (item.modifierGroups.length > 0) setPickerItem(item);
+    if (item.soldByWeight || item.modifierGroups.length > 0) setPickerItem(item);
     else addLine(item, [], "", 0);
   };
   const removeOne = (itemId: string) =>
@@ -486,7 +535,9 @@ export default function PublicMenuPage({
                               </p>
                             )}
                             <span className="mt-1 block text-sm font-medium tabular-nums text-foreground">
-                              {formatPrice(displayPrice(item))}
+                              {item.soldByWeight
+                                ? `${formatPrice(item.weightPricePerKg ?? "0")} / kg`
+                                : formatPrice(displayPrice(item))}
                             </span>
                           </div>
                         </div>
@@ -636,13 +687,13 @@ export default function PublicMenuPage({
         formatPrice={formatPrice}
         open={!!pickerItem}
         onOpenChange={(open) => !open && setPickerItem(null)}
-        onConfirm={(ids, label) => {
+        onConfirm={(ids, label, _portion, weightGrams, _diner, weighing) => {
           if (!pickerItem) return;
           const extra = ids.reduce((sum, id) => {
             const m = pickerItem.modifierGroups.flatMap((g) => g.modifierGroup.modifiers).find((x) => x.id === id);
             return sum + (m ? Number(m.priceAdjustment) : 0);
           }, 0);
-          addLine(pickerItem, ids, label, extra);
+          addLine(pickerItem, ids, label, extra, weightGrams, weighing);
         }}
       />
 

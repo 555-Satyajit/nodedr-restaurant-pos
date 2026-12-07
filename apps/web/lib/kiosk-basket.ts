@@ -24,7 +24,7 @@ export function toInclusiveUnitPrice(
 
 export interface BasketLine {
   allergenInformation?: AllergenSummary;
-  /** item id + sorted modifier ids: same item, same options => same line */
+  /** item id + sorted modifier ids (+ weight): same item, same options => same line */
   key: string;
   menuItemId: string;
   name: string;
@@ -32,21 +32,33 @@ export interface BasketLine {
   modifierLabel: string;
   unitPrice: number;
   quantity: number;
+  /** Recorded net grams for sell-by-weight lines (quantity always 1). */
+  weightGrams?: number;
+  grossWeightGrams?: number;
+  tareWeightGrams?: number;
 }
 
 export const MAX_LINE_QUANTITY = 20;
 export const MAX_LINES = 50;
 
-export function lineKey(menuItemId: string, modifierIds: string[]): string {
-  return `${menuItemId}:${[...modifierIds].sort().join(",")}`;
+export function lineKey(
+  menuItemId: string,
+  modifierIds: string[],
+  weight?: { weightGrams?: number; grossWeightGrams?: number; tareWeightGrams?: number },
+): string {
+  return `${menuItemId}:${[...modifierIds].sort().join(",")}:${weight?.weightGrams ?? ""}:${weight?.grossWeightGrams ?? ""}:${weight?.tareWeightGrams ?? ""}`;
 }
 
 export function addToBasket(
   basket: BasketLine[],
   line: Omit<BasketLine, "key" | "quantity">,
 ): BasketLine[] {
-  const key = lineKey(line.menuItemId, line.modifierIds);
-  const existing = basket.find((l) => l.key === key);
+  const key = lineKey(line.menuItemId, line.modifierIds, line);
+  // Weighed lines never merge into a quantity: each weighing is its own
+  // line (the server only accepts quantity 1 for them).
+  const existing = line.weightGrams
+    ? undefined
+    : basket.find((l) => l.key === key);
   if (existing) {
     return basket.map((l) =>
       l.key === key ? { ...l, quantity: Math.min(l.quantity + 1, MAX_LINE_QUANTITY) } : l,
@@ -87,6 +99,14 @@ export function toOrderItems(basket: BasketLine[]) {
     menuItemId: l.menuItemId,
     quantity: l.quantity,
     modifierIds: l.modifierIds,
+    ...(l.weightGrams
+      ? {
+          weightGrams: l.weightGrams,
+          ...(l.grossWeightGrams != null
+            ? { grossWeightGrams: l.grossWeightGrams, tareWeightGrams: l.tareWeightGrams ?? 0 }
+            : {}),
+        }
+      : {}),
   }));
 }
 
