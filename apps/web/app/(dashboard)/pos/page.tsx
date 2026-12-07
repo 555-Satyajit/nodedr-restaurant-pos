@@ -293,17 +293,42 @@ function PosPageInner() {
     seatNumber: number | undefined,
     allergyNote: string | undefined,
   ) => {
-    setLines((prev) =>
-      prev.map((l) => {
-        if (l.key !== key) return l;
-        return {
-          ...l,
-          key: cartLineKey(l.menuItemId, l.modifierIds, l.portion, l.courseId, l.weightGrams, seatNumber, allergyNote, l.grossWeightGrams, l.tareWeightGrams),
-          seatNumber,
-          allergyNote,
-        };
-      }),
-    );
+    setLines((prev) => {
+      const edited = prev.find((l) => l.key === key);
+      if (!edited) return prev;
+      const targetKey = cartLineKey(edited.menuItemId, edited.modifierIds, edited.portion, edited.courseId, edited.weightGrams, seatNumber, allergyNote, edited.grossWeightGrams, edited.tareWeightGrams);
+      // Another line may already carry the edited configuration (same item
+      // apart from seat/allergy). Reusing its key would make both rows share
+      // increment/remove actions, so resolve the collision first.
+      const existing = prev.find((l) => l.key !== key && l.key === targetKey);
+      if (!existing) {
+        return prev.map((l) =>
+          l.key !== key ? l : { ...l, key: targetKey, seatNumber, allergyNote },
+        );
+      }
+      if (edited.weightGrams != null || existing.weightGrams != null) {
+        // Weighed lines never merge (quantity stays 1; the weight is the
+        // quantity), so keep this line separate under a unique suffixed key.
+        const taken = new Set(
+          prev.filter((l) => l.key !== key).map((l) => l.key),
+        );
+        let suffix = 2;
+        while (taken.has(`${targetKey}#${suffix}`)) suffix += 1;
+        const uniqueKey = `${targetKey}#${suffix}`;
+        return prev.map((l) =>
+          l.key !== key ? l : { ...l, key: uniqueKey, seatNumber, allergyNote },
+        );
+      }
+      // Identical non-weighed configuration: fold the edited quantity into
+      // the existing line and drop the edited row.
+      return prev
+        .map((l) =>
+          l.key === existing.key
+            ? { ...l, quantity: l.quantity + edited.quantity }
+            : l,
+        )
+        .filter((l) => l.key !== key);
+    });
   };
 
   const updateLineCourse = (key: string, courseId: string | undefined) => {

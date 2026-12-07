@@ -5,6 +5,7 @@ import { Bike, Clock, Minus, Plus, ShoppingBag, ShoppingCart, Trash2, UtensilsCr
 import { useState } from "react";
 import { PauseBadge } from "@/components/menu/pause-badge";
 import { useI18n } from "@/lib/i18n/context";
+import { toast } from "@/lib/toast";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -136,23 +137,39 @@ export function CartPanel({
     seat: string;
     allergy: string;
   } | null>(null);
-  const commitDinerDraft = () => {
-    if (!dinerDraft || !onDinerChange) return;
-    const seat = Number.parseInt(dinerDraft.seat, 10);
+  // Returns false only when the seat text is invalid, so callers keep the
+  // draft open for correction instead of closing/switching away from it.
+  const commitDinerDraft = (): boolean => {
+    if (!dinerDraft || !onDinerChange) return true;
+    const trimmedSeat = dinerDraft.seat.trim();
+    let seat: number | undefined;
+    if (trimmedSeat !== "") {
+      // Full-string validation: parseInt alone would silently accept "2.5"
+      // or "3abc" as seats 2/3.
+      const parsed = /^\d+$/.test(trimmedSeat)
+        ? Number.parseInt(trimmedSeat, 10)
+        : NaN;
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        toast.error(translate("Enter a seat number"));
+        return false;
+      }
+      seat = parsed;
+    }
     onDinerChange(
       dinerDraft.key,
-      Number.isFinite(seat) && seat > 0 ? seat : undefined,
+      seat,
       dinerDraft.allergy.trim() || undefined,
     );
+    return true;
   };
   const toggleDinerDraft = (line: CartLine) => {
     if (dinerDraft?.key === line.key) {
-      commitDinerDraft();
-      setDinerDraft(null);
+      if (commitDinerDraft()) setDinerDraft(null);
       return;
     }
-    // Switching lines commits the previous draft first so nothing is lost.
-    commitDinerDraft();
+    // Switching lines commits the previous draft first so nothing is lost;
+    // an invalid seat keeps the previous draft open instead of switching.
+    if (!commitDinerDraft()) return;
     setDinerDraft({
       key: line.key,
       seat: line.seatNumber != null ? String(line.seatNumber) : "",
@@ -417,8 +434,7 @@ export function CartPanel({
                             className="mt-1 flex flex-col gap-1"
                             onSubmit={(e) => {
                               e.preventDefault();
-                              commitDinerDraft();
-                              setDinerDraft(null);
+                              if (commitDinerDraft()) setDinerDraft(null);
                             }}
                           >
                             <div className="flex gap-1">
