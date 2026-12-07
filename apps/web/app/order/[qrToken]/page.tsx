@@ -536,7 +536,7 @@ export default function PublicMenuPage({
                             )}
                             <span className="mt-1 block text-sm font-medium tabular-nums text-foreground">
                               {item.soldByWeight
-                                ? `${formatPrice(item.weightPricePerKg ?? "0")} / kg`
+                                ? `${formatPrice(toInclusivePrice(Number(item.weightPricePerKg ?? 0), Number(item.taxRatePercent ?? 0), data?.taxMode ?? "INCLUSIVE"))} / kg`
                                 : formatPrice(displayPrice(item))}
                             </span>
                           </div>

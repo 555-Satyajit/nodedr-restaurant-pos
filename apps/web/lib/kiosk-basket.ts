@@ -53,9 +53,27 @@ export function addToBasket(
   basket: BasketLine[],
   line: Omit<BasketLine, "key" | "quantity">,
 ): BasketLine[] {
-  const key = lineKey(line.menuItemId, line.modifierIds, line);
+  const baseKey = lineKey(line.menuItemId, line.modifierIds, line);
   // Weighed lines never merge into a quantity: each weighing is its own
-  // line (the server only accepts quantity 1 for them).
+  // line (the server only accepts quantity 1 for them). Repeated identical
+  // weighings must still get distinct keys, otherwise changeQuantity /
+  // removeLine (which match by key) would hit every identical line at once.
+  // lineKey() stays deterministic for the base; duplicates get `#<n>` where
+  // n is the count of existing lines sharing the base key.
+  let key = baseKey;
+  if (line.weightGrams != null) {
+    const sharing = basket.filter(
+      (l) => l.key === baseKey || l.key.startsWith(`${baseKey}#`),
+    ).length;
+    if (sharing > 0) {
+      let suffix = sharing;
+      key = `${baseKey}#${suffix}`;
+      while (basket.some((l) => l.key === key)) {
+        suffix += 1;
+        key = `${baseKey}#${suffix}`;
+      }
+    }
+  }
   const existing = line.weightGrams
     ? undefined
     : basket.find((l) => l.key === key);
@@ -70,6 +88,15 @@ export function addToBasket(
 
 /** Change a line by delta; reaching 0 removes it. Unknown keys are ignored. */
 export function changeQuantity(basket: BasketLine[], key: string, delta: number): BasketLine[] {
+  // Weighed lines are quantity-1 by construction: the server rejects
+  // quantity > 1 for them, so incrementing one must be a no-op. (To add
+  // more of the same item, weigh another line.)
+  if (
+    delta > 0 &&
+    basket.some((l) => l.key === key && l.weightGrams != null)
+  ) {
+    return basket;
+  }
   return basket
     .map((l) =>
       l.key === key ? { ...l, quantity: Math.min(l.quantity + delta, MAX_LINE_QUANTITY) } : l,

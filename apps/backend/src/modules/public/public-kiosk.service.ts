@@ -94,6 +94,13 @@ export class PublicKioskService {
               menuItemId: i.menuItemId,
               quantity: i.quantity,
               modifierIds: i.modifierIds,
+              ...(i.weightGrams != null ? { weightGrams: i.weightGrams } : {}),
+              ...(i.grossWeightGrams != null
+                ? { grossWeightGrams: i.grossWeightGrams }
+                : {}),
+              ...(i.tareWeightGrams != null
+                ? { tareWeightGrams: i.tareWeightGrams }
+                : {}),
             })),
           },
           // ONLINE channel => category visibility + guest modifier limits

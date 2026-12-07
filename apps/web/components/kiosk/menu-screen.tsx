@@ -184,7 +184,7 @@ export function MenuScreen({
                         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                           <span className="text-[1.35rem] font-bold tabular-nums">
                             {item.soldByWeight
-                              ? `${fmt(Number(item.weightPricePerKg ?? 0))} / kg`
+                              ? `${fmt(toInclusiveUnitPrice(Number(item.weightPricePerKg ?? 0), Number(item.taxRatePercent), menu.taxMode))} / kg`
                               : fmt(unit(item))}
                           </span>
                           <KButton disabled={pauseLabels.has(item.id)} onClick={() => add(item)} aria-label={`${t("kiosk.menu.add")} ${item.name}`}>
