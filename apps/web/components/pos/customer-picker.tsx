@@ -30,6 +30,7 @@ export function CustomerPicker({
         </div>
         <button
           type="button"
+          aria-label={t("Remove")}
           onClick={() => onSelect(null)}
           className="text-muted-foreground hover:text-destructive"
         >
