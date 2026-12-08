@@ -44,6 +44,9 @@ interface ReceiptOrder {
   createdAt: Date;
   table: { label: string } | null;
   customer: { name: string; phone: string | null } | null;
+  /** Delivery destination snapshot; printed on DELIVERY bills. */
+  deliveryAddress?: string | null;
+  deliveryPincode?: string | null;
   subtotal: number;
   discountAmount: number;
   taxAmount: number;
@@ -265,6 +268,7 @@ export function buildReceiptHtml({
       Order: #${esc(order.orderNumber)} · ${esc(order.type.replace('_', ' '))}
       ${order.table ? `<br>Table: ${esc(order.table.label)}` : ''}
       ${order.customer ? `<br>Guest: ${esc(order.customer.name)}${order.customer.phone ? ` · ${esc(order.customer.phone)}` : ''}` : ''}
+      ${order.deliveryAddress ? `<br>Deliver to: ${esc(order.deliveryAddress)}${order.deliveryPincode ? ` · ${esc(order.deliveryPincode)}` : ''}` : ''}
     </p>
     <hr class="rule">
     <table>

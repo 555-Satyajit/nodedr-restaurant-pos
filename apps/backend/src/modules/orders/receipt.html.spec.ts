@@ -48,6 +48,20 @@ const verifactu = {
 };
 
 describe('receipt HTML with VERI*FACTU', () => {
+  it('prints the delivery address and pincode on a delivery bill', () => {
+    const html = buildReceiptHtml({
+      ...base,
+      order: {
+        ...base.order,
+        type: 'DELIVERY',
+        deliveryAddress: '12 MG Road, Flat 4B',
+        deliveryPincode: '700001',
+      },
+    });
+    expect(html).toContain('Deliver to: 12 MG Road, Flat 4B');
+    expect(html).toContain('700001');
+  });
+
   it('prints reais and the restaurant local time on an HTML bill', () => {
     const restaurant = {
       ...base,

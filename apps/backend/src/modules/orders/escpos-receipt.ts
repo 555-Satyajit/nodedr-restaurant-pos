@@ -50,6 +50,9 @@ export interface EscposReceiptOrder {
   createdAt: Date;
   table: { label: string } | null;
   customer: { name: string; phone: string | null } | null;
+  /** Delivery destination snapshot; printed on DELIVERY bills. */
+  deliveryAddress?: string | null;
+  deliveryPincode?: string | null;
   subtotal: number;
   discountAmount: number;
   taxAmount: number;
@@ -161,6 +164,10 @@ export function buildReceiptEscPosJob({
     w.text(
       `Guest: ${order.customer.name}${order.customer.phone ? ` - ${order.customer.phone}` : ''}`,
     );
+  }
+  if (order.deliveryAddress) {
+    w.text(`Deliver to: ${order.deliveryAddress}`);
+    if (order.deliveryPincode) w.text(`Pincode: ${order.deliveryPincode}`);
   }
   w.rule();
 
