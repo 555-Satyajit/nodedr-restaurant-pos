@@ -39,6 +39,8 @@ overrides:
   source-map-js: ^1.2.2
   postcss-selector-parser: ^7.1.6
   uuid: ^11.1.1
+  # GHSA-2756-j7rr-9464 (Zip Slip in unzipper <=0.12.3), transitive via exceljs.
+  unzipper: ^0.12.4
   zod: ^4.6.6
   body-parser: ^2.4.0
 allowBuilds:
