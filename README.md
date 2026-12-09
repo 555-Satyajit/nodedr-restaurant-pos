@@ -66,6 +66,7 @@ Pick the one that fits. The server (back office, tills, kitchen display) runs on
 | **Runtipi / Umbrel / Portainer** | Add the community store or template URL from [orderrestro-app-stores](https://github.com/Raktim94/orderrestro-app-stores) |
 | **CapRover** | Third-party store `https://raktim94.github.io/one-click-apps` (needs 1.48.1 or newer) |
 | **Dokploy** | Template `orderrestro` once [Dokploy/templates#1523](https://github.com/Dokploy/templates/pull/1523) is merged |
+| **Cosmos Cloud / Easypanel** | Templates submitted: [cosmos-servapps-official#355](https://github.com/azukaar/cosmos-servapps-official/pull/355), [easypanel-io/templates#1767](https://github.com/easypanel-io/templates/pull/1767) (available once merged) |
 | **Windows 10/11** | [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NRG9BVFCMN5), or run `winget install --id 9NRG9BVFCMN5 --source msstore` in PowerShell ([build notes](windows/msix/README.md)) |
 | **Downloads and checksums** | [Latest release](https://github.com/Raktim94/nodedr-restaurant-pos/releases/latest) (`.deb` for amd64 and arm64, with `.sha256` files) |
 
