@@ -18,7 +18,9 @@ import { ProductGrid } from "@/components/pos/product-grid";
 import { Card } from "@/components/ui/card";
 import { useBranch } from "@/hooks/use-branch";
 import { useDisplaySettings } from "@/hooks/use-settings";
+import type { Customer } from "@/hooks/use-customers";
 import { useCourses, useMenuItems, type MenuItem } from "@/hooks/use-menu";
+import { phoneDigits } from "@/lib/phone";
 import { toInclusivePrice } from "@/lib/pricing-preview";
 import { findItemByCode, pushKey, SCAN_MAX_GAP_MS, type ScanBuffer } from "@/lib/pos-scan";
 import { useMenuPauseLabels } from "@/hooks/use-menu-pauses";
@@ -34,13 +36,17 @@ import {
 } from "@/hooks/use-orders";
 import { useFloors, type RestaurantTable } from "@/hooks/use-tables";
 import { Button } from "@/components/ui/button";
-import { ApiError } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 export default function PosPage() {
+  const { branchId } = useBranch();
   return (
     <Suspense fallback={null}>
-      <PosPageInner />
+      {/* Branch-scoped till state (cart, table, customer, active checkout)
+          must never survive a branch switch: menu/items/tables/customers
+          are all branch-owned, and the server rejects cross-branch ids. */}
+      <PosPageInner key={branchId ?? ""} />
     </Suspense>
   );
 }
@@ -86,6 +92,10 @@ function PosPageInner() {
     }
   }, [preselectedTableId]);
   const handleOrderTypeChange = (next: PosOrderType) => {
+    // A customer identified by one tab's phone must never carry over to a
+    // bill of another type typed for a different person.
+    setCartCustomer(null);
+    setRemovedCustomerDigits(null);
     setOrderType(next);
     try {
       localStorage.setItem("pos-order-type", next);
@@ -93,8 +103,24 @@ function PosPageInner() {
       return;
     }
   };
-  const [delivery, setDelivery] = useState<DeliveryDetails>({ address: "", pincode: "", phone: "" });
+  const [delivery, setDelivery] = useState<DeliveryDetails>({ customerName: "", address: "", pincode: "", phone: "" });
   const [takeaway, setTakeaway] = useState<TakeawayDetails>({ customerName: "", phone: "" });
+  const [dineInPhone, setDineInPhone] = useState("");
+  // Customer identified by the typed phone number at cart stage; attached
+  // to the order at creation and handed to checkout already selected.
+  const [cartCustomer, setCartCustomer] = useState<Customer | null>(null);
+  // Digits whose identified customer the cashier explicitly removed (✕):
+  // order creation must skip phone linking for this exact number while
+  // keeping it as guest contact detail. Cleared when a customer is
+  // (re)attached, on tab switch, and on reset.
+  const [removedCustomerDigits, setRemovedCustomerDigits] = useState<string | null>(null);
+  const handleCartCustomerChange = (c: Customer | null) => {
+    setCartCustomer(c);
+    if (c) setRemovedCustomerDigits(null);
+  };
+  // Set from the create response when the server linked/created a customer
+  // the cart-stage lookup had not identified (checkout picker locks then).
+  const [createdWithCustomer, setCreatedWithCustomer] = useState(false);
   const [scheduledFor, setScheduledFor] = useState("");
   const [tableId, setTableIdRaw] = useState(preselectedTableId);
   // Unsent cart per table, so switching tables never moves or loses items.
@@ -105,6 +131,12 @@ function PosPageInner() {
     setDrafts(r.drafts);
     setLines(r.lines);
     setSelectedBillId(null);
+    // Phone identity is scoped to the table draft like the lines are: a
+    // customer identified for table A must never ride onto table B's bill
+    // when the cashier switches tables before sending.
+    setCartCustomer(null);
+    setRemovedCustomerDigits(null);
+    setDineInPhone("");
     setTableIdRaw(next);
   };
   const [selectedBillId, setSelectedBillId] = useState<string | null>(null);
@@ -158,6 +190,15 @@ function PosPageInner() {
     orderType === "DINE_IN" && !!tableId && (openBillsQuery.isPending || openBillsQuery.isFetching);
   const existingOrder =
     existingOrders?.find((o) => o.id === selectedBillId) ?? existingOrders?.[0];
+
+  // Adding items to an existing bill: that bill's customer (if any) is the
+  // identity — a cart-stage phone match must not attach to it silently.
+  const [seenExistingId, setSeenExistingId] = useState(existingOrder?.id ?? "");
+  const existingIdNow = existingOrder?.id ?? "";
+  if (existingIdNow !== seenExistingId) {
+    setSeenExistingId(existingIdNow);
+    if (existingIdNow) setCartCustomer(null);
+  }
 
   // If the selected bill no longer exists (e.g. closed by another terminal),
   // clear the selection so we don't silently bill the wrong order.
@@ -428,14 +469,34 @@ function PosPageInner() {
       {
         type: orderType,
         tableId: orderType === "DINE_IN" ? tableId : undefined,
+        ...(cartCustomer ? { customerId: cartCustomer.id } : {}),
+        ...(!cartCustomer &&
+        removedCustomerDigits !== null &&
+        phoneDigits(
+          orderType === "TAKEAWAY" ? takeaway.phone : orderType === "DINE_IN" ? dineInPhone : delivery.phone,
+        ) === removedCustomerDigits
+          ? { skipCustomerResolution: true }
+          : {}),
         ...(orderType === "TAKEAWAY" && takeaway.customerName.trim()
           ? { guestName: takeaway.customerName.trim() }
+          : {}),
+        ...(orderType === "DELIVERY" && delivery.customerName.trim()
+          ? { guestName: delivery.customerName.trim() }
           : {}),
         ...(orderType === "TAKEAWAY" && takeaway.phone.trim()
           ? { guestPhone: takeaway.phone.trim() }
           : {}),
+        ...(orderType === "DINE_IN" && dineInPhone.trim()
+          ? { guestPhone: dineInPhone.trim() }
+          : {}),
         ...(orderType === "DELIVERY"
-          ? { delivery: { ...delivery, pincode: delivery.pincode.trim() || undefined } }
+          ? {
+              delivery: {
+                address: delivery.address,
+                pincode: delivery.pincode.trim() || undefined,
+                phone: delivery.phone,
+              },
+            }
           : {}),
         ...(orderType !== "DINE_IN" && scheduledFor
           ? { scheduledFor: new Date(scheduledFor).toISOString() }
@@ -445,7 +506,26 @@ function PosPageInner() {
       {
         onSuccess: (order) => {
           setDrafts((d) => clearDraft(d, sentTableId));
-          setActiveCustomer(null);
+          const createdCustomerId = order.customerId ?? null;
+          setCreatedWithCustomer(!!createdCustomerId);
+          if (createdCustomerId && createdCustomerId !== cartCustomer?.id) {
+            // Server linked/created a customer the cart lookup had not
+            // identified (typed name + new number): fetch it so checkout
+            // shows (and locks to) the customer actually on the bill.
+            void api
+              .get<Customer>(`/customers/${createdCustomerId}?branchId=${branchId}`)
+              .then((c) => {
+                setActiveCustomer(c);
+                setCartCustomer(c);
+              })
+              .catch(() => {
+                // Could not load the linked customer: unlock the picker
+                // rather than stranding checkout with no way to attach.
+                setCreatedWithCustomer(false);
+              });
+          } else {
+            setActiveCustomer(cartCustomer);
+          }
           setActiveOrder(order);
           setJustSent(true);
           setCartOpen(true);
@@ -473,6 +553,7 @@ function PosPageInner() {
     const billId = activeOrder.id;
     setActiveOrder(null);
     setActiveCustomer(null);
+    setCreatedWithCustomer(false);
     setJustSent(false);
     setLines([]);
     setCartOpen(false);
@@ -488,7 +569,11 @@ function PosPageInner() {
     setSelectedBillId(null);
     setTableIdRaw("");
     setActiveCustomer(null);
-    setDelivery({ address: "", pincode: "", phone: "" });
+    setCartCustomer(null);
+    setRemovedCustomerDigits(null);
+    setCreatedWithCustomer(false);
+    setDineInPhone("");
+    setDelivery({ customerName: "", address: "", pincode: "", phone: "" });
     setTakeaway({ customerName: "", phone: "" });
     setScheduledFor("");
   };
@@ -607,6 +692,7 @@ function PosPageInner() {
                 order={activeOrder}
                 branchId={branchId}
                 initialCustomer={activeCustomer}
+                customerLocked={createdWithCustomer || !!existingOrder?.customer}
                 onDone={resetForNewOrder}
               />
             ) : (
@@ -631,6 +717,11 @@ function PosPageInner() {
                 checkingTable={checkingTable}
                 delivery={delivery}
                 onDeliveryChange={setDelivery}
+                dineInPhone={dineInPhone}
+                onDineInPhoneChange={setDineInPhone}
+                customer={cartCustomer}
+                onCustomerChange={handleCartCustomerChange}
+                onExplicitCustomerRemove={setRemovedCustomerDigits}
                 takeaway={takeaway}
                 onTakeawayChange={setTakeaway}
                 scheduledFor={scheduledFor}
