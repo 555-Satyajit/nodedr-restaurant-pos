@@ -215,6 +215,10 @@ and on the guest QR ordering page. Staff can switch languages from the top bar w
 The browser remembers the choice. Restaurant records, including customer and dish names, keep
 the text entered by staff.
 
+### What's new in 1.48.0
+
+Kitchen courses hold later courses until fired. Reservations send guest confirmations and reminders, take manual deposits, and suggest guests by phone. POS and kiosk can sell by weight, with gross and tare capture and per-diner seat and allergy notes. Stock usage is compared between counts. USB thermal printers work on Windows. Eight additive database migrations; update straight from 1.47.8. See [CHANGELOG-1.48.0](docs/CHANGELOG-1.48.0.md).
+
 ### What's new in 1.47.8
 
 Kitchen tickets can be held and fired for course pacing (a separate Hold button; the normal Accept step is unchanged). Two new reports compare what recipes say you should have used with what production actually consumed: production variance and sales vs actual usage. Public QR orders are size-bounded, a report-only Content-Security-Policy with nonces is rolled out, setup errors and allergen validation follow the staff language, and scheduled-order release is batched. Three additive database migrations; update straight from 1.47.7. See [CHANGELOG-1.47.8](docs/CHANGELOG-1.47.8.md).
