@@ -67,6 +67,20 @@ Pick the one that fits. The server (back office, tills, kitchen display) runs on
 
 After the server is up, open it in a browser and create your restaurant at `/signup`. First-run setup asks for a setup token that only the server operator can read; see [docs/FIRST-RUN-SETUP.md](docs/FIRST-RUN-SETUP.md). Details, Docker setup and manual install are in [Quick start](#quick-start).
 
+## Deploy your restaurant workflow with a single command
+
+Need the whole thing, not just the back office? The [**website kit**](website-kit/) puts a restaurant online: install OrderRestro with one command, paste one prompt into Claude Code, Codex or OpenCode, and the agent builds an ordering website with table booking, connects it, loads your menu through MCP and tests a real order. You need a Linux VPS and an AI model (a free one is enough).
+
+```bash
+curl -fsSL https://orderrestro.nodedr.com/install-linux.sh | sudo bash
+```
+
+Then tell your agent: *"Read https://raw.githubusercontent.com/Raktim94/orderrestro/master/website-kit/PROMPT.md and follow it to set up my restaurant."* It asks for your restaurant name, logo and Google Business Profile. Two Next.js templates (restaurant and café), provisioning scripts and screenshots are in [`website-kit/`](website-kit/); the walkthrough is on the [blog](https://orderrestro.nodedr.com/blog/restaurant-website-with-online-ordering-and-booking-one-command).
+
+| Saffron Table (restaurant template) | Marigold Cafe (café template) |
+| --- | --- |
+| ![Saffron Table](website-kit/screenshots/saffron-table-restaurant-home-desktop.webp) | ![Marigold Cafe](website-kit/screenshots/marigold-cafe-home-desktop.webp) |
+
 ## Integrate with AI Coding Agents
 
 Building a restaurant website or app on OrderRestro? Point your coding agent at [`prompts/AI_INTEGRATION_PROMPT.md`](prompts/AI_INTEGRATION_PROMPT.md) (verified endpoints, scopes, server-side Next.js pattern, MCP setup, test checklist). See also [`AGENTS.md`](AGENTS.md) and [`llms.txt`](llms.txt).
