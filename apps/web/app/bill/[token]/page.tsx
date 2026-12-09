@@ -26,6 +26,8 @@ interface PublicBillResponse {
     discountAmount: number;
     taxAmount: number;
     tipAmount: number;
+    deliveryAddress?: string | null;
+    deliveryPincode?: string | null;
     loyaltyDiscountAmount: number;
     totalAmount: number;
     isProvisional: boolean;
@@ -177,6 +179,12 @@ export default function PublicBillPage({ params }: { params: Promise<{ token: st
               )}
               {order.tipAmount > 0 && (
                 <Row label="Tip" value={money(order.tipAmount)} />
+              )}
+              {order.deliveryAddress && (
+                <Row
+                  label="Delivery address"
+                  value={[order.deliveryAddress, order.deliveryPincode].filter(Boolean).join(" · ")}
+                />
               )}
               <div className="my-1 border-t border-border" />
               <Row

@@ -142,6 +142,26 @@ describe('receipt job', () => {
     expect(job.buffer.includes(Buffer.from([0x1b, 0x2a]))).toBe(false);
   });
 
+  it('prints the delivery address and pincode on a delivery bill', () => {
+    const job = buildReceiptEscPosJob({
+      restaurantName: 'Cafe',
+      currency: 'INR',
+      branch,
+      order: {
+        ...order,
+        type: 'DELIVERY',
+        deliveryAddress: '12 MG Road, Flat 4B',
+        deliveryPincode: '700001',
+      },
+      ...fmt,
+    });
+    const { text } = readJob(job.buffer);
+    expect(text.replace(/\n/g, ' ')).toContain(
+      'Deliver to: 12 MG Road, Flat 4B',
+    );
+    expect(text).toContain('700001');
+  });
+
   it('prints reais on a thermal receipt', () => {
     const job = buildReceiptEscPosJob({
       restaurantName: 'Cafe',
