@@ -11,6 +11,10 @@ export class CustomersService {
   constructor(private readonly prisma: PrismaService) {}
 
   list(branchId: string, search?: string) {
+    // Also match the digit-only form of the term: stored phones may be
+    // formatted with spaces ("+91 98765 43210"), so a typed country-coded
+    // prefix like "9198" is not a substring of the raw stored value.
+    const digitsTerm = (search ?? '').replace(/\D/g, '');
     return this.prisma.customer.findMany({
       where: {
         branchId,
@@ -19,6 +23,9 @@ export class CustomersService {
               OR: [
                 { name: { contains: search, mode: 'insensitive' } },
                 { phone: { contains: search } },
+                ...(digitsTerm.length >= 4
+                  ? [{ phone: { contains: digitsTerm } }]
+                  : []),
                 { email: { contains: search, mode: 'insensitive' } },
               ],
             }
