@@ -12,6 +12,9 @@ export interface PlanItem {
   // quantities (DIRECT per-sale and RECIPE lines) are read as PER KILOGRAM
   // and scaled by grams/1000. Non-weighed lines are unaffected.
   soldByWeight?: boolean;
+  // Choice combos (comboMaxSelect > 0): quantities come from the buyer's
+  // recorded picks, never from the configured component list.
+  comboMaxSelect?: number | null;
   tracking: InventoryTrackingMode;
   stockIngredientId: string | null;
   stockQuantityPerSale: number;
@@ -69,7 +72,15 @@ export function planStockUsage(
   // cycling component falls back to a leaf unit for the pass below.
   const expand = (id: string, qty: number, seen: ReadonlySet<string>) => {
     const it = items.get(id);
-    if (it?.isCombo && !seen.has(id)) {
+    // Nested choice combos are leaves here: picks only exist at the top
+    // level a buyer ordered, so expanding a nested choice combo's
+    // configured alternatives would deduct components nobody chose.
+    // Nested fixed combos still expand recursively.
+    if (
+      it?.isCombo &&
+      !(it.comboMaxSelect && it.comboMaxSelect > 0) &&
+      !seen.has(id)
+    ) {
       const comps = componentsByCombo.get(id) ?? [];
       if (comps.length) {
         const next = new Set(seen).add(id);
@@ -91,7 +102,13 @@ export function planStockUsage(
         expand(sel.componentItemId, sel.quantity * line.quantity, seen);
       }
     } else if (item?.isCombo) {
-      expand(line.menuItemId, line.quantity, new Set());
+      // Fixed-recipe combo: expand the configured components. A choice
+      // combo with no recorded picks served none of its configured
+      // alternatives, so it deducts nothing — and must not fall through
+      // to counting the combo item itself as a leaf unit either.
+      if (!(item.comboMaxSelect && item.comboMaxSelect > 0)) {
+        expand(line.menuItemId, line.quantity, new Set());
+      }
     } else {
       add(line.menuItemId, line.quantity);
       if (line.weightGrams) {

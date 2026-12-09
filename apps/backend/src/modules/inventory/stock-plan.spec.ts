@@ -33,6 +33,75 @@ describe('planStockUsage', () => {
     expect(plan.skipped).toEqual([]);
   });
 
+  it('choice combo with no picks deducts nothing (no fixed fallback)', () => {
+    // The combo item itself is stock-tracked on purpose: counting it as a
+    // leaf unit (fall-through) would deduct 'meal-stock' and fail below.
+    const items = map(
+      item({
+        id: 'meal',
+        isCombo: true,
+        comboMaxSelect: 3,
+        tracking: 'DIRECT',
+        stockIngredientId: 'meal-stock',
+        stockQuantityPerSale: 1,
+      }),
+      item({
+        id: 'onion-pizza',
+        tracking: 'DIRECT',
+        stockIngredientId: 'dough',
+        stockQuantityPerSale: 1,
+      }),
+    );
+    const combos: PlanCombo[] = [
+      { comboItemId: 'meal', componentItemId: 'onion-pizza', quantity: 1 },
+    ];
+    // Buyer picked nothing (minSelect = 0): no snapshot rows, and the
+    // configured components must not be deducted as if served.
+    expect(
+      planStockUsage([{ menuItemId: 'meal', quantity: 2 }], items, combos).needs
+        .size,
+    ).toBe(0);
+    expect(
+      planStockUsage(
+        [{ menuItemId: 'meal', quantity: 2, comboSelections: [] }],
+        items,
+        combos,
+      ).needs.size,
+    ).toBe(0);
+  });
+
+  it('nested choice combo inside a fixed combo is not fixed-expanded', () => {
+    const items = map(
+      item({ id: 'bundle', isCombo: true, tracking: 'NONE' }),
+      item({
+        id: 'choice-child',
+        isCombo: true,
+        comboMaxSelect: 2,
+        tracking: 'NONE',
+      }),
+      item({
+        id: 'onion-pizza',
+        tracking: 'DIRECT',
+        stockIngredientId: 'dough',
+        stockQuantityPerSale: 1,
+      }),
+    );
+    const combos: PlanCombo[] = [
+      { comboItemId: 'bundle', componentItemId: 'choice-child', quantity: 1 },
+      {
+        comboItemId: 'choice-child',
+        componentItemId: 'onion-pizza',
+        quantity: 1,
+      },
+    ];
+    // No nested picks exist (picks are top-level only), so the nested
+    // choice combo's configured alternatives must not be deducted.
+    expect(
+      planStockUsage([{ menuItemId: 'bundle', quantity: 1 }], items, combos)
+        .needs.size,
+    ).toBe(0);
+  });
+
   it('deducts a direct stock item without any recipe', () => {
     const items = map(
       item({
