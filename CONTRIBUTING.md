@@ -36,9 +36,8 @@ participating, you agree to uphold it. Report unacceptable behavior to
 ## Maintainers & copyright
 
 See [`MAINTAINERS.md`](./MAINTAINERS.md) — Raktim Ranjit is the lead
-maintainer; project copyright is held jointly by
-[Nodedr Infotech Private Limited](https://www.nodedr.com/) and Raktim
-Ranjit. By submitting a PR, you agree your contribution is licensed under
+maintainer; project copyright is held by
+[Raktim Ranjit](https://raktimranjit.com/). By submitting a PR, you agree your contribution is licensed under
 the same [AGPL-3.0](./LICENSE) as the rest of the project; you retain
 copyright on your own contribution. Only submit code you wrote or have the
 right to license under the AGPL-3.0, and keep third-party notices intact. The

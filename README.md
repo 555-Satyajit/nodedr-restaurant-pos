@@ -22,7 +22,7 @@ dine-in, takeaway, delivery and kitchen operations.
 [![Status](https://img.shields.io/badge/status-active%20development-orange.svg)](./ROADMAP.md)
 [![Sponsor](https://img.shields.io/badge/sponsor-Raktim94-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Raktim94)
 
-Developed by [NodeDR Infotech Private Limited](https://www.nodedr.com/)
+Developed by [Raktim Ranjit](https://raktimranjit.com/)
 
 **Powered by [SendLayer](https://sendlayer.com/?utm_source=orderrestro&utm_campaign=opensource-sponsorship).**
 
@@ -648,8 +648,7 @@ Thanks to everyone who has contributed: see [CONTRIBUTORS.md](./CONTRIBUTORS.md)
 
 ## License
 
-Copyright © 2026 [Nodedr Infotech Private Limited](https://www.nodedr.com/)
-and Raktim Ranjit. Licensed under the
+Copyright © 2026 [Raktim Ranjit](https://raktimranjit.com/). Licensed under the
 [GNU Affero General Public License v3.0](./LICENSE) (AGPL-3.0). In short:
 you're free to self-host, use, and modify this software for your
 restaurant or business. If you modify it and run that modified version

@@ -137,7 +137,7 @@ x-casaos:
     - amd64
     - arm64
   main: web
-  author: Nodedr Infotech Private Limited
+  author: Raktim Ranjit
   developer: Raktim94
   category: Finance
   icon: https://cdn.jsdelivr.net/gh/Raktim94/nodedr-restaurant-pos@master/casaos/icon.png
@@ -357,5 +357,5 @@ x-casaos:
       loyalty/CRM, and billing.
   website: "https://orderrestro.nodedr.com/"
   repo: "https://github.com/Raktim94/nodedr-restaurant-pos"
-  support: "https://orderrestro.nodedr.com/contact"
+  support: "https://raktimranjit.com/contact"
   docs: "https://github.com/Raktim94/nodedr-restaurant-pos#readme"

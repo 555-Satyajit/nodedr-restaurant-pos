@@ -68,7 +68,7 @@ About 9 to 10 weeks of work for one developer, with store approvals on top (Play
 ## 5. What the store submissions need
 
 Accounts and money
-- Google Play developer account: one-time US$25. Register as an **organization** (NODEDR INFOTECH PRIVATE LIMITED, needs a D-U-N-S number). New personal accounts must run a closed test with 12 testers for 14 days before production; organization accounts avoid that.
+- Google Play developer account: one-time US$25. Register as an **organization** (RAKTIM RANJIT, needs a D-U-N-S number). New personal accounts must run a closed test with 12 testers for 14 days before production; organization accounts avoid that.
 - Apple Developer Program: US$99 a year, also as an organization (D-U-N-S again). Building and submitting iOS needs a Mac with Xcode, or a cloud Mac build service. Nothing in the current setup builds for iOS.
 
 Both stores
@@ -133,7 +133,7 @@ Store listing wording avoids claiming "certified" tax compliance (VERI*FACTU sta
 
 1. Which app first: the **staff and rider app** (recommended) or the **customer app** for PKUSS.
 2. Push notifications: one NodeDR push relay that all installs use (simple for owners, NODEDR runs it) or each restaurant brings its own FCM and APNs keys (no shared service, harder to set up). Recommended: relay.
-3. Developer accounts: confirm NODEDR INFOTECH PRIVATE LIMITED as the publisher and that a D-U-N-S number exists or can be requested.
+3. Developer accounts: confirm RAKTIM RANJIT as the publisher and that a D-U-N-S number exists or can be requested.
 4. A Mac for iOS builds, or a cloud Mac service.
 5. Background location for riders in release 1 (slower approval) or later (recommended).
 6. Public demo server: where it runs and who resets it.

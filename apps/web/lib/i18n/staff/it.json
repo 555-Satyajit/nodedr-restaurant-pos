@@ -1479,7 +1479,6 @@
   "Made": "Prodotto",
   "Made (actual quantity)": "Quantità effettivamente prodotta",
   "Made at": "Luogo di produzione",
-  "Made by NodeDR": "Realizzato da NodeDR",
   "Made here": "Prodotto in sede",
   "Made in the kitchen": "Preparato in cucina",
   "Made on": "Data di produzione",
@@ -1807,7 +1806,6 @@
   "No webhooks yet.": "Nessun webhook.",
   "No, take it off stock now": "No, scarica subito dal magazzino",
   "No.": "N.",
-  "NodeDR": "NodeDR",
   "Nodedr OrderRestro is free software under the GNU AGPL-3.0. The source code of the version you are using is available to every user of this service at": "Nodedr OrderRestro è software libero distribuito con licenza GNU AGPL-3.0. Il codice sorgente della versione in uso è disponibile a tutti gli utenti del servizio all’indirizzo",
   "None": "Nessuno",
   "None (set in profile)": "Nessuno (impostabile nel profilo)",
@@ -3836,5 +3834,6 @@
   "Maximum picks must be at least 1": "Il massimo di selezioni deve essere almeno 1",
   "Minimum picks": "Minimo di selezioni",
   "Minimum picks cannot be greater than maximum picks": "Il minimo di selezioni non può superare il massimo",
-  "{count} of {max} selected": "{count} di {max} selezionati"
+  "{count} of {max} selected": "{count} di {max} selezionati",
+  "Made by Raktim Ranjit": "Realizzato da Raktim Ranjit"
 }

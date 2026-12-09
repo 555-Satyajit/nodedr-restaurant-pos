@@ -331,4 +331,4 @@ Questions or bugs: [open an issue](https://github.com/Raktim94/nodedr-restaurant
 
 ---
 
-<sub>OrderRestro is developed by [NodeDR Infotech Private Limited](https://www.nodedr.com/) · [nodedr.com](https://www.nodedr.com/)</sub>
+<sub>OrderRestro is developed by [Raktim Ranjit](https://raktimranjit.com/) · [nodedr.com](https://www.nodedr.com/)</sub>
