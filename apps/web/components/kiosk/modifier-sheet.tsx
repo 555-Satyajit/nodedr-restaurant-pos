@@ -15,6 +15,10 @@ export interface ModifierChoice {
   label: string;
   /** sum of priceAdjustment, for the preview total only */
   extra: number;
+  /** Recorded net grams for sell-by-weight items. */
+  weightGrams?: number;
+  grossWeightGrams?: number;
+  tareWeightGrams?: number;
 }
 
 /** Full-screen-ish option picker. Remounted per item (keyed by the parent). */
@@ -70,6 +74,9 @@ export function ModifierSheet({
     ),
   );
   const [problem, setProblem] = useState<string | null>(null);
+  const [weightInput, setWeightInput] = useState("");
+  const [grossInput, setGrossInput] = useState("");
+  const [tareInput, setTareInput] = useState("");
 
   const toggle = (groupId: string, modifierId: string, max: number) => {
     setProblem(null);
@@ -86,6 +93,31 @@ export function ModifierSheet({
   };
 
   const confirm = () => {
+    // Sell-by-weight: collect grams first (gross/tare when given, else
+    // net), mirroring the POS picker validation. The server re-validates
+    // and prices per kg authoritatively.
+    let weight: { weightGrams: number; grossWeightGrams?: number; tareWeightGrams?: number } | undefined;
+    if (item.soldByWeight) {
+      if (grossInput.trim() !== "") {
+        const gross = Number(grossInput);
+        const tare = tareInput.trim() === "" ? 0 : Number(tareInput);
+        if (
+          !Number.isFinite(gross) || gross <= 0 || !Number.isInteger(gross) ||
+          !Number.isFinite(tare) || tare < 0 || tare >= gross || !Number.isInteger(tare)
+        ) {
+          setProblem(t("Enter a weight in grams"));
+          return;
+        }
+        weight = { weightGrams: gross - tare, grossWeightGrams: gross, tareWeightGrams: tare };
+      } else {
+        const grams = Number(weightInput);
+        if (!Number.isFinite(grams) || grams <= 0 || !Number.isInteger(grams)) {
+          setProblem(t("Enter a weight in grams"));
+          return;
+        }
+        weight = { weightGrams: grams };
+      }
+    }
     for (const g of groups) {
       const need = Math.max(g.minSelect, g.isRequired ? 1 : 0);
       if ((selected[g.id]?.length ?? 0) < need) {
@@ -98,6 +130,9 @@ export function ModifierSheet({
       modifierIds: chosen.map((m) => m.id),
       label: chosen.map((m) => m.name).join(", "),
       extra: chosen.reduce((sum, m) => sum + Number(m.priceAdjustment), 0),
+      weightGrams: weight?.weightGrams,
+      grossWeightGrams: weight?.grossWeightGrams,
+      tareWeightGrams: weight?.tareWeightGrams,
     });
   };
 
@@ -117,6 +152,50 @@ export function ModifierSheet({
         </div>
         <div className="flex-1 space-y-6 overflow-y-auto p-6">
           <AllergenSummary information={combineAllergenSummaries([item.allergenInformation, ...Object.values(selected).flat().map(id => groups.flatMap(g => g.modifiers).find(m => m.id === id)?.allergenInformation)])} />
+          {item.soldByWeight && (
+            <fieldset>
+              <legend className="mb-3 text-[1.25rem] font-semibold">{t("Weight (grams)")}</legend>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="flex flex-col gap-1 text-[1rem] font-medium">
+                  {t("Gross (grams)")}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min="1"
+                    step="10"
+                    value={grossInput}
+                    onChange={(e) => { setProblem(null); setGrossInput(e.target.value); }}
+                    className="min-h-14 rounded-2xl border-2 border-input bg-background px-4 text-[1.25rem] tabular-nums focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-[1rem] font-medium">
+                  {t("Tare (grams)")}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min="0"
+                    step="10"
+                    value={tareInput}
+                    onChange={(e) => { setProblem(null); setTareInput(e.target.value); }}
+                    className="min-h-14 rounded-2xl border-2 border-input bg-background px-4 text-[1.25rem] tabular-nums focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                  />
+                </label>
+              </div>
+              <label className="mt-3 flex flex-col gap-1 text-[1rem] font-medium">
+                {t("Weight (grams)")}
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min="1"
+                  step="10"
+                  placeholder="250"
+                  value={weightInput}
+                  onChange={(e) => { setProblem(null); setWeightInput(e.target.value); }}
+                  className="min-h-14 rounded-2xl border-2 border-input bg-background px-4 text-[1.25rem] tabular-nums focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                />
+              </label>
+            </fieldset>
+          )}
           {groups.map((g) => {
             const required = g.isRequired || g.minSelect > 0;
             return (

@@ -113,6 +113,36 @@ describe('PublicKioskService', () => {
       });
     });
 
+    it('carries weighed fields through to the shared order rules', async () => {
+      const { service, ordersService } = build();
+      await service.createOrder(
+        TOKEN,
+        dto({
+          items: [
+            {
+              menuItemId: 'i1',
+              quantity: 1,
+              modifierIds: [],
+              weightGrams: 500,
+              grossWeightGrams: 520,
+              tareWeightGrams: 20,
+            },
+          ],
+        }),
+      );
+      const [, , order] = ordersService.createOrder.mock.calls[0];
+      expect(order.items).toEqual([
+        {
+          menuItemId: 'i1',
+          quantity: 1,
+          modifierIds: [],
+          weightGrams: 500,
+          grossWeightGrams: 520,
+          tareWeightGrams: 20,
+        },
+      ]);
+    });
+
     it('returns only public fields (no internal ids, staff or payment data)', async () => {
       const { service } = build();
       const res = await service.createOrder(TOKEN, dto());

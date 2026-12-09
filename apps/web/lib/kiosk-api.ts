@@ -29,6 +29,8 @@ export interface KioskMenuItem {
   description: string | null;
   imageUrl: string | null;
   price: string;
+  soldByWeight?: boolean;
+  weightPricePerKg?: string | null;
   taxRatePercent: string;
   isVeg: boolean;
   modifierGroups: { modifierGroup: KioskModifierGroup }[];

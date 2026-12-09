@@ -180,6 +180,11 @@ export const kioskOrderSchema = z.object({
         menuItemId: z.string().min(1).max(64),
         quantity: z.number().int().positive().max(20),
         modifierIds: z.array(z.string().max(64)).max(30).default([]),
+        // Weighed lines only (mirrors cartItemSchema): grams for this line.
+        // The server validates against the menu item and computes the charge.
+        weightGrams: z.number().int().positive().max(1_000_000).optional(),
+        grossWeightGrams: z.number().int().positive().max(1_000_000).optional(),
+        tareWeightGrams: z.number().int().nonnegative().max(1_000_000).optional(),
       }),
     )
     .min(1)

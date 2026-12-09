@@ -74,10 +74,10 @@ export class PublicMenuService {
       orderBy: { sortOrder: 'asc' },
       include: {
         items: {
-          // Weighed items need a weight at the till; customer channels have
-          // no weight entry yet, so they stay off the public/kiosk menu
-          // instead of failing at checkout with a missing weight.
-          where: { isActive: true, soldByWeight: false },
+          // Weighed items are included: the customer picker collects grams
+          // (shared with the POS) and the server validates/prices them, so
+          // kiosk/QR orders carry the same weight snapshot as till sales.
+          where: { isActive: true },
           orderBy: { sortOrder: 'asc' },
           select: {
             id: true,
@@ -85,6 +85,8 @@ export class PublicMenuService {
             description: true,
             imageUrl: true,
             price: true,
+            soldByWeight: true,
+            weightPricePerKg: true,
             pausedUntil: true,
             taxRatePercent: true,
             isVeg: true,
