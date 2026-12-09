@@ -1948,7 +1948,7 @@
   "OrderRestro Assistant": "Asistente de OrderRestro",
   "OrderRestro Chef Robot": "Robot de cocina OrderRestro",
   "OrderRestro cannot take payments through {name} yet, so no credentials are collected for it.": "OrderRestro aún no acepta pagos a través de {name}, por lo que no solicita credenciales para ese proveedor.",
-  "OrderRestro has not been run against the live AEAT portal and NODEDR has not issued its Declaración Responsable. Test with AEAT’s pre-production portal and ask your gestor before relying on it.": "OrderRestro no se ha probado en el portal de producción de la AEAT y NODEDR no ha emitido su Declaración Responsable. Haz pruebas en el portal de preproducción de la AEAT y consulta a tu gestor antes de usarlo en producción.",
+  "OrderRestro has not been run against the live AEAT portal and Raktim Ranjit has not issued its Declaración Responsable. Test with AEAT’s pre-production portal and ask your gestor before relying on it.": "OrderRestro no se ha probado en el portal de producción de la AEAT y Raktim Ranjit no ha emitido su Declaración Responsable. Haz pruebas en el portal de preproducción de la AEAT y consulta a tu gestor antes de usarlo en producción.",
   "Ordered": "Pedido",
   "Ordering mode & NFC tags": "Modo de pedido y etiquetas NFC",
   "Orders": "Pedidos",
