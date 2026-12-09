@@ -129,7 +129,7 @@ export default function Header() {
           <a href={business.phoneHref} aria-label="Call SAFFRON TABLE" className="text-ivory">
             <PhoneIcon className="h-5 w-5" />
           </a>
-          <button
+          <button type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}

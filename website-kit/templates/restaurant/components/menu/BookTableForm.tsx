@@ -7,7 +7,7 @@ import { submitReservation, type ReservationResult } from "@/lib/orderRestro";
 import { business } from "@/lib/business";
 
 const inputClass =
-  "w-full border border-ivory/20 bg-white/5 px-4 py-3.5 text-[15px] text-ivory outline-none transition-colors focus:border-orange placeholder:text-ivory/40";
+  "w-full border border-ivory/20 bg-white/5 px-4 py-3.5 text-[15px] text-ivory outline-none transition-colors focus:border-orange focus-visible:ring-2 focus-visible:ring-orange placeholder:text-ivory/40";
 const labelClass = "text-[12px] font-semibold uppercase tracking-[0.12em] text-ivory/60";
 
 type Status = { kind: "idle" } | { kind: "loading" } | { kind: "result"; result: ReservationResult };
@@ -43,7 +43,7 @@ export default function BookTableForm() {
             Call {business.phone}
           </CTAButton>
         </div>
-        <button
+        <button type="button"
           onClick={() => setStatus({ kind: "idle" })}
           className="text-[13px] uppercase tracking-[0.1em] text-ivory/50 underline underline-offset-4 hover:text-orange"
         >

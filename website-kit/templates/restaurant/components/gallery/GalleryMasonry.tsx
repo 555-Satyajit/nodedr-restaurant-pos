@@ -22,7 +22,7 @@ export default function GalleryMasonry() {
         aria-label="Gallery categories"
       >
         {["All", ...galleryCategories].map((c) => (
-          <button
+          <button type="button"
             key={c}
             role="tab"
             aria-selected={filter === c}
@@ -40,7 +40,7 @@ export default function GalleryMasonry() {
 
       <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4 [&>*]:break-inside-avoid">
         {filtered.map((img, i) => (
-          <button
+          <button type="button"
             key={`${img.src}-${i}`}
             onClick={() => setLightboxIndex(i)}
             className="group relative block w-full overflow-hidden bg-charcoal/5 text-left"

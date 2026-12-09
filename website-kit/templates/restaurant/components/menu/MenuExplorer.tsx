@@ -132,7 +132,7 @@ function fromStatic(): DisplayCategory[] {
 }
 
 const inputClass =
-  "w-full border border-charcoal/15 bg-white px-4 py-3 text-[15px] text-charcoal outline-none transition-colors focus:border-orange";
+  "w-full border border-charcoal/15 bg-white px-4 py-3 text-[15px] text-charcoal outline-none transition-colors focus:border-orange focus-visible:ring-2 focus-visible:ring-orange";
 const labelClass = "text-[12px] font-semibold uppercase tracking-[0.12em] text-muted";
 
 export default function MenuExplorer() {
@@ -371,7 +371,7 @@ export default function MenuExplorer() {
             Call {business.phone}
           </CTAButton>
         </div>
-        <button
+        <button type="button"
           onClick={() => setStep("checkout")}
           className="text-[13px] uppercase tracking-[0.1em] text-muted underline underline-offset-4 hover:text-orange"
         >
@@ -389,7 +389,7 @@ export default function MenuExplorer() {
           <CTAButton href={business.phoneHref} variant="primary">
             Call {business.phone}
           </CTAButton>
-          <button
+          <button type="button"
             onClick={() => setStep("browse")}
             className="text-[13px] uppercase tracking-[0.1em] text-muted underline underline-offset-4 hover:text-orange"
           >
@@ -597,7 +597,7 @@ export default function MenuExplorer() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search dishes..."
               aria-label="Search dishes"
-              className="w-full rounded-full border border-charcoal/15 bg-white py-3.5 pl-11 pr-4 text-[15px] text-charcoal outline-none transition-colors focus:border-orange"
+              className="w-full rounded-full border border-charcoal/15 bg-white py-3.5 pl-11 pr-4 text-[15px] text-charcoal outline-none transition-colors focus:border-orange focus-visible:ring-2 focus-visible:ring-orange"
             />
           </div>
           <div
@@ -637,7 +637,7 @@ export default function MenuExplorer() {
             (c) => {
               const on = activeCategory === c.slug;
               return (
-                <button
+                <button type="button"
                   key={c.slug}
                   role="tab"
                   aria-selected={on}
@@ -825,7 +825,7 @@ export default function MenuExplorer() {
             <span className="text-[14px] font-semibold text-charcoal">
               {itemCount} item{itemCount === 1 ? "" : "s"} · {money(total)}
             </span>
-            <button
+            <button type="button"
               onClick={() => setStep("checkout")}
               className="inline-flex items-center gap-2.5 bg-orange px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e55f00]"
             >

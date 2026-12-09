@@ -13,7 +13,7 @@ export default function FAQAccordion({ items }: { items: FAQItem[] }) {
         const isOpen = open === i;
         return (
           <div key={item.q}>
-            <button
+            <button type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${i}`}

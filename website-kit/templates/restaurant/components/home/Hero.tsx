@@ -6,7 +6,7 @@ import { business, cuisineTags } from "@/lib/business";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-near-black lg:min-h-screen">
+    <section className="relative flex min-h-[92svh] items-end overflow-hidden bg-near-black lg:min-h-[100svh]">
       <Image
         src="/images/spread-hero.webp"
         alt="A copper kadai of butter chicken, tandoori chicken, naan and fried rice on a table at SAFFRON TABLE"

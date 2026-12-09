@@ -45,7 +45,7 @@ export default function Lightbox({
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-4 sm:p-10"
       onClick={onClose}
     >
-      <button
+      <button type="button"
         onClick={onClose}
         aria-label="Close"
         className="absolute right-5 top-5 text-3xl leading-none text-white/80 transition-colors hover:text-orange"
@@ -53,7 +53,7 @@ export default function Lightbox({
         &times;
       </button>
 
-      <button
+      <button type="button"
         onClick={(e) => {
           e.stopPropagation();
           goPrev();
@@ -71,7 +71,7 @@ export default function Lightbox({
         <Image src={current.src} alt={current.alt} fill sizes="90vw" className="object-contain" />
       </div>
 
-      <button
+      <button type="button"
         onClick={(e) => {
           e.stopPropagation();
           goNext();
