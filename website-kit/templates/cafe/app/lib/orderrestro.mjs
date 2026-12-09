@@ -1,0 +1,48 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+/* Server-only client for the cafe's OrderRestro. The key never reaches the browser.
+   Env: ORDERRESTRO_URL, ORDERRESTRO_API_KEY, ORDERRESTRO_LOCATION_ID, ORDER_COOKIE_SECRET (see .env.example). */
+const base = () => `${(process.env.ORDERRESTRO_URL || '').replace(/\/$/, '')}/api/v1/integrations`;
+const loc = () => process.env.ORDERRESTRO_LOCATION_ID || '';
+export const orderingConfigured = () => Boolean(process.env.ORDERRESTRO_URL && process.env.ORDERRESTRO_API_KEY && loc() && process.env.ORDER_COOKIE_SECRET);
+
+export class OrderrestroError extends Error {
+  constructor(status, code) { super(`OrderRestro ${status}`); this.status = status; this.code = code; }
+}
+
+export async function orderrestro(path, { idempotencyKey, ...init } = {}) {
+  const res = await fetch(`${base()}/locations/${loc()}${path}`, {
+    ...init,
+    cache: 'no-store',
+    signal: AbortSignal.timeout(10_000),
+    headers: { Authorization: `Bearer ${process.env.ORDERRESTRO_API_KEY}`, 'Content-Type': 'application/json', ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
+  });
+  if (!res.ok) {
+    let code = '';
+    try { code = (await res.json())?.code || ''; } catch {}
+    throw new OrderrestroError(res.status, code);
+  }
+  return res.json();
+}
+
+const sign = (id) => createHmac('sha256', process.env.ORDER_COOKIE_SECRET || '').update(id).digest('base64url');
+export const orderCookie = (id) => ({ name: `ord_${id}`, value: sign(id), httpOnly: true, secure: true, sameSite: 'lax', path: '/api/order', maxAge: 60 * 60 * 24 });
+export function hasOrderAccess(request, id) {
+  const jar = request.headers.get('cookie') || '';
+  const got = jar.split(/;\s*/).find((c) => c.startsWith(`ord_${id}=`))?.slice(`ord_${id}=`.length) || '';
+  const want = sign(id);
+  return got.length === want.length && timingSafeEqual(Buffer.from(got), Buffer.from(want));
+}
+
+/* Live prices and availability for the public menu page, keyed by item name. Falls back to the printed menu (null) on any failure. */
+export async function liveMenu() {
+  if (!orderingConfigured()) return null;
+  try {
+    const res = await fetch(`${base()}/locations/${loc()}/menu`, { headers: { Authorization: `Bearer ${process.env.ORDERRESTRO_API_KEY}` }, next: { revalidate: 60 }, signal: AbortSignal.timeout(4000) });
+    if (!res.ok) return null;
+    const m = await res.json();
+    const out = new Map();
+    for (const c of m.categories) for (const i of c.items) out.set(i.name, { id: i.id, price: Number(i.price), paused: Boolean(i.pausedUntil && new Date(i.pausedUntil) > new Date()) });
+    return out;
+  } catch { return null; }
+}
