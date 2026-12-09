@@ -14,7 +14,7 @@ partially built, the note says what's missing.
 | Fast touch-friendly billing screen | Shipped | POS page, product grid + cart |
 | Product/category grid | Shipped | Category tabs + search |
 | Product search | Shipped | |
-| Barcode scanning | Planned | No barcode field/scanner in this app (nodedr-pos has it, not ported here) |
+| Barcode scanning | Shipped | Keyboard-wedge scanner in POS (`lib/pos-scan.ts`): fast-burst code + Enter adds the matching menu item |
 | SKU support | Planned | No SKU field on MenuItem |
 | Variants/sizes | Planned | No variant model on MenuItem |
 | Add-ons/modifiers | Shipped | Modifier groups + modifiers, min/max, defaults |
@@ -52,7 +52,7 @@ partially built, the note says what's missing.
 | Split payment | Planned | One payment method per order currently |
 | Cash + card / Cash + UPI / Card + UPI | Planned | Same as split payment |
 | Multi-currency checkout | Planned | Each restaurant uses one billing currency, confirmed at signup and editable in Settings |
-| Customer-facing display | Planned | |
+| Customer-facing display | Shipped | `/customer-display` second-screen cart mirror, linked from the POS header |
 | Receipt printing | Shipped | Self-printing HTML receipt via browser dialog |
 | Digital receipt | Shipped | Guest-facing `/bill/[token]` page opened from a QR/link on the bill or receipt screen (`POST /orders/:id/bill-share`, `GET /v1/public/bill/:token`); signed token expires in 2h, carries the cashier's on-screen discount/tip, no printer or guest login |
 | WhatsApp / SMS / Email receipt | Planned | No messaging integration in codebase |
@@ -68,7 +68,7 @@ partially built, the note says what's missing.
 | Table shapes | Shipped | square/round/rect, now rendered as real shape-aware SVG icons (2026-08-14) |
 | Table capacity | Shipped | |
 | Table status (Available/Occupied/Reserved/Cleaning/Out of service) | Shipped | Full enum, color-coded |
-| Table timer | Planned | No elapsed-time display on table tile |
+| Table timer | Shipped | `ElapsedTimer` on occupied table tiles (`components/tables/elapsed-timer.tsx`) |
 | Guest count | Shipped | Via reservation/waitlist party size |
 | Server assignment | Shipped | `assignedWaiterId` on Table |
 | Table merge | Shipped | |
