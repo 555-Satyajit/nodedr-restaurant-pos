@@ -63,8 +63,34 @@ Keep the token in a shell variable. Do not print it into logs you will share.
 
 Pick one and tell the owner which:
 
-- **Cloudflare Tunnel** (best when the domain is on Cloudflare; no open ports): install `cloudflared`, create a tunnel, route `orders.<domain>` to `http://localhost:1995` and `www.<domain>` to `http://localhost:3000`. This needs the owner to log in to Cloudflare once: ASK them to run `cloudflared tunnel login` themselves (it opens a browser link).
-- **Caddy** (any DNS provider; automatic certificates): point both DNS A records to the server IP first (ASK the owner to do that), then `sudo apt-get install -y caddy` and write `/etc/caddy/Caddyfile` with `orders.<domain> { reverse_proxy localhost:1995 }` and `www.<domain> { reverse_proxy localhost:3000 }`. Open ports 80 and 443 only.
+- **Cloudflare Tunnel** (best when the domain is on Cloudflare; no open ports). Install `cloudflared`, then ASK the owner to run `cloudflared tunnel login` themselves (it prints a browser link). Then:
+  ```bash
+  cloudflared tunnel create restaurant                       # prints the tunnel id and writes ~/.cloudflared/<id>.json
+  cloudflared tunnel route dns restaurant orders.<domain>
+  cloudflared tunnel route dns restaurant www.<domain>
+  ```
+  Write `~/.cloudflared/config.yml` (this shape passes `cloudflared tunnel ingress validate`; the last rule is required):
+  ```yaml
+  tunnel: <tunnel id>
+  credentials-file: /home/<user>/.cloudflared/<tunnel id>.json
+  ingress:
+    - hostname: orders.<domain>
+      service: http://localhost:1995
+    - hostname: www.<domain>
+      service: http://localhost:3000
+    - service: http_status:404
+  ```
+  Run `cloudflared tunnel ingress validate`, then `sudo cloudflared service install` so it survives reboots.
+- **Caddy** (any DNS provider; automatic certificates). ASK the owner to point both DNS A records at the server IP first. Then `sudo apt-get install -y caddy` and write `/etc/caddy/Caddyfile`:
+  ```
+  orders.<domain> {
+  	reverse_proxy localhost:1995
+  }
+  www.<domain> {
+  	reverse_proxy localhost:3000
+  }
+  ```
+  Run `sudo caddy validate --config /etc/caddy/Caddyfile`, then `sudo systemctl reload caddy`. Open ports 80 and 443 only.
 
 Until a domain exists, use `http://<server-ip>:1995` for the back office and run the site on port 3000.
 
@@ -85,6 +111,14 @@ Until a domain exists, use `http://<server-ip>:1995` for the back office and run
      --setup-token "$SETUP_TOKEN" --restaurant "<Restaurant name>" --owner "<Owner name>" --email <owner email>
    ```
    Use the public back-office URL for `--url` once the domain works (the website calls it server-side, so `http://localhost:1995` is fine on the same machine). It prints key tails only. If it says the server is already set up, it signs in with the owner email and password instead.
+
+### Phase 4b: Prove the site can reach OrderRestro (do this before styling anything)
+
+```bash
+node scripts/check.mjs
+```
+
+It checks, without changing anything or printing secrets: the server answers, the website key works and matches the location, the menu is readable, the key has the orders and reservations scopes, and the MCP key works. **Every line must be `ok`** (a `warn` for an empty menu is fine at this point). Each failure prints its fix. Common ones: a wrong `ORDERRESTRO_URL` (it must be the bare address with no `/api`), a revoked key (re-run `provision.mjs`), and **Docker**: inside a container `localhost` is the container itself, so when the site runs with `docker compose` use `ORDERRESTRO_URL=http://host.docker.internal:1995` (the compose file maps it) or the public https address.
 
 ## Phase 5: Make the site theirs
 
@@ -130,13 +164,13 @@ Run it as a service so it survives reboots. Create `/etc/systemd/system/restaura
 
 ## Phase 8: Prove ordering works end to end
 
-Do all of this and show the owner the output (hide secrets):
+Do all of this and show the owner the output (hide secrets). Start the site with `PORT=3000 npm start`, then run `node scripts/check.mjs --site http://localhost:3000`: every line must be `ok` (the café template legitimately has no `/api/menu`).
 
-1. `curl -s localhost:3000/api/menu` returns the real categories and prices.
-2. Place a test **takeaway** order through the site's `/api/order` route (use the menu item ids from step 1, name "Test", the owner's phone). Expect HTTP 200 with an order id.
+1. Menu: the restaurant template serves it at `curl -s localhost:3000/api/menu`; the café template renders its menu from `app/site.js`, so open `/menu` and compare it with `curl` of OrderRestro's `GET /api/v1/integrations/locations/<id>/menu` (Bearer = the website key from `.env`, never print it). You need the menu item ids from that call for the order test.
+2. Place a test **takeaway** order through the site's `/api/order` route (both templates have it) (use the menu item ids from step 1, name "Test", the owner's phone). Expect HTTP 200 or 201 with an order id.
 3. Open the OrderRestro back office, sign in as the owner, and confirm the order appears with the right total. Then **cancel the test order** (`cancel_order` over MCP, or in the back office) so it does not reach the kitchen. Tell the owner you did this.
-4. Place a test reservation through `/api/reservation` and confirm it appears under Reservations. Cancel it too (`update_reservation_status` over MCP, or in the back office).
-5. If delivery is on: request an out-of-zone pincode and confirm the site answers "we don't deliver there yet" with the restaurant's phone and WhatsApp link.
+4. Restaurant template only (the café template has no booking route; skip this and step 5 for it): place a test reservation through `/api/reservation` and confirm it appears under Reservations. Cancel it too (`update_reservation_status` over MCP, or in the back office).
+5. Restaurant template, if delivery is on: request an out-of-zone pincode and confirm the site answers "we don't deliver there yet" with the restaurant's phone and WhatsApp link.
 6. Screenshot the home page and menu at 375, 768 and 1440 px and look at them. Fix overflow, clipped text and anything that still looks like the template.
 7. Run the design skill's `scripts/slop-scan.mjs` and fix what it flags. Run an accessibility pass: colour contrast, focus rings, labels on every form field, alt text.
 

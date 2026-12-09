@@ -23,6 +23,7 @@ The agent installs OrderRestro with one command, asks for your restaurant name, 
 | [`templates/cafe`](templates/cafe) | Next.js 16 café site (takeaway ordering, gallery, blog) |
 | [`scripts/provision.mjs`](scripts/provision.mjs) | Creates the owner, the website API key and your MCP key; writes `.env` |
 | [`scripts/mcp.mjs`](scripts/mcp.mjs) | Call the restaurant's MCP tools from a terminal, no MCP client needed |
+| [`scripts/check.mjs`](scripts/check.mjs) | Proves the site and the agent can reach OrderRestro (server, keys, scopes, menu, MCP); run before and after starting the site |
 | [`scripts/seed-menu.mjs`](scripts/seed-menu.mjs) | Loads a `menu.json` into OrderRestro through MCP |
 | [`screenshots`](screenshots) | The two templates, running against a real OrderRestro with example restaurants |
 
