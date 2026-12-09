@@ -2154,6 +2154,7 @@ export class OrdersService {
           order.items.map((item) => ({
             menuItemId: item.menuItemId,
             quantity: item.quantity,
+            weightGrams: item.weightGrams ?? undefined,
           })),
         );
         stockSkipped = deduction.skipped;
@@ -2760,7 +2761,11 @@ export class OrdersService {
           include: { stockReturns: true },
         });
         const byId = new Map(items.map((i) => [i.id, i]));
-        const lines: { menuItemId: string; quantity: number }[] = [];
+        const lines: {
+          menuItemId: string;
+          quantity: number;
+          weightGrams?: number | null;
+        }[] = [];
         for (const ret of dto.returnedItems) {
           const item = byId.get(ret.orderItemId);
           if (!item) {
@@ -2785,7 +2790,17 @@ export class OrdersService {
             },
           });
           item.stockReturns.push({ quantity: ret.quantity } as never);
-          lines.push({ menuItemId: item.menuItemId, quantity: ret.quantity });
+          lines.push({
+            menuItemId: item.menuItemId,
+            quantity: ret.quantity,
+            // Refund restores the same share of the recorded grams that
+            // is being returned (weighed lines are quantity 1, so a
+            // whole-line return restores the full recorded weight).
+            weightGrams:
+              item.weightGrams != null && item.quantity > 0
+                ? Math.round((item.weightGrams * ret.quantity) / item.quantity)
+                : undefined,
+          });
         }
         await this.inventory.restoreForReturn(
           tx,

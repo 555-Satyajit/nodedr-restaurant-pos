@@ -1369,6 +1369,8 @@ enum StockMovementType {
 //   RECIPE - deducts its RecipeIngredient lines per unit sold.
 //   DIRECT - deducts stockQuantityPerSale of one stock item (stockIngredientId)
 //            per unit sold, e.g. bottled drinks sold as-is; no fake recipe.
+//            For sell-by-weight items, configured quantities (DIRECT and
+//            RECIPE lines alike) are PER KILOGRAM and scale by recorded grams.
 enum InventoryTracking {
   NONE
   RECIPE
