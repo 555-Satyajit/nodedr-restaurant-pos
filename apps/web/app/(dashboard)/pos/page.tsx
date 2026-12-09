@@ -286,6 +286,51 @@ function PosPageInner() {
     );
   };
 
+  // Per-line diner quick-entry from the cart (any line, including direct
+  // tap-to-add items that never went through the picker dialog).
+  const updateLineDiner = (
+    key: string,
+    seatNumber: number | undefined,
+    allergyNote: string | undefined,
+  ) => {
+    setLines((prev) => {
+      const edited = prev.find((l) => l.key === key);
+      if (!edited) return prev;
+      const targetKey = cartLineKey(edited.menuItemId, edited.modifierIds, edited.portion, edited.courseId, edited.weightGrams, seatNumber, allergyNote, edited.grossWeightGrams, edited.tareWeightGrams);
+      // Another line may already carry the edited configuration (same item
+      // apart from seat/allergy). Reusing its key would make both rows share
+      // increment/remove actions, so resolve the collision first.
+      const existing = prev.find((l) => l.key !== key && l.key === targetKey);
+      if (!existing) {
+        return prev.map((l) =>
+          l.key !== key ? l : { ...l, key: targetKey, seatNumber, allergyNote },
+        );
+      }
+      if (edited.weightGrams != null || existing.weightGrams != null) {
+        // Weighed lines never merge (quantity stays 1; the weight is the
+        // quantity), so keep this line separate under a unique suffixed key.
+        const taken = new Set(
+          prev.filter((l) => l.key !== key).map((l) => l.key),
+        );
+        let suffix = 2;
+        while (taken.has(`${targetKey}#${suffix}`)) suffix += 1;
+        const uniqueKey = `${targetKey}#${suffix}`;
+        return prev.map((l) =>
+          l.key !== key ? l : { ...l, key: uniqueKey, seatNumber, allergyNote },
+        );
+      }
+      // Identical non-weighed configuration: fold the edited quantity into
+      // the existing line and drop the edited row.
+      return prev
+        .map((l) =>
+          l.key === existing.key
+            ? { ...l, quantity: l.quantity + edited.quantity }
+            : l,
+        )
+        .filter((l) => l.key !== key);
+    });
+  };
+
   const updateLineCourse = (key: string, courseId: string | undefined) => {
     setLines((prev) =>
       prev.map((l) => {
@@ -595,6 +640,7 @@ function PosPageInner() {
                 ticketMode={ticketMode}
                 courses={activeCourses}
                 onCourseChange={updateLineCourse}
+                onDinerChange={updateLineDiner}
               />
             )}
           </Card>
