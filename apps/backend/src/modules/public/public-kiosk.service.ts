@@ -157,18 +157,33 @@ export class PublicKioskService {
       const recent = await this.prisma.order.count({
         where: { branchId, type: 'KIOSK', createdAt: { gt: since } },
       });
+      // Alert once per burst, not on every later order while the sliding
+      // window stays above the threshold. A plain `recent === 10` check
+      // can be skipped entirely when concurrent submissions all commit
+      // before any count runs, so also require that no burst alert was
+      // sent recently.
       if (recent >= 10) {
-        await this.notifications.notifyByPermission(
-          branchId,
-          'settings.manage',
-          {
+        const alreadyAlerted = await this.prisma.notification.findFirst({
+          where: {
+            branchId,
             type: 'kiosk.burst',
-            title: 'Unusual burst of kiosk orders',
-            body: `${recent} kiosk orders in the last 5 minutes (latest ${latestOrderNumber}). If these look wrong, pause customer ordering in Settings.`,
-            entity: 'Branch',
-            entityId: branchId,
+            createdAt: { gt: new Date(Date.now() - 30 * 60_000) },
           },
-        );
+          select: { id: true },
+        });
+        if (!alreadyAlerted) {
+          await this.notifications.notifyByPermission(
+            branchId,
+            'settings.manage',
+            {
+              type: 'kiosk.burst',
+              title: 'Unusual burst of kiosk orders',
+              body: `${recent} kiosk orders in the last 5 minutes (latest ${latestOrderNumber}). If these look wrong, pause customer ordering in Settings.`,
+              entity: 'Branch',
+              entityId: branchId,
+            },
+          );
+        }
       }
     } catch {
       // Best-effort: the order itself already succeeded.
@@ -225,6 +240,7 @@ export class PublicKioskService {
       totalAmount: Prisma.Decimal;
       createdAt: Date;
       notes: string | null;
+      acceptance?: string | null;
       items: {
         nameSnapshot: string;
         quantity: number;
@@ -256,6 +272,9 @@ export class PublicKioskService {
       totalAmount: order.totalAmount.toString(),
       // Kiosk orders are never paid by the kiosk itself.
       paid: false,
+      // PENDING when the branch requires staff acceptance: the guest
+      // confirmation must say the order awaits acceptance, not "sent".
+      acceptance: order.acceptance ?? 'CONFIRMED',
     };
   }
 }
