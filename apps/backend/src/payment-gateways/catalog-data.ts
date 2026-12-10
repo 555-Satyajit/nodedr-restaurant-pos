@@ -320,6 +320,21 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
       'SAR only. Add this server’s IP to your Moyasar Allowed IPs list before going Live.',
     sources: ['https://docs.moyasar.com/api/invoices/01-create-invoice'],
   },
+  {
+    key: 'iyzico',
+    name: 'iyzico',
+    countries: ['TR'],
+    integration: 'Checkout Form hosted payment page',
+    docsUrl:
+      'https://docs.iyzico.com/en/payment-methods/checkoutform/cf-implementation/cf-initialize',
+    adapter: 'iyzico',
+    notes:
+      'Needs fixed buyer details (identity number, email, phone, city, address) that OrderRestro sends with every payment. Single payment only (no instalments).',
+    sources: [
+      'https://docs.iyzico.com/en/payment-methods/checkoutform/cf-implementation/cf-initialize',
+      'https://docs.iyzico.com/en/payment-methods/checkoutform/cf-implementation/cf-retrieve',
+    ],
+  },
   // ---- Researched, not yet integrated (reference only) -----------------------
   ref(
     'alipay',
@@ -387,7 +402,6 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
     'Snap hosted payment (GoPay, QRIS, VA)',
     'https://docs.midtrans.com/',
   ),
-  ref('iyzico', 'iyzico', ['TR'], 'Checkout form', 'https://docs.iyzico.com/'),
   ref('paytr', 'PayTR', ['TR'], 'iFrame / Link API', 'https://dev.paytr.com/'),
   ref(
     'hyperpay',
@@ -402,6 +416,7 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
     ['KR'],
     'Payment window (cards, Toss Pay, KakaoPay)',
     'https://docs.tosspayments.com/',
+    'Not built: no server-side payment-link API could be confirmed (its normal flow needs a JavaScript SDK on the merchant page) and its docs were unreadable.',
   ),
   ref(
     'portone',

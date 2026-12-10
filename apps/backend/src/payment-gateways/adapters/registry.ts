@@ -1,6 +1,7 @@
 import type { PaymentGatewayAdapter } from './adapter';
 import { cashfreeAdapter } from './cashfree.adapter';
 import { mercadoPagoAdapter } from './mercadopago.adapter';
+import { iyzicoAdapter } from './iyzico.adapter';
 import { mollieAdapter } from './mollie.adapter';
 import { moyasarAdapter } from './moyasar.adapter';
 import { openPixAdapter } from './openpix.adapter';
@@ -16,6 +17,7 @@ const ADAPTERS: PaymentGatewayAdapter[] = [
   openPixAdapter,
   mollieAdapter,
   moyasarAdapter,
+  iyzicoAdapter,
 ];
 const BY_KEY = new Map(ADAPTERS.map((a) => [a.key, a]));
 

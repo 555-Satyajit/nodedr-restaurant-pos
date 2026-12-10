@@ -63,7 +63,8 @@ function providerMessage(json: unknown): string | null {
     e?.description ?? // Razorpay
     e?.message ?? // Stripe
     (typeof j.error === 'string' ? j.error : undefined) ?? // OpenPix
-    j.message; // Cashfree, Mercado Pago
+    j.message ?? // Cashfree, Mercado Pago
+    (j as { errorMessage?: unknown }).errorMessage; // iyzico
   return typeof m === 'string' ? m.slice(0, 200) : null;
 }
 

@@ -74,6 +74,16 @@ export class GatewayPaymentsService {
     return fixed || allowed[0];
   }
 
+  /**
+   * Where a customer's browser goes after a provider POSTs to the callback URL
+   * (iyzico). Built only from the server's own configured base URL and a payment
+   * id that has the shape of ours, so a crafted `gp` cannot send anyone elsewhere.
+   */
+  returnRedirectFor(gp: string | undefined): string | null {
+    if (!gp || !/^[A-Za-z0-9_-]{10,40}$/.test(gp)) return null;
+    return `${this.baseUrl()}/pay/return?gp=${encodeURIComponent(gp)}`;
+  }
+
   // ----- create --------------------------------------------------------------
 
   async create(
