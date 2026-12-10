@@ -25,6 +25,11 @@ export const restaurantSettingsSchema = z.object({
     .optional()
     .nullable(),
   upiPayeeName: z.string().trim().max(60).optional().nullable(),
+  // Local QR scheme for non-UPI countries; validated against country/currency
+  // and the account's own format on the server (qr-schemes.ts).
+  qrScheme: z.enum(["UPI", "PIX", "EPC", "QRIS"]).optional().nullable(),
+  qrAccount: z.string().trim().max(512).optional().nullable(),
+  qrPayeeCity: z.string().trim().max(40).optional().nullable(),
   loyaltyPointValue: z.coerce.number().min(0).optional(),
   loyaltyEarnPerCurrency: z.coerce.number().int().positive().optional(),
   referralEnabled: z.boolean().optional(),

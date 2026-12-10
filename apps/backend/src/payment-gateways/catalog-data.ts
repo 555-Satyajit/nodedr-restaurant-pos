@@ -25,7 +25,7 @@ export interface CatalogSeed {
   active?: boolean;
 }
 
-export const RESEARCHED_AT = '2026-11-05';
+export const RESEARCHED_AT = '2026-12-10';
 
 const S = {
   razorpay:
@@ -43,9 +43,38 @@ const S = {
     'https://support.wix.com/en/article/setting-up-braintree-as-a-payment-gateway',
   paycomet: 'https://paycomet.com/en/payment-methods/spain',
   redsys: 'https://docs.monei.com/onboarding/connect-redsys-tpv-virtual/',
+  mpDocs:
+    'https://www.mercadopago.com.br/developers/en/reference/online-payments/checkout-pro-preferences/create-preference/post',
+  mpSites: 'https://www.mercadopago.com.br/developers/en/reference',
+  openpix: 'https://developers.openpix.com.br/api',
+  openpixWh:
+    'https://developers.openpix.com.br/docs/webhook/seguranca/webhook-hmac',
 };
 
 const NO_ADAPTER = 'No OrderRestro integration yet: listed for reference only.';
+
+/** A researched provider with no adapter yet: listed, never takes credentials. */
+function ref(
+  key: string,
+  name: string,
+  countries: string[],
+  integration: string,
+  docsUrl: string,
+  note?: string,
+  active = true,
+): CatalogSeed {
+  return {
+    key,
+    name,
+    countries,
+    integration,
+    docsUrl,
+    adapter: null,
+    notes: note ? `${NO_ADAPTER} ${note}` : NO_ADAPTER,
+    sources: [docsUrl],
+    active,
+  };
+}
 
 export const BUILTIN_CATALOG: CatalogSeed[] = [
   {
@@ -117,12 +146,26 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
   {
     key: 'stripe',
     name: 'Stripe',
-    countries: ['US', 'GB', 'ES'],
+    countries: [
+      'US',
+      'GB',
+      'DE',
+      'FR',
+      'IT',
+      'ES',
+      'NL',
+      'CH',
+      'CA',
+      'AU',
+      'JP',
+      'BR',
+      'MX',
+    ],
     integration: 'Hosted Checkout page',
     docsUrl: 'https://docs.stripe.com/payments/checkout',
     adapter: 'stripe',
     notes:
-      'Not listed for India: Stripe availability there was limited/invite-only in the sources checked.',
+      'Not listed for India, China, Russia, South Korea, Indonesia, Türkiye or Saudi Arabia: Stripe does not onboard merchants there (India is invite-only).',
     sources: [
       S.stripeCheckout,
       S.stripeWh,
@@ -142,7 +185,21 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
   {
     key: 'paypal',
     name: 'PayPal',
-    countries: ['ES'],
+    countries: [
+      'US',
+      'GB',
+      'DE',
+      'FR',
+      'IT',
+      'ES',
+      'NL',
+      'CA',
+      'AU',
+      'JP',
+      'MX',
+      'BR',
+      'CH',
+    ],
     integration: 'Hosted checkout',
     docsUrl: 'https://developer.paypal.com/docs/checkout/',
     adapter: null,
@@ -154,7 +211,7 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
   {
     key: 'square',
     name: 'Square',
-    countries: ['US'],
+    countries: ['US', 'CA', 'AU', 'GB', 'JP', 'ES', 'FR'],
     integration: 'Hosted payment links',
     docsUrl: 'https://developer.squareup.com/docs',
     adapter: null,
@@ -215,12 +272,191 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
     notes: NO_ADAPTER + ' Authorised by the Bank of Spain per its own site.',
     sources: [S.paycomet],
   },
+
+  {
+    key: 'mercadopago',
+    name: 'Mercado Pago',
+    countries: ['BR', 'MX', 'AR', 'CL', 'CO', 'PE', 'UY'],
+    integration: 'Checkout Pro hosted page (cards, Pix, cash vouchers, wallet)',
+    docsUrl: S.mpDocs,
+    adapter: 'mercadopago',
+    notes:
+      'Charges in the local currency of the country only (BRL, MXN, ARS, CLP, COP, PEN, UYU).',
+    sources: [S.mpDocs, S.mpSites],
+  },
+  {
+    key: 'openpix',
+    name: 'OpenPix (Woovi)',
+    countries: ['BR'],
+    integration: 'Pix charge with QR code',
+    docsUrl: S.openpix,
+    adapter: 'openpix',
+    notes: 'Pix only, BRL only. Test mode uses the separate Woovi sandbox.',
+    sources: [S.openpix, S.openpixWh],
+  },
+  // ---- Researched, not yet integrated (reference only) -----------------------
+  ref(
+    'mollie',
+    'Mollie',
+    ['NL', 'DE', 'FR', 'IT', 'ES', 'GB'],
+    'Payments API / payment links',
+    'https://docs.mollie.com/reference/create-payment',
+    'Strong local methods: iDEAL (NL), Bancontact, SEPA, Satispay (IT), Bizum (ES).',
+  ),
+  ref(
+    'alipay',
+    'Alipay (Ant Group)',
+    ['CN'],
+    'Alipay QR / WAP payment',
+    'https://global.alipay.com/docs',
+    'Domestic acquiring needs a mainland-China business entity.',
+  ),
+  ref(
+    'wechatpay',
+    'WeChat Pay',
+    ['CN'],
+    'Native (QR) / H5 payment',
+    'https://pay.weixin.qq.com/doc/global/v3/en/4012791837',
+    'Merchant accounts need a mainland-China business entity.',
+  ),
+  ref(
+    'komoju',
+    'KOMOJU',
+    ['JP'],
+    'Hosted sessions (cards, konbini, PayPay, bank transfer)',
+    'https://doc.komoju.com/reference',
+  ),
+  ref(
+    'gmo-pg',
+    'GMO Payment Gateway',
+    ['JP'],
+    'Hosted link payment',
+    'https://www.gmo-pg.com/en/',
+  ),
+  ref(
+    'moneris',
+    'Moneris',
+    ['CA'],
+    'Moneris Checkout',
+    'https://developer.moneris.com/',
+  ),
+  ref(
+    'tyro',
+    'Tyro Payments',
+    ['AU'],
+    'Pay API / hosted',
+    'https://docs.tyro.com/',
+  ),
+  ref(
+    'conekta',
+    'Conekta',
+    ['MX'],
+    'Hosted checkout (cards, OXXO, SPEI)',
+    'https://developers.conekta.com/',
+  ),
+  ref(
+    'xendit',
+    'Xendit',
+    ['ID'],
+    'Invoices (QRIS, virtual accounts, e-wallets)',
+    'https://docs.xendit.co/apidocs/create-invoice',
+  ),
+  ref(
+    'midtrans',
+    'Midtrans',
+    ['ID'],
+    'Snap hosted payment (GoPay, QRIS, VA)',
+    'https://docs.midtrans.com/',
+  ),
+  ref('iyzico', 'iyzico', ['TR'], 'Checkout form', 'https://docs.iyzico.com/'),
+  ref('paytr', 'PayTR', ['TR'], 'iFrame / Link API', 'https://dev.paytr.com/'),
+  ref(
+    'moyasar',
+    'Moyasar',
+    ['SA'],
+    'Invoices / hosted (mada, Apple Pay, STC Pay)',
+    'https://docs.moyasar.com/',
+  ),
+  ref(
+    'hyperpay',
+    'HyperPay',
+    ['SA'],
+    'COPYandPAY hosted form (mada)',
+    'https://wordpresshyperpay.docs.oppwa.com/',
+  ),
+  ref(
+    'toss-payments',
+    'Toss Payments',
+    ['KR'],
+    'Payment window (cards, Toss Pay, KakaoPay)',
+    'https://docs.tosspayments.com/',
+  ),
+  ref(
+    'portone',
+    'PortOne',
+    ['KR'],
+    'Unified checkout over Korean PGs',
+    'https://developers.portone.io/',
+  ),
+  ref(
+    'yookassa',
+    'YooKassa',
+    ['RU'],
+    'Redirect checkout (cards, SBP)',
+    'https://yookassa.ru/developers/',
+    'Off by default: sanctions and local law may bar you or your bank from using Russian providers. Check before enabling.',
+    false,
+  ),
+  ref(
+    'tbank-acquiring',
+    'T-Bank (Tinkoff) Acquiring',
+    ['RU'],
+    'Hosted payment form',
+    'https://www.tbank.ru/kassa/dev/payments/',
+    'Off by default: see YooKassa note.',
+    false,
+  ),
+  ref(
+    'datatrans',
+    'Datatrans',
+    ['CH'],
+    'Redirect / Lightbox (TWINT, PostFinance, cards)',
+    'https://docs.datatrans.ch/',
+  ),
+  ref(
+    'payrexx',
+    'Payrexx',
+    ['CH'],
+    'Payment gateway pages (TWINT, PostFinance)',
+    'https://developers.payrexx.com/',
+  ),
 ];
 
 /** Countries the built-in catalog covers, plus names for the picker. */
 export const COUNTRY_NAMES: Record<string, string> = {
-  IN: 'India',
   US: 'United States',
+  CN: 'China',
+  DE: 'Germany',
+  JP: 'Japan',
+  IN: 'India',
   GB: 'United Kingdom',
+  FR: 'France',
+  IT: 'Italy',
+  CA: 'Canada',
+  BR: 'Brazil',
+  RU: 'Russia',
+  KR: 'South Korea',
+  AU: 'Australia',
+  MX: 'Mexico',
   ES: 'Spain',
+  ID: 'Indonesia',
+  NL: 'Netherlands',
+  TR: 'Türkiye',
+  SA: 'Saudi Arabia',
+  CH: 'Switzerland',
+  AR: 'Argentina',
+  CL: 'Chile',
+  CO: 'Colombia',
+  PE: 'Peru',
+  UY: 'Uruguay',
 };

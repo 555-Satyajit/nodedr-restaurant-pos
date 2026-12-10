@@ -42,7 +42,13 @@ export interface ReceiptVerifactu {
 
 export interface EscposReceiptOrder {
   /** "Scan to pay" UPI QR, printed on a bill that is not paid yet. */
-  upi?: { uri: string; amountText: string; payee: string | null } | null;
+  upi?: {
+    uri: string;
+    amountText: string;
+    payee: string | null;
+    /** Payment system name, e.g. "Pix"; "UPI" when absent. */
+    label?: string;
+  } | null;
   /** Spain VERI*FACTU invoice QR, printed on a paid receipt. */
   verifactu?: ReceiptVerifactu | null;
   orderNumber: string;
@@ -276,7 +282,10 @@ export function buildReceiptEscPosJob({
 
   if (order.upi && order.isProvisional) {
     w.rule();
-    w.text('Scan to pay by UPI', { align: 'center', bold: true });
+    w.text(`Scan to pay by ${order.upi.label ?? 'UPI'}`, {
+      align: 'center',
+      bold: true,
+    });
     w.qr(order.upi.uri);
     w.text(`Amount: ${order.upi.amountText}`, { align: 'center', bold: true });
     if (order.upi.payee) w.text(order.upi.payee, { align: 'center' });

@@ -52,16 +52,18 @@ export async function gatewayFetch<T>(
 }
 
 interface ProviderErrorShape {
-  error?: { description?: unknown; message?: unknown };
+  error?: { description?: unknown; message?: unknown } | string; // string: OpenPix
   message?: unknown;
 }
 
 function providerMessage(json: unknown): string | null {
   const j = (json ?? {}) as ProviderErrorShape;
+  const e = typeof j.error === 'object' ? j.error : undefined;
   const m =
-    j.error?.description ?? // Razorpay
-    j.error?.message ?? // Stripe
-    j.message; // Cashfree
+    e?.description ?? // Razorpay
+    e?.message ?? // Stripe
+    (typeof j.error === 'string' ? j.error : undefined) ?? // OpenPix
+    j.message; // Cashfree, Mercado Pago
   return typeof m === 'string' ? m.slice(0, 200) : null;
 }
 

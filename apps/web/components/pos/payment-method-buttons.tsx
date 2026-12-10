@@ -31,11 +31,14 @@ export function PaymentMethodButtons<T extends string>({
   value,
   onChange,
   label: providedLabel,
+  labelOverrides,
 }: {
   methods: readonly T[];
   value: T;
   onChange: (m: T) => void;
   label?: string;
+  /** Per-method display names, e.g. UPI -> "Pix" where the QR method is Pix. */
+  labelOverrides?: Partial<Record<string, string>>;
 }) {
   const { t } = useI18n();
 
@@ -64,7 +67,7 @@ export function PaymentMethodButtons<T extends string>({
             )}
           >
             <Icon className="h-[18px] w-[18px]" />
-            {META[m] ? t(text) : text}
+            {labelOverrides?.[m] ?? (META[m] ? t(text) : text)}
           </button>
         );
       })}

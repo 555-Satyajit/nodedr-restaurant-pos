@@ -3849,5 +3849,20 @@
   "On = guests cannot place new orders from the kiosk or table QR (they are asked to order at the counter). Staff POS keeps working. Switch this on if fake orders appear, then check the Incoming orders.": "Attivo = i clienti non possono effettuare nuovi ordini dal chiosco o dal QR del tavolo (viene chiesto loro di ordinare al bancone). Il POS del personale continua a funzionare. Attivalo se compaiono ordini falsi, poi controlla gli ordini in arrivo.",
   "Pause customer ordering": "Sospendi gli ordini dei clienti",
   "Start cooking": "Inizia a cucinare",
-  "offline": "offline"
+  "offline": "offline",
+  "QR payment method": "Metodo di pagamento con QR",
+  "Shown as a scannable QR at checkout, on receipts and on the customer display, with the exact bill amount filled in. Payment is not confirmed automatically: check your bank app, then mark the bill paid.": "Mostrato come codice QR da inquadrare in cassa, sugli scontrini e sul display cliente, con l'importo esatto del conto. Il pagamento non viene confermato automaticamente: controlla l'app della tua banca, poi segna il conto come pagato.",
+  "QR payee name": "Nome del beneficiario del QR",
+  "City (shown in the Pix app)": "Città (mostrata nell'app Pix)",
+  "Scan with any {scheme} app · {formatCurrency} pre-filled": "Inquadra con qualsiasi app {scheme} · {formatCurrency} già inserito",
+  "No {scheme} payee set yet.": "Nessun beneficiario {scheme} impostato.",
+  "Add it in Settings → Restaurant": "Aggiungilo in Impostazioni → Ristorante",
+  "UPI id": "ID UPI",
+  "Pix key": "Chiave Pix",
+  "IBAN": "IBAN",
+  "Your static QRIS code text": "Testo del tuo codice QRIS statico",
+  "Your UPI id (VPA), like name@bank.": "Il tuo ID UPI (VPA), come nome@banca.",
+  "Your Pix key: CPF/CNPJ, email, phone with +55, or the random key from your bank app.": "La tua chiave Pix: CPF/CNPJ, e-mail, telefono con +55 o la chiave casuale della tua app bancaria.",
+  "The IBAN that receives the money. Customers scan with their banking app (most European banks support it).": "L'IBAN che riceve il denaro. I clienti inquadrano con la loro app bancaria (la maggior parte delle banche europee la supporta).",
+  "Decode the QRIS sticker from your bank or payment provider with any QR reader and paste the text (it starts with 000201). OrderRestro adds the amount to it.": "Decodifica l'adesivo QRIS della tua banca o del tuo fornitore di pagamenti con un lettore QR e incolla il testo (inizia con 000201). OrderRestro aggiunge l'importo."
 }

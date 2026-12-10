@@ -6,12 +6,43 @@ never sees or stores card numbers, CVVs or any card data.
 
 ## What works today
 
-| Provider | Countries in the catalog | Integration | Status |
+| Provider | Countries | Integration | Status |
 |---|---|---|---|
 | Razorpay | IN | Hosted Payment Link + refunds | Implemented. Signature verification, amount checks and settlement logic unit-tested. **Not yet run against a live Razorpay account** (only auth failure was seen against the real API) |
-| Stripe | US, GB, ES | Hosted Checkout Session + refunds | Same status |
+| Stripe | US, GB, DE, FR, IT, ES, NL, CH, CA, AU, JP, BR, MX | Hosted Checkout Session + refunds | Same status |
 | Cashfree Payments | IN | Hosted Payment Link | Same status, plus: the webhook body shape is taken from Cashfree's docs (which differ across API versions) and was not exercised live. Confirmation never depends on it: the server always re-reads the link from Cashfree, and the customer return page triggers that re-read too |
-| PayU, CCAvenue, BillDesk, PayPal/Braintree, PayPal, Square, Adyen, Worldpay, Checkout.com, Redsys, PAYCOMET, PhonePe | listed | none | **Listed for reference only. OrderRestro cannot take payments through them yet** and refuses to store credentials for them |
+| **Mercado Pago** | BR, MX, AR, CL, CO, PE, UY | Checkout Pro hosted page (cards, Pix, cash vouchers, wallet) + refunds | Implemented from the docs; unit-tested. **Not run against a Mercado Pago account.** The webhook signature layout (`id:<data.id>;request-id:<x-request-id>;ts:<ts>;`, HMAC-SHA256) follows the commonly documented scheme and was not confirmed on a docs page; a rejected webhook is harmless because the customer return page and polling also confirm the payment |
+| **OpenPix (Woovi)** | BR | Pix charge with QR + copy-and-paste code | Implemented from the docs; unit-tested. **Not run against a Woovi account.** Refunds are made in the Woovi dashboard. The webhook uses the documented HMAC-SHA1 `X-OpenPix-Signature` |
+| PayPal, Square, Adyen, Worldpay, Checkout.com, PayU, CCAvenue, BillDesk, PhonePe, Redsys, PAYCOMET, Mollie, Alipay, WeChat Pay, KOMOJU, GMO-PG, Moneris, Tyro, Conekta, Xendit, Midtrans, iyzico, PayTR, Moyasar, HyperPay, Toss Payments, PortOne, YooKassa, T-Bank, Datatrans, Payrexx | see Settings → Payments | none | **Listed for reference only. OrderRestro cannot take payments through them yet** and refuses to store credentials for them |
+
+### Country and currency are enforced, not just filtered
+
+* A provider's credentials can only be saved for a country it is listed for (`Mercado Pago is not available for India`),
+  and only if one of your branches is in that country.
+* A payment link is only created when the order's branch is in the country the gateway was set up for, and
+  in a currency the gateway can charge (OpenPix: BRL only; Mercado Pago: the Latin-American currencies only).
+* Russian providers are in the catalog but **off by default**: sanctions and local law may stop you or your bank
+  from using them. An administrator has to switch them on knowingly.
+
+### Scan-to-pay QR without a gateway (UPI, Pix, SEPA, QRIS)
+
+Settings → Restaurant shows a **QR payment** field for the currencies that have a national QR scheme.
+No provider account or API is involved: OrderRestro builds the QR from your own payee id with the exact
+bill amount, shows it at checkout, on the customer display, on printed bills and on the shared bill page.
+
+| Country (currency) | Scheme | You enter | What the customer scans with |
+|---|---|---|---|
+| India (INR) | UPI | UPI id (VPA) | any UPI app |
+| Brazil (BRL) | Pix (BR Code) | Pix key + city | any bank app; the shared bill page also has *Copy Pix code* |
+| Germany, France, Italy, Spain, Netherlands and the other SEPA euro countries (EUR) | EPC / GiroCode | IBAN | most European banking apps |
+| Indonesia (IDR) | QRIS | your static QRIS text (starts `000201`) | any QRIS app |
+
+**Payment is not confirmed automatically** for these: nothing talks to your bank. The cashier checks the bank
+app and marks the bill paid, exactly as UPI always worked here. The payment is stored as method `UPI` (the
+button and QR carry the scheme's own name, e.g. *Pix*; reports still group it as `UPI`).
+Countries with no open national QR format (US, UK, Canada, Australia, Japan, Korea, Türkiye, Saudi Arabia,
+Switzerland, China, Russia) get QR payments through a gateway: the *Pay online* link/QR on the checkout panel.
+Mexico's CoDi and Switzerland's QR-bill need a bank-issued or structured-address setup and are not built yet.
 
 "Implemented" is not "supported": before relying on a gateway in production, run one Test
 payment end to end with your own sandbox account (see *Trying it*).
@@ -112,7 +143,7 @@ its own entries (Custom provider). To add a gateway's *behaviour*, write an adap
 `PaymentGatewayAdapter` (`adapters/adapter.ts`), register it in `adapters/registry.ts`, and name it in the
 catalog. No other payment code changes.
 
-### Research record (2026-11-05)
+### Research record (2026-12-10: Mercado Pago, OpenPix and the top-20 catalog; 2026-11-05: the rest)
 Selection criteria: hosted checkout/payment-link API usable without handling card data; established
 acquirer or aggregator serving merchants in that country per its own docs or regulator; documented
 developer API. The order is not a ranking. Vendor docs were read for Razorpay, Stripe and Cashfree;
@@ -126,3 +157,11 @@ availability was not re-verified. Sources are stored on each catalog row and sho
 Use each provider's sandbox: Razorpay/Stripe test keys; Cashfree sandbox keys. Create a bill at the
 POS, press *Create payment link* in the checkout panel, pay with the provider's test instrument,
 and watch Settings → Payments → Recent online payments show *Paid* with "Test (no real money)".
+
+### Top-20 catalog (2026-12-10)
+Countries are the 20 largest economies by nominal GDP: US, CN, DE, JP, IN, GB, FR, IT, CA, BR, RU, KR, AU, MX, ES, ID, NL, TR, SA, CH. Every one has at least two listed providers
+(`top20-catalog.spec.ts` keeps it that way). Vendor docs were read for Mercado Pago and OpenPix; the other new rows were
+chosen for being widely used local acquirers and have the vendor docs URL as their source, but their country
+availability and merchant requirements were **not** independently verified. **Next adapters worth building**
+(one adapter each unlocks several countries): Mollie (NL, DE, FR, IT, ES, GB), Square (US, CA, AU, GB, JP),
+Xendit (ID), Moyasar (SA), KOMOJU (JP), iyzico (TR), Toss Payments (KR).

@@ -36,7 +36,13 @@ function esc(value: string | number | null | undefined): string {
 
 interface ReceiptOrder {
   /** "Scan to pay" UPI QR, printed on a bill that is not paid yet. */
-  upi?: { uri: string; amountText: string; payee: string | null } | null;
+  upi?: {
+    uri: string;
+    amountText: string;
+    payee: string | null;
+    /** Payment system name, e.g. "Pix"; "UPI" when absent. */
+    label?: string;
+  } | null;
   /** Spain VERI*FACTU invoice QR, printed on a paid receipt. */
   verifactu?: ReceiptVerifactu | null;
   orderNumber: string;
@@ -306,7 +312,7 @@ export function buildReceiptHtml({
     }
     ${
       order.upi && order.isProvisional
-        ? `<hr class="rule"><div class="vf"><strong>Scan to pay by UPI</strong>${qrSvg(order.upi.uri, '35mm')}<strong>Amount: ${esc(order.upi.amountText)}</strong>${order.upi.payee ? `<div>${esc(order.upi.payee)}</div>` : ''}</div>`
+        ? `<hr class="rule"><div class="vf"><strong>Scan to pay by ${esc(order.upi.label ?? 'UPI')}</strong>${qrSvg(order.upi.uri, '35mm')}<strong>Amount: ${esc(order.upi.amountText)}</strong>${order.upi.payee ? `<div>${esc(order.upi.payee)}</div>` : ''}</div>`
         : ''
     }
     <hr class="rule">

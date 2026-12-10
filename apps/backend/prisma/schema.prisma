@@ -64,6 +64,14 @@ model Restaurant {
   upiVpa       String?
   upiPayeeName String?
 
+  // Local "scan to pay" QR for countries other than India (packages/types
+  // qr-schemes.ts): scheme is UPI | PIX | EPC | QRIS, qrAccount is the Pix
+  // key / IBAN / static QRIS text (UPI keeps using upiVpa). upiPayeeName is
+  // the payee name for every scheme. Null scheme + a upiVpa = legacy UPI.
+  qrScheme     String?
+  qrAccount    String?
+  qrPayeeCity  String?
+
   // Loyalty program config — previously hardcoded constants in
   // OrdersService, now per-restaurant and settings-editable. Point value
   // is the currency amount 1 redeemed point is worth; earn rate is how

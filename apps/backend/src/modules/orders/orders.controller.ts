@@ -66,7 +66,7 @@ import {
 } from './escpos-usb';
 import { KotPrintService } from './kot-print.service';
 import { storedTimeZone } from '../../common/time';
-import { upiForBill } from './upi';
+import { qrForBill } from './upi';
 import {
   sendToBranchPrinter,
   type BranchPrinterTarget,
@@ -203,14 +203,11 @@ function toEscposOrder(
   };
 }
 
-// "Scan to pay" UPI QR for a bill that is not settled yet, when the
-// restaurant has a UPI id (Settings). Null otherwise.
+// "Scan to pay" QR (UPI, Pix, SEPA, QRIS: whichever the restaurant set up in
+// Settings) for a bill that is not settled yet. Null otherwise.
 function upiFor(order: ReceiptData, overrides: BillOverrides) {
-  const r = order.branch.restaurant;
-  return upiForBill({
-    currency: r.currency,
-    vpa: r.upiVpa,
-    payeeName: r.upiPayeeName ?? r.name,
+  return qrForBill({
+    restaurant: order.branch.restaurant,
     orderNumber: order.orderNumber,
     balanceDue: overrides.balanceDue,
     isProvisional: overrides.isProvisional,

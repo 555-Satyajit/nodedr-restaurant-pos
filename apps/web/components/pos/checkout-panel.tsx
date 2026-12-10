@@ -3,7 +3,7 @@
 import { uuid } from "@/lib/uuid";
 import { useStaffFormat } from "@/hooks/use-staff-format";
 import { useI18n } from "@/lib/i18n/context";
-import { kitchenProgress, type PaymentMethodDto } from "@nodedr-restaurant/types";
+import { QR_SCHEMES, buildQrPayload, kitchenProgress, qrConfigOf, type PaymentMethodDto } from "@nodedr-restaurant/types";
 import { CheckCircle2, ChefHat, Pencil, Printer, QrCode } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -37,7 +37,6 @@ import { discountSummary, parseMoney, planPayment } from "@/lib/bill";
 import { cn } from "@/lib/utils";
 import { publishDisplay } from "@/lib/customer-display";
 import { playPaymentReceived } from "@/lib/celebrate";
-import { buildUpiUri } from "@/lib/upi";
 import { QRCodeSVG } from "qrcode.react";
 import { canPrintOnDevice } from "@/lib/device-print";
 import { openKotPrint, openReceiptPrint } from "@/lib/print";
@@ -170,7 +169,10 @@ export function CheckoutPanel({
     );
   const [completed, setCompleted] = useState<CheckoutResult | null>(null);
   const { data: settings } = useDisplaySettings(branchId);
-  const supportsUpi = settings?.restaurant.currency.toUpperCase() === "INR";
+  // The QR method ("UPI" internally) is offered wherever a QR scheme exists for the currency: UPI, Pix, SEPA, QRIS.
+  const qrCurrency = settings?.restaurant.currency.toUpperCase();
+  const qrScheme = QR_SCHEMES.find((s) => s.currency === qrCurrency);
+  const supportsUpi = !!qrScheme;
   const methods = supportsUpi ? METHODS : METHODS.filter((value) => value !== "UPI");
   // Delivery riders on the bill itself (assign → picked up → delivered),
   // instead of a trip to the Delivery module. Same endpoints/permissions.
@@ -266,18 +268,17 @@ export function CheckoutPanel({
 
   // What the QR asks the guest to pay: the amount being recorded now.
   const upiAmount = plan.valid ? plan.applied : remainingDue;
-  const upiVpa = settings?.restaurant.upiVpa;
   const upiName = settings?.restaurant.upiPayeeName || settings?.restaurant.name;
+  const qrConfig = settings ? qrConfigOf(settings.restaurant) : null;
+  const qrLabel = (qrConfig && QR_SCHEMES.find((s) => s.scheme === qrConfig.scheme)?.label) || qrScheme?.label || "UPI";
   const upiUri =
-    method !== "UPI" || !upiVpa || !(upiAmount > 0)
+    method !== "UPI" || !qrConfig || !settings || !(upiAmount > 0)
       ? null
-      : buildUpiUri({
-          currency: settings?.restaurant.currency,
-          vpa: upiVpa,
-          name: upiName,
+      : buildQrPayload(qrConfig, {
+          currency: settings.restaurant.currency,
           amount: upiAmount,
           note: `Order ${order.id.slice(-6).toUpperCase()}`,
-          ref: order.id,
+          ref: order.id.slice(-12).toUpperCase(),
         });
 
   // Mirror the QR to the customer-facing screen while UPI is selected, and
@@ -285,14 +286,14 @@ export function CheckoutPanel({
   useEffect(() => {
     if (completed) return;
     if (upiUri) {
-      publishDisplay({ kind: "upi", total: upiAmount, uri: upiUri, payee: upiName || "" });
+      publishDisplay({ kind: "upi", total: upiAmount, uri: upiUri, payee: upiName || "", label: qrLabel });
     } else {
       // Switching to cash (or covering the balance with a gift card) must
       // remove the QR from the customer screen, not leave the last amount
       // showing while the cashier takes a different tender.
       publishDisplay({ kind: "idle" });
     }
-  }, [upiUri, upiAmount, upiName, completed]);
+  }, [upiUri, upiAmount, upiName, qrLabel, completed]);
 
   // One id per distinct attempt: a retry after a dropped connection (same
   // payload) reuses it, so the server records the payment once.
@@ -808,7 +809,7 @@ export function CheckoutPanel({
           {remainingDue > 0 && (
             <div className="flex flex-col gap-2">
               <Label>{t("Payment method")}</Label>
-              <PaymentMethodButtons methods={methods} value={method} onChange={setMethod} />
+              <PaymentMethodButtons methods={methods} value={method} onChange={setMethod} labelOverrides={{ UPI: qrLabel }} />
             </div>
           )}
 
@@ -843,12 +844,12 @@ export function CheckoutPanel({
               {upiUri ? (
                 <>
                   <QRCodeSVG value={upiUri} size={176} level="M" marginSize={1} />
-                  <p className="text-xs font-medium text-[#17251d]">{t("Scan with any UPI app · {formatCurrency} pre-filled", { formatCurrency: fmt.currency(upiAmount) })}</p>
+                  <p className="text-xs font-medium text-[#17251d]">{t("Scan with any {scheme} app · {formatCurrency} pre-filled", { scheme: qrLabel, formatCurrency: fmt.currency(upiAmount) })}</p>
                   <p className="text-[11px] text-neutral-500">{t("Also shown on the customer display")}</p>
                 </>
               ) : (
                 <p className="text-center text-xs text-neutral-600">
-                  {t("No UPI id set yet.")} <Link href="/settings" className="font-medium underline">{t("Add your UPI id in Settings → Restaurant")}</Link> {t("to show a payment QR here.")}
+                  {t("No {scheme} payee set yet.", { scheme: qrLabel })} <Link href="/settings" className="font-medium underline">{t("Add it in Settings → Restaurant")}</Link> {t("to show a payment QR here.")}
                 </p>
               )}
             </div>
