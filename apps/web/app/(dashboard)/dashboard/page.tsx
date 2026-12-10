@@ -14,6 +14,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrentUser } from "@/hooks/use-auth";
 import { useBranch } from "@/hooks/use-branch";
+import { useI18n } from "@/lib/i18n/context";
 import { useManagedOrders } from "@/hooks/use-orders";
 import { openEntity } from "@/lib/entity-events";
 import { CustomizePanel } from "@/components/dashboard/customize-panel";
@@ -133,6 +134,7 @@ function TableStatusRow({
 
 export default function DashboardPage() {
   const { branchId } = useBranch();
+  const { t } = useI18n();
   const { data, isLoading } = useDashboardSummary(branchId);
   const { data: prefsData } = useDashboardPrefs();
   const prefs = prefsData ?? DEFAULT_DASHBOARD_PREFS;
@@ -206,7 +208,7 @@ export default function DashboardPage() {
             className="h-9 rounded-xl border-border bg-card text-xs font-medium"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            Customize
+            {t("Customize")}
           </Button>
         </div>
       </div>
@@ -345,9 +347,9 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4" style={{ order: 100 }}>
         <Card {...slot("card", "tables", "flex flex-col gap-1.5 p-5 sm:p-6")}>
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-base font-bold text-foreground">Tables & Floor</h2>
+            <h2 className="text-base font-bold text-foreground">{t("Tables")}</h2>
             <Link href="/tables" className="text-xs font-semibold text-primary hover:underline">
-              View floor
+              {t("Tables")}
             </Link>
           </div>
           {data && (
@@ -364,10 +366,10 @@ export default function DashboardPage() {
           <div className="mb-2 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold text-foreground">
               <ChefHat className="h-[18px] w-[18px] text-primary" />
-              Kitchen queue
+              {t("Kitchen queue")}
             </h2>
             <Link href="/kds" className="text-xs font-semibold text-primary hover:underline">
-              Open KDS
+              {t("Kitchen queue")}
             </Link>
           </div>
           {data && (
@@ -384,15 +386,15 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold text-foreground">
               <Timer className="h-[18px] w-[18px] text-primary" />
-              Recent sales
+              {t("Orders")}
             </h2>
             <Link href="/orders?tab=history" className="text-xs font-semibold text-primary hover:underline">
-              All history
+              {t("All orders")}
             </Link>
           </div>
           <div className="flex flex-col divide-y divide-border/60">
             {data?.recentOrders.length === 0 && (
-              <p className="py-4 text-xs text-muted-foreground">No orders recorded yet today.</p>
+              <p className="py-4 text-xs text-muted-foreground">—</p>
             )}
             {data?.recentOrders.map((order) => {
               const isOnline = ONLINE_ORDER_TYPES.has(order.type);
@@ -402,7 +404,7 @@ export default function DashboardPage() {
                     type="button"
                     onClick={() => setViewingOrderId(order.id)}
                     className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg text-left outline-none transition hover:opacity-80 focus-visible:ring-2 focus-visible:ring-primary"
-                    title="View order details"
+                    title="{t("Open")}"
                   >
                     <div className="flex flex-col">
                       <span className="font-semibold text-foreground">#{order.orderNumber}</span>
@@ -436,9 +438,9 @@ export default function DashboardPage() {
           <div>
             <h2 className="flex items-center gap-2 text-base font-bold text-foreground">
               <ReceiptText className="h-[18px] w-[18px] text-primary" />
-              Order channels
+              {t("Order channels")}
             </h2>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Today&apos;s breakdown by channel</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5"></p>
           </div>
           {data && (
             <>
@@ -450,7 +452,7 @@ export default function DashboardPage() {
                 >
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Globe className="h-3.5 w-3.5 text-info" />
-                    Online (QR / Kiosk)
+                    {t("Online")}
                   </div>
                   <span className="font-bold tabular-nums text-foreground">
                     {data.channels.online}
@@ -463,7 +465,7 @@ export default function DashboardPage() {
                 >
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Store className="h-3.5 w-3.5 text-primary" />
-                    Offline (Dine-in / Takeaway)
+                    {t("Walk-in")}
                   </div>
                   <span className="font-bold tabular-nums text-foreground">
                     {data.channels.offline}
@@ -502,9 +504,9 @@ function PendingOrdersBanner({ branchId }: { branchId: string | null }) {
         </div>
         <div>
           <p className="text-sm font-bold text-foreground">
-            {data.length} online order{data.length === 1 ? "" : "s"} waiting for decision
+            {data.length} {t("Online")}{data.length === 1 ? "" : "s"} {t("Pending")}
           </p>
-          <p className="text-xs text-muted-foreground mt-0.5">Accept or reject immediately so the kitchen line can begin prep.</p>
+          <p className="text-xs text-muted-foreground mt-0.5"></p>
         </div>
       </div>
       <div className="flex items-center gap-2">
@@ -513,13 +515,13 @@ function PendingOrdersBanner({ branchId }: { branchId: string | null }) {
           onClick={() => openEntity("Order", data[0].id)}
           className="h-11 sm:h-9 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-xs active:scale-98 transition-all"
         >
-          Review #{data[0].orderNumber}
+          {t("Open")} #{data[0].orderNumber}
         </button>
         <Link 
           href="/orders" 
           className="inline-flex h-11 sm:h-9 items-center justify-center rounded-xl border border-border/80 bg-background px-4 text-xs font-semibold text-foreground hover:bg-muted active:scale-98 transition-all"
         >
-          All Orders
+          {t("All orders")}
         </Link>
       </div>
     </Card>
