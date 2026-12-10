@@ -25,7 +25,7 @@ const STATE: Record<TableState, { label: string; chip: string; edge: string }> =
 const ORDER: TableState[] = ["ATTENTION_REQUIRED", "PAYMENT_PENDING", "ORDER_PROCESSING", "OPEN", "ACCESS_VERIFIED", "SETTLED", "CLOSED"];
 
 function since(t: Translate, iso: string | null): string {
-  if (!iso) return "–";
+  if (!iso) return "â€“";
   const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60_000));
   return m < 1 ? t("just now") : m < 60 ? t("{m} min", { m }) : t("{floor} h {value} min", { floor: Math.floor(m / 60), value: m % 60 });
 }
@@ -39,13 +39,13 @@ function TableCard({ t }: { t: TableBoardRow }) {
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-lg font-semibold text-foreground">{t.name ?? translate("Table {number}", { number: t.number })}</p>
-          <p className="truncate text-xs text-muted-foreground">{translate("{floor} · seats {capacity}", { floor: t.floor, capacity: t.capacity })}</p>
+          <p className="truncate text-xs text-muted-foreground">{translate("{floor} Â· seats {capacity}", { floor: t.floor, capacity: t.capacity })}</p>
         </div>
         <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${s.chip}`}>{translate(s.label)}</span>
       </div>
       {t.reasons.length > 0 && <p className="text-xs text-muted-foreground">{t.reasons[0]}{t.reasons.length > 1 ? translate(" (+{value} more)", { value: t.reasons.length - 1 }) : ""}</p>}
       <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
-        <div><dt className="text-xs text-muted-foreground">{translate("Bill")}</dt><dd className="font-semibold tabular-nums">{t.orderCount ? fmt.currency(Number(t.billTotal)) : "–"}</dd></div>
+        <div><dt className="text-xs text-muted-foreground">{translate("Bill")}</dt><dd className="font-semibold tabular-nums">{t.orderCount ? fmt.currency(Number(t.billTotal)) : "â€“"}</dd></div>
         <div><dt className="text-xs text-muted-foreground">{translate("Orders")}</dt><dd className="font-semibold tabular-nums">{t.orderCount}</dd></div>
         <div><dt className="text-xs text-muted-foreground">{translate("Seated")}</dt><dd>{since(translate, t.sessionOpenedAt)}</dd></div>
         <div><dt className="text-xs text-muted-foreground">{translate("Last activity")}</dt><dd>{since(translate, t.lastActivityAt)}</dd></div>

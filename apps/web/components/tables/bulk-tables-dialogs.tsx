@@ -80,7 +80,7 @@ export function CreateTablesDialog({ branchId, floorId, floorName, existing }: {
           {clashes.length > 0 && <p role="alert" className="mt-2 text-sm text-destructive">{t("{join} already exist on this floor. Change the first number or the name.", { join: clashes.join(", ") })}</p>}
         </div>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <DialogFooter><Button disabled={numbers.length === 0 || clashes.length > 0 || create.isPending} onClick={save}>{create.isPending ? t("Creating…") : t("Create {count} tables", { count: numbers.length })}</Button></DialogFooter>
+        <DialogFooter><Button disabled={numbers.length === 0 || clashes.length > 0 || create.isPending} onClick={save}>{create.isPending ? t("Creatingâ€¦") : t("Create {count} tables", { count: numbers.length })}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );
@@ -125,7 +125,7 @@ export function ManageTablesDialog({ branchId, tables, floorName }: { branchId: 
               <label className="flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm">
                 <input type="checkbox" checked={picked.includes(t.id)} onChange={() => toggle(t.id)} />
                 <span className="font-medium">{t.number}</span>
-                <span className="text-muted-foreground">{translate("{capacity} seats · {label}", { capacity: t.capacity, label: fmt.label(SHAPE_LABEL[(t.shape as TableShape) ?? "square"] ?? t.shape) })}</span>
+                <span className="text-muted-foreground">{translate("{capacity} seats Â· {label}", { capacity: t.capacity, label: fmt.label(SHAPE_LABEL[(t.shape as TableShape) ?? "square"] ?? t.shape) })}</span>
               </label>
             </li>
           ))}

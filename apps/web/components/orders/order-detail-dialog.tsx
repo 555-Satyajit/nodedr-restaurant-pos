@@ -118,7 +118,7 @@ export function OrderDetailDialog({
                   <div key={item.id} className="flex items-center justify-between gap-2 px-3 py-2">
                     <div className="flex flex-col">
                       <span className="font-medium text-foreground">
-                        {item.quantity}× {item.nameSnapshot}
+                        {item.quantity}Ã— {item.nameSnapshot}
                       </span>
                       {item.modifiers.length > 0 && (
                         <span className="text-xs text-muted-foreground">
@@ -127,7 +127,7 @@ export function OrderDetailDialog({
                       )}
                       {(item.comboComponents?.length ?? 0) > 0 && (
                         <span className="text-xs text-muted-foreground">
-                          {item.comboComponents!.map((c) => `${c.quantity * item.quantity}× ${c.nameSnapshot}`).join(", ")}
+                          {item.comboComponents!.map((c) => `${c.quantity * item.quantity}Ã— ${c.nameSnapshot}`).join(", ")}
                         </span>
                       )}
                     </div>
@@ -194,7 +194,7 @@ export function OrderDetailDialog({
                 <Button
                   className="h-11 flex-1"
                   disabled={accept.isPending}
-                  onClick={() => run(() => accept.mutateAsync(order.id), t("Order accepted — sent to the kitchen"))}
+                  onClick={() => run(() => accept.mutateAsync(order.id), t("Order accepted â€” sent to the kitchen"))}
                 >
                   <Check className="mr-1.5 h-4 w-4" /> {t("Accept order")}
                 </Button>
@@ -247,7 +247,7 @@ export function OrderDetailDialog({
                   </Button>
                 ) : (
                   <p className="flex-1 self-center text-xs text-muted-foreground">
-                    {t("Cancelling needs a manager — ask one to cancel this order.")}
+                    {t("Cancelling needs a manager â€” ask one to cancel this order.")}
                   </p>
                 )}
               </div>

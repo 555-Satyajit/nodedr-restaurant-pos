@@ -41,7 +41,7 @@ export function DeliveryWhere({ order }: { order: DeliveryWhereOrder }) {
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
           <span>
             {order.deliveryAddress}
-            {order.deliveryPincode ? ` · ${order.deliveryPincode}` : ""}
+            {order.deliveryPincode ? ` Â· ${order.deliveryPincode}` : ""}
           </span>
         </p>
       )}

@@ -64,7 +64,7 @@ export function AddFloorDialog({ branchId }: { branchId: string | null }) {
           </div>
           <DialogFooter>
             <Button type="submit" disabled={createFloor.isPending}>
-              {createFloor.isPending ? t("Adding…") : t("Add floor")}
+              {createFloor.isPending ? t("Addingâ€¦") : t("Add floor")}
             </Button>
           </DialogFooter>
         </form>

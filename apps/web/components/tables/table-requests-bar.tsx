@@ -35,7 +35,7 @@ export function TableRequestsBar({ branchId }: { branchId: string | null }) {
         <div key={r.id} className="flex items-center justify-between gap-3 text-sm">
           <span className="flex items-center gap-2 text-foreground">
             {r.type === "BILL" ? <Receipt className="h-4 w-4" /> : <BellRing className="h-4 w-4" />}
-            {r.table.name ?? t("Table {number}", { number: r.table.number })} —{" "}
+            {r.table.name ?? t("Table {number}", { number: r.table.number })} â€”{" "}
             {r.type === "BILL" ? t("wants the bill") : t("needs a waiter")}
           </span>
           <Button size="sm" variant="outline" disabled={resolve.isPending} onClick={() => resolve.mutate(r.id)}>

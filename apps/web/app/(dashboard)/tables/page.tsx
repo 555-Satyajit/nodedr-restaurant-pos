@@ -46,7 +46,7 @@ export default function TablesPage() {
   const [editorKey, setEditorKey] = useState(0);
 
   // On phones the floor plan is shrunk to fit the screen instead of scrolling
-  // sideways (view mode only — dragging needs real pixel coordinates).
+  // sideways (view mode only â€” dragging needs real pixel coordinates).
   const cardRef = useRef<HTMLDivElement>(null);
   const [availableWidth, setAvailableWidth] = useState(0);
   useEffect(() => {
@@ -98,8 +98,8 @@ export default function TablesPage() {
           <h1 className="text-[32px] font-semibold tracking-tight text-foreground">{translate("Tables")}</h1>
           <p className="text-sm text-muted-foreground">
             {editMode
-              ? translate("Drag tables to match your floor — changes save automatically")
-              : translate("Live floor status — tap a table to update it")}
+              ? translate("Drag tables to match your floor â€” changes save automatically")
+              : translate("Live floor status â€” tap a table to update it")}
           </p>
         </div>
         {canManage && floors && floors.length > 0 && (

@@ -25,12 +25,12 @@ export function LayoutsBar({ branchId, floor }: { branchId: string | null; floor
             <span className={l.isActive ? "font-semibold" : ""}>{l.name}{l.isActive ? t(" (in use)") : ""}</span>
             {!l.isActive && <Button size="xs" onClick={() => activate.mutate(l.id, { onSuccess: () => toast.success(t("{name} is now in use", { name: l.name })), onError: fail })}>{t("Use")}</Button>}
             {l.isActive && <Button size="xs" variant="outline" onClick={() => overwrite.mutate(l.id, { onSuccess: () => toast.success(t("Layout updated")), onError: fail })}>{t("Save changes")}</Button>}
-            {!l.isActive && <Button size="xs" variant="ghost" aria-label={t("Delete layout {name}", { name: l.name })} onClick={() => remove.mutate(l.id, { onError: fail })}>×</Button>}
+            {!l.isActive && <Button size="xs" variant="ghost" aria-label={t("Delete layout {name}", { name: l.name })} onClick={() => remove.mutate(l.id, { onError: fail })}>Ã—</Button>}
           </li>
         ))}
       </ul>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (name.trim()) save.mutate({ floorId: floor.id, name: name.trim() }, { onSuccess: () => { setName(""); toast.success(t("Layout saved")); }, onError: fail }); }}>
-        <Input aria-label={t("New layout name")} className="max-w-48" placeholder={t("Save this as…")} value={name} onChange={(e) => setName(e.target.value)} />
+        <Input aria-label={t("New layout name")} className="max-w-48" placeholder={t("Save this asâ€¦")} value={name} onChange={(e) => setName(e.target.value)} />
         <Button type="submit" size="sm" variant="outline" disabled={!name.trim() || save.isPending}>{t("Save layout")}</Button>
       </form>
     </section>

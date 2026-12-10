@@ -153,7 +153,7 @@ function OrdersView() {
           )}
           <span className="text-xs text-muted-foreground">
             {hist.from ? translate("{value} bills", { value: orders?.length ?? 0 }) : translate("Showing the last 7 days")}
-            {orders && orders.length >= 500 ? translate(" (first 500 — narrow the dates)") : ""}
+            {orders && orders.length >= 500 ? translate(" (first 500 â€” narrow the dates)") : ""}
           </span>
         </div>
       )}
@@ -253,8 +253,8 @@ function OrderRow({
   const fmt = useStaffFormat();
   const { t } = useI18n();
   const name = order.guestName ?? order.customer?.name ?? t("Walk-in guest");
-  const displayName = order.guestPhone ? `${name} · ${order.guestPhone}` : name;
-  const summary = order.items.map((i) => `${i.quantity}× ${i.nameSnapshot}`).join(", ");
+  const displayName = order.guestPhone ? `${name} Â· ${order.guestPhone}` : name;
+  const summary = order.items.map((i) => `${i.quantity}Ã— ${i.nameSnapshot}`).join(", ");
   const rejected = order.acceptance === "REJECTED";
   const { branchId } = useBranch();
   const release = useReleaseOrder(branchId);
@@ -311,8 +311,8 @@ function OrderRow({
         <span className="truncate text-xs text-muted-foreground">{summary}</span>
         {order.type === "DELIVERY" && order.deliveryAddress && (
           <span className="truncate text-xs text-muted-foreground">
-            📍 {order.deliveryAddress}
-            {order.deliveryLat != null ? t(" · location shared") : ""}
+            ðŸ“ {order.deliveryAddress}
+            {order.deliveryLat != null ? t(" Â· location shared") : ""}
           </span>
         )}
       </div>

@@ -153,9 +153,9 @@ export function TicketCard({ ticket, branchId, fastFlow = false }: { ticket: Kot
           </p>
           <p className="text-xs text-muted-foreground">
             {ticket.order.table ? t("Table {number}", { number: ticket.order.table.number }) : fmt.code(ticket.order.type)}
-            {ticket.station && ` · ${ticket.station.name}`}
-            {ticket.courseNameSnapshot && ` · ${ticket.courseNameSnapshot}`}
-            {customerDisplayName(ticket.order) && ` · ${customerDisplayName(ticket.order)}`}
+            {ticket.station && ` Â· ${ticket.station.name}`}
+            {ticket.courseNameSnapshot && ` Â· ${ticket.courseNameSnapshot}`}
+            {customerDisplayName(ticket.order) && ` Â· ${customerDisplayName(ticket.order)}`}
           </p>
         </div>
         <div
@@ -185,14 +185,14 @@ export function TicketCard({ ticket, branchId, fastFlow = false }: { ticket: Kot
         {ticket.items.map((item) => (
           <div key={item.id} className="text-sm">
             <p className="font-medium text-foreground">
-              {item.orderItem.quantity}× {item.orderItem.nameSnapshot}
+              {item.orderItem.quantity}Ã— {item.orderItem.nameSnapshot}
             </p>
             {item.orderItem.allergyNote ? (
               <p className="flex items-center gap-1 text-xs font-semibold text-destructive">
                 <AlertTriangle className="h-3 w-3 shrink-0" />
                 {item.orderItem.seatNumber != null
-                  ? t("ALLERGY — Seat {seat}: {note} — please confirm with server", { seat: item.orderItem.seatNumber, note: item.orderItem.allergyNote })
-                  : t("ALLERGY: {note} — please confirm with server", { note: item.orderItem.allergyNote })}
+                  ? t("ALLERGY â€” Seat {seat}: {note} â€” please confirm with server", { seat: item.orderItem.seatNumber, note: item.orderItem.allergyNote })
+                  : t("ALLERGY: {note} â€” please confirm with server", { note: item.orderItem.allergyNote })}
               </p>
             ) : item.orderItem.seatNumber != null ? (
               <p className="text-xs text-muted-foreground">{t("Seat {number}", { number: item.orderItem.seatNumber })}</p>
@@ -204,7 +204,7 @@ export function TicketCard({ ticket, branchId, fastFlow = false }: { ticket: Kot
             )}
             {(item.orderItem.comboComponents?.length ?? 0) > 0 && (
               <p className="text-xs text-muted-foreground">
-                {item.orderItem.comboComponents!.map((c) => `${c.quantity * item.orderItem.quantity}× ${c.nameSnapshot}`).join(", ")}
+                {item.orderItem.comboComponents!.map((c) => `${c.quantity * item.orderItem.quantity}Ã— ${c.nameSnapshot}`).join(", ")}
               </p>
             )}
             {item.orderItem.kitchenNote && (
@@ -274,7 +274,7 @@ export function TicketCard({ ticket, branchId, fastFlow = false }: { ticket: Kot
             }}
           >
             {updateStatus.isPending
-              ? t("Updating…")
+              ? t("Updatingâ€¦")
               : fastTarget
                 ? t("Start cooking")
                 : fmt.label(STATUS_LABEL[ticket.status])}

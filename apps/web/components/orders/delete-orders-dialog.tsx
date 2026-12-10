@@ -102,7 +102,7 @@ export function DeleteOrdersDialog({
               {t("Keep them")}
             </Button>
             <Button type="submit" variant="destructive" disabled={del.isPending || !password}>
-              {del.isPending ? t("Deleting…") : t("Delete {count}", { count })}
+              {del.isPending ? t("Deletingâ€¦") : t("Delete {count}", { count })}
             </Button>
           </DialogFooter>
         </form>

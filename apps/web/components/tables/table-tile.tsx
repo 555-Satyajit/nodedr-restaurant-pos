@@ -77,7 +77,7 @@ export function TableTile({
           )}
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{t("{value} · {capacity} guests", { value: fmt.label(STATUS_LABEL[table.status]), capacity: table.capacity })}</div>
+          <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{t("{value} Â· {capacity} guests", { value: fmt.label(STATUS_LABEL[table.status]), capacity: table.capacity })}</div>
           {(Object.keys(STATUS_LABEL) as TableStatusDto[]).map((status) => (
             <DropdownMenuItem
               key={status}

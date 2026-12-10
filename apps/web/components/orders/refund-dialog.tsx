@@ -140,7 +140,7 @@ export function RefundDialog({
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <Label htmlFor="refund-via-gw" className="font-medium">{t("Send it back to the customer's original payment")}</Label>
-                  <p className="text-xs text-muted-foreground">{t("{provider} · up to {formatCurrency} of this online payment can still be refunded. It reaches the customer in the provider's normal refund time.", { provider: online.provider, formatCurrency: fmt.currency(onlineMax, online.currency) })}</p>
+                  <p className="text-xs text-muted-foreground">{t("{provider} Â· up to {formatCurrency} of this online payment can still be refunded. It reaches the customer in the provider's normal refund time.", { provider: online.provider, formatCurrency: fmt.currency(onlineMax, online.currency) })}</p>
                 </div>
                 <Switch id="refund-via-gw" checked={viaGateway} onCheckedChange={setViaGateway} />
               </div>
@@ -186,7 +186,7 @@ export function RefundDialog({
           )}
           <DialogFooter>
             <Button type="submit" variant="destructive" disabled={pending}>
-              {pending ? t("Refunding…") : useGateway ? t("Refund {amount} to the original payment", { amount }) : t("Issue refund")}
+              {pending ? t("Refundingâ€¦") : useGateway ? t("Refund {amount} to the original payment", { amount }) : t("Issue refund")}
             </Button>
           </DialogFooter>
         </form>

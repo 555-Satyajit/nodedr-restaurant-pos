@@ -109,7 +109,7 @@ function AddWaitlistDialog({ branchId }: { branchId: string | null }) {
           </div>
           <DialogFooter>
             <Button type="submit" disabled={createEntry.isPending}>
-              {createEntry.isPending ? t("Adding…") : t("Add")}
+              {createEntry.isPending ? t("Addingâ€¦") : t("Add")}
             </Button>
           </DialogFooter>
         </form>
@@ -138,14 +138,14 @@ export function WaitlistPanel({
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">{translate("Loading…")}</p>
+        <p className="text-sm text-muted-foreground">{translate("Loadingâ€¦")}</p>
       ) : entries && entries.length > 0 ? (
         <div className="flex flex-col divide-y divide-border">
           {entries.map((entry) => (
             <div key={entry.id} className="flex items-center justify-between gap-3 py-2.5">
               <div className="flex flex-col">
                 <span className="text-sm font-medium text-foreground">{entry.customerName}</span>
-                <span className="text-xs text-muted-foreground">{translate("{partySize} guests", { partySize: entry.partySize })}{entry.quotedWaitMinutes ? translate(" · ~{quotedWaitMinutes} min", { quotedWaitMinutes: entry.quotedWaitMinutes }) : ""}
+                <span className="text-xs text-muted-foreground">{translate("{partySize} guests", { partySize: entry.partySize })}{entry.quotedWaitMinutes ? translate(" Â· ~{quotedWaitMinutes} min", { quotedWaitMinutes: entry.quotedWaitMinutes }) : ""}
                 </span>
               </div>
               <div className="flex items-center gap-1">

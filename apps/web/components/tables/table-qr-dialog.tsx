@@ -31,7 +31,7 @@ export function TableQrDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>{table.name ?? t("Table {number}", { number: table.number })} {t("— QR code")}</DialogTitle>
+          <DialogTitle>{table.name ?? t("Table {number}", { number: table.number })} {t("â€” QR code")}</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-col items-center gap-4 py-2">
@@ -46,7 +46,7 @@ export function TableQrDialog({
             </>
           ) : (
             <p className="py-8 text-sm text-muted-foreground">
-              {t("No QR code yet — generate one below.")}
+              {t("No QR code yet â€” generate one below.")}
             </p>
           )}
 
@@ -71,7 +71,7 @@ export function TableQrDialog({
           </div>
           {orderUrl && (
             <p className="text-center text-xs text-muted-foreground">
-              {t("Generating a new code invalidates this one — reprint any table tents using it.")}
+              {t("Generating a new code invalidates this one â€” reprint any table tents using it.")}
             </p>
           )}
         </div>

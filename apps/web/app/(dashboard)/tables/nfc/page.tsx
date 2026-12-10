@@ -61,7 +61,7 @@ function ProvisioningDialog({ result, onClose }: { result: TagWithBundle; onClos
       <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{p ? t("Write this tag") : t("Tag added")}</DialogTitle>
-          <DialogDescription>{t("Table {tableNumber}", { tableNumber: result.tag.tableNumber })}{result.tag.label ? ` · ${result.tag.label}` : ""}</DialogDescription>
+          <DialogDescription>{t("Table {tableNumber}", { tableNumber: result.tag.tableNumber })}{result.tag.label ? ` Â· ${result.tag.label}` : ""}</DialogDescription>
         </DialogHeader>
         {p ? (
           <div className="flex flex-col gap-3 text-sm">
@@ -93,7 +93,7 @@ function TestDialog({ branchId, tag, onClose }: { branchId: string | null; tag: 
       e = u.searchParams.get("e") ?? "";
       c = u.searchParams.get("c") ?? "";
     } catch { /* not a URL: the checks below explain it */ }
-    if (!e || !c) return setErr(t("Paste the full link the tag opened (it ends with ?e=…&c=…)."));
+    if (!e || !c) return setErr(t("Paste the full link the tag opened (it ends with ?e=â€¦&c=â€¦)."));
     setErr(null);
     test.mutate({ id: tag.id, e, c }, { onSuccess: () => { toast.success(t("Tag verified")); onClose(); }, onError: (x) => setErr(msg(x, t("That tap did not verify."))) });
   };
@@ -102,8 +102,8 @@ function TestDialog({ branchId, tag, onClose }: { branchId: string | null; tag: 
       <DialogContent className="sm:max-w-md">
         <DialogHeader><DialogTitle>{t("Test tap")}</DialogTitle><DialogDescription>{t("Tap the tag with a phone, copy the address it opens, and paste it here. The first good test proves the tag and ties it to its chip.")}</DialogDescription></DialogHeader>
         {err && <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{err}</p>}
-        <div className="flex flex-col gap-1.5"><Label htmlFor="tt-url">{t("Link the tag opened")}</Label><Textarea id="tt-url" rows={3} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…/t/abc123?e=…&c=…" /></div>
-        <DialogFooter className="gap-2"><Button variant="outline" className="h-11" onClick={onClose}>{t("Cancel")}</Button><Button className="h-11" disabled={test.isPending} onClick={submit}>{test.isPending ? t("Checking…") : t("Verify")}</Button></DialogFooter>
+        <div className="flex flex-col gap-1.5"><Label htmlFor="tt-url">{t("Link the tag opened")}</Label><Textarea id="tt-url" rows={3} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://â€¦/t/abc123?e=â€¦&c=â€¦" /></div>
+        <DialogFooter className="gap-2"><Button variant="outline" className="h-11" onClick={onClose}>{t("Cancel")}</Button><Button className="h-11" disabled={test.isPending} onClick={submit}>{test.isPending ? t("Checkingâ€¦") : t("Verify")}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );
@@ -118,7 +118,7 @@ function LogDialog({ branchId, tag, onClose }: { branchId: string | null; tag: N
       <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader><DialogTitle>{translate("Tap log")}</DialogTitle><DialogDescription>{translate("Table {tableNumber}. The latest 100 taps, good and bad.", { tableNumber: tag.tableNumber })}</DialogDescription></DialogHeader>
         {isLoading ? <Skeleton className="h-24" /> : !data?.length ? <p className="text-sm text-muted-foreground">{translate("No taps yet.")}</p> : (
-          <ul className="divide-y divide-border text-sm">{data.map((t) => (<li key={t.id} className="flex justify-between gap-3 py-1.5"><span className={t.result === "OK" || t.result === "TEST_OK" ? "" : "font-medium text-destructive"}>{fmt.code(t.result)}</span><span className="text-muted-foreground">{t.counter != null ? `#${t.counter} · ` : ""}{new Date(t.createdAt).toLocaleString(fmt.localeTag)}</span></li>))}</ul>
+          <ul className="divide-y divide-border text-sm">{data.map((t) => (<li key={t.id} className="flex justify-between gap-3 py-1.5"><span className={t.result === "OK" || t.result === "TEST_OK" ? "" : "font-medium text-destructive"}>{fmt.code(t.result)}</span><span className="text-muted-foreground">{t.counter != null ? `#${t.counter} Â· ` : ""}{new Date(t.createdAt).toLocaleString(fmt.localeTag)}</span></li>))}</ul>
         )}
         <DialogFooter><Button className="h-11" onClick={onClose}>{translate("Close")}</Button></DialogFooter>
       </DialogContent>
@@ -146,7 +146,7 @@ export default function NfcTablesPage() {
   const [log, setLog] = useState<NfcTag | null>(null);
   const [confirm, setConfirm] = useState<{ kind: "rotate" | "replace" | "disable"; tag: NfcTag } | null>(null);
   const [reason, setReason] = useState("");
-  const tables = (floors ?? []).flatMap((f) => f.tables.map((t) => ({ id: t.id, label: translate("{name} · Table {number}", { name: f.name, number: t.number }) })));
+  const tables = (floors ?? []).flatMap((f) => f.tables.map((t) => ({ id: t.id, label: translate("{name} Â· Table {number}", { name: f.name, number: t.number }) })));
 
   const setFlag = (v: { nfcTablesEnabled?: boolean; autoTableSessions?: boolean }) => update.mutate(v, { onError: (e) => toast.error(msg(e, translate("Could not change that setting"))) });
   const add = () => {
@@ -175,7 +175,7 @@ export default function NfcTablesPage() {
         <Card className="flex flex-col gap-4 p-4">
           <div className="flex items-center gap-2"><Badge>{settings.mode === "ADVANCED" ? translate("Advanced") : translate("Basic")}</Badge><span className="text-sm text-muted-foreground">{settings.mode === "ADVANCED" ? translate("Guests can tap a secure tag; the first order opens the table.") : translate("Guests scan the table QR and enter the table code staff give them.")}</span></div>
           <div className="flex items-start justify-between gap-4 rounded-lg border border-border p-3">
-            <div><Label htmlFor="sw-nfc" className="font-medium">{translate("Secure NFC tags")}</Label><p className="text-xs text-muted-foreground">{translate("Guests tap the card on the table with their own phone. Needs NTAG 424 DNA tags; ordinary cards stay as low-security QR links. Works over the guest’s mobile data, no restaurant Wi-Fi.")}</p></div>
+            <div><Label htmlFor="sw-nfc" className="font-medium">{translate("Secure NFC tags")}</Label><p className="text-xs text-muted-foreground">{translate("Guests tap the card on the table with their own phone. Needs NTAG 424 DNA tags; ordinary cards stay as low-security QR links. Works over the guestâ€™s mobile data, no restaurant Wi-Fi.")}</p></div>
             <Switch id="sw-nfc" checked={settings.nfcTablesEnabled} disabled={update.isPending || (settings.autoTableSessions && settings.nfcTablesEnabled)} onCheckedChange={(v) => setFlag({ nfcTablesEnabled: v })} />
           </div>
           <div className="flex items-start justify-between gap-4 rounded-lg border border-border p-3">
@@ -189,10 +189,10 @@ export default function NfcTablesPage() {
       {settings?.nfcTablesEnabled && (
         <>
           <Card className="grid gap-3 p-4 sm:grid-cols-[1fr_1fr_9rem_auto] sm:items-end">
-            <div className="flex flex-col gap-1.5"><Label htmlFor="nt-table">{translate("Table")}</Label><select id="nt-table" className={`${selectClass} h-11`} value={tableId} onChange={(e) => setTableId(e.target.value)}><option value="">{translate("Choose…")}</option>{tables.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></div>
+            <div className="flex flex-col gap-1.5"><Label htmlFor="nt-table">{translate("Table")}</Label><select id="nt-table" className={`${selectClass} h-11`} value={tableId} onChange={(e) => setTableId(e.target.value)}><option value="">{translate("Chooseâ€¦")}</option>{tables.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></div>
             <div className="flex flex-col gap-1.5"><Label htmlFor="nt-label">{translate("Label (optional)")}</Label><Input id="nt-label" className="h-11" value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} placeholder={translate("Window side")} /></div>
             <div className="flex flex-col gap-1.5"><Label htmlFor="nt-mode">{translate("Type")}</Label><select id="nt-mode" className={`${selectClass} h-11`} value={mode} onChange={(e) => setMode(e.target.value as "SECURE" | "BASIC")}><option value="SECURE">{translate("Secure (NTAG 424)")}</option><option value="BASIC">{translate("Ordinary card")}</option></select></div>
-            <Button className="h-11" disabled={create.isPending} onClick={add}>{create.isPending ? translate("Adding…") : translate("Add tag")}</Button>
+            <Button className="h-11" disabled={create.isPending} onClick={add}>{create.isPending ? translate("Addingâ€¦") : translate("Add tag")}</Button>
           </Card>
 
           {tl ? <Skeleton className="h-32 rounded-xl" /> : !tags?.length ? (
@@ -212,7 +212,7 @@ export default function NfcTablesPage() {
                       <div><dt>{translate("Chip")}</dt><dd className="break-all font-mono text-foreground">{t.uid ?? translate("not bound yet")}</dd></div>
                       <div><dt>{translate("Keys")}</dt><dd className="text-foreground">{t.mode === "SECURE" ? translate("version {keyVersion}", { keyVersion: t.keyVersion }) : translate("none")}</dd></div>
                       <div><dt>{translate("Last good tap")}</dt><dd className="text-foreground">{t.lastAuthAt ? new Date(t.lastAuthAt).toLocaleString(fmt.localeTag) : translate("never")}</dd></div>
-                      <div><dt>{translate("Counter")}</dt><dd className="text-foreground">{t.lastCounter >= 0 ? t.lastCounter : "–"}</dd></div>
+                      <div><dt>{translate("Counter")}</dt><dd className="text-foreground">{t.lastCounter >= 0 ? t.lastCounter : "â€“"}</dd></div>
                     </dl>
                     {t.disabledReason && <p className="text-xs text-muted-foreground">{translate("Disabled: {disabledReason}", { disabledReason: t.disabledReason })}</p>}
                     <div className="flex flex-wrap gap-2">
@@ -244,7 +244,7 @@ export default function NfcTablesPage() {
                 {confirm.kind === "disable" && translate("Taps on this tag stop working immediately. Use this for a lost, copied or photographed tag.")}
               </DialogDescription>
             </DialogHeader>
-            {confirm.kind === "disable" && <div className="flex flex-col gap-1.5"><Label htmlFor="dis-reason">{translate("Why (kept in the record)")}</Label><Input id="dis-reason" className="h-11" value={reason} onChange={(e) => setReason(e.target.value)} placeholder={translate("Lost, copied, damaged…")} /></div>}
+            {confirm.kind === "disable" && <div className="flex flex-col gap-1.5"><Label htmlFor="dis-reason">{translate("Why (kept in the record)")}</Label><Input id="dis-reason" className="h-11" value={reason} onChange={(e) => setReason(e.target.value)} placeholder={translate("Lost, copied, damagedâ€¦")} /></div>}
             <DialogFooter className="gap-2">
               <Button variant="outline" className="h-11" onClick={() => setConfirm(null)}>{translate("Cancel")}</Button>
               <Button className="h-11" variant={confirm.kind === "disable" ? "destructive" : "default"} disabled={confirm.kind === "disable" && reason.trim().length < 3} onClick={runConfirmed}>{confirm.kind === "rotate" ? translate("Rotate keys") : confirm.kind === "replace" ? translate("Replace") : translate("Disable tag")}</Button>

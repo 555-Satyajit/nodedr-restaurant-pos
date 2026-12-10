@@ -140,7 +140,7 @@ export function CancelOrderDialog({
               className="h-11"
               disabled={cancel.isPending || reason.trim().length === 0}
             >
-              {cancel.isPending ? t("Cancelling…") : startedWarning ? t("Cancel anyway") : t("Cancel order")}
+              {cancel.isPending ? t("Cancellingâ€¦") : startedWarning ? t("Cancel anyway") : t("Cancel order")}
             </Button>
           </DialogFooter>
         </form>

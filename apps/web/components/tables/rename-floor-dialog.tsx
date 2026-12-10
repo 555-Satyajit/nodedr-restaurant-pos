@@ -78,7 +78,7 @@ export function RenameFloorDialog({
           </div>
           <DialogFooter>
             <Button type="submit" disabled={updateFloor.isPending}>
-              {updateFloor.isPending ? t("Saving…") : t("Save")}
+              {updateFloor.isPending ? t("Savingâ€¦") : t("Save")}
             </Button>
           </DialogFooter>
         </form>

@@ -50,7 +50,7 @@ export function IncomingOrderCard({ order, branchId }: { order: IncomingOrder; b
           </p>
           <p className="text-xs text-muted-foreground">
             {order.table ? t("Table {number}", { number: order.table.number }) : fmt.code(order.type)}
-            {who && ` · ${who}`}
+            {who && ` Â· ${who}`}
           </p>
         </div>
         <span className="flex items-center gap-1 rounded-full bg-secondary px-2 py-1 text-xs font-medium tabular-nums text-muted-foreground">
@@ -63,7 +63,7 @@ export function IncomingOrderCard({ order, branchId }: { order: IncomingOrder; b
         {order.items.map((item) => (
           <li key={item.id}>
             <span className="font-medium text-foreground">
-              {item.quantity}× {item.nameSnapshot}
+              {item.quantity}Ã— {item.nameSnapshot}
             </span>
             {item.modifiers.length > 0 && (
               <span className="block text-xs text-muted-foreground">
@@ -72,7 +72,7 @@ export function IncomingOrderCard({ order, branchId }: { order: IncomingOrder; b
             )}
             {(item.comboComponents?.length ?? 0) > 0 && (
               <span className="block text-xs text-muted-foreground">
-                {item.comboComponents!.map((c) => `${c.quantity * item.quantity}× ${c.nameSnapshot}`).join(", ")}
+                {item.comboComponents!.map((c) => `${c.quantity * item.quantity}Ã— ${c.nameSnapshot}`).join(", ")}
               </span>
             )}
             {item.kitchenNote && <span className="block text-xs text-warning">{item.kitchenNote}</span>}
@@ -92,7 +92,7 @@ export function IncomingOrderCard({ order, branchId }: { order: IncomingOrder; b
           }
         >
           <Check className="h-5 w-5" aria-hidden />
-          {accept.isPending ? t("Accepting…") : t("Accept")}
+          {accept.isPending ? t("Acceptingâ€¦") : t("Accept")}
         </Button>
         <Button variant="destructive" className="h-12 px-4" aria-label={`${t("Decline")} ${t("order #", { orderNumber: order.orderNumber })}`} onClick={() => setDeclineOpen(true)}>
           <X className="h-5 w-5" aria-hidden />

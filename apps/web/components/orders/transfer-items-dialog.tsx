@@ -100,7 +100,7 @@ export function TransferItemsDialog({
             <li key={l.id} className="flex items-center justify-between gap-2 px-3 py-2">
               <span className="min-w-0">
                 <span className="font-medium">{l.nameSnapshot}</span>
-                <span className="block text-xs text-muted-foreground">{t("{quantity} on this bill · {formatCurrency}", { quantity: l.quantity, formatCurrency: fmt.currency(l.lineTotal) })}</span>
+                <span className="block text-xs text-muted-foreground">{t("{quantity} on this bill Â· {formatCurrency}", { quantity: l.quantity, formatCurrency: fmt.currency(l.lineTotal) })}</span>
               </span>
               <span className="flex items-center gap-1">
                 <Button type="button" size="icon" variant="outline" aria-label={t("Move one fewer {nameSnapshot}", { nameSnapshot: l.nameSnapshot })} onClick={() => step(l.id, -1, l.quantity)}><Minus className="h-4 w-4" /></Button>

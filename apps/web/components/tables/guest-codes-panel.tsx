@@ -40,7 +40,7 @@ function JoinQr({ branchId, tableId }: { branchId: string | null; tableId: strin
     return () => { alive = false; clearTimeout(timer); };
   }, [branchId, tableId, t]);
   if (err && !state) return <p role="alert" className="py-6 text-center text-sm text-destructive">{err}</p>;
-  if (!state) return <p className="py-6 text-center text-sm text-muted-foreground">{t("Loading QR…")}</p>;
+  if (!state) return <p className="py-6 text-center text-sm text-muted-foreground">{t("Loading QRâ€¦")}</p>;
   return (
     <div className="flex flex-col items-center gap-2 py-2">
       <div className="rounded-xl bg-white p-3"><QRCodeSVG value={state.url} size={220} level="M" /></div>

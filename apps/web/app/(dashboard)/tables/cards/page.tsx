@@ -29,13 +29,13 @@ export default function TableCardsPage() {
       <Card className="p-4 text-sm text-muted-foreground print:hidden">
         <p className="font-medium text-foreground">{translate("Writing the NFC cards")}</p>
         <ol className="mt-1 list-decimal space-y-1 pl-5">
-          <li>{translate("On an Android phone with NFC, open an NFC tag app (for example “NFC Tools”) and choose")} <b>{translate("Write → Add a record → URL / URI")}</b>.</li>
-          <li>{translate("Paste the table’s link from below, then hold the card to the phone. One link per card.")}</li>
-          <li>{translate("Test it: tap the card with another phone. It should open this table’s menu.")}</li>
+          <li>{translate("On an Android phone with NFC, open an NFC tag app (for example â€œNFC Toolsâ€) and choose")} <b>{translate("Write â†’ Add a record â†’ URL / URI")}</b>.</li>
+          <li>{translate("Paste the tableâ€™s link from below, then hold the card to the phone. One link per card.")}</li>
+          <li>{translate("Test it: tap the card with another phone. It should open this tableâ€™s menu.")}</li>
         </ol>
-        <p className="mt-2">{translate("The link contains a private token for the table, not the table number. If a card is lost or copied, use “New QR code” on the table (Tables > Edit floor plan) and rewrite that card. Card types, chips and any read-range or phone-compatibility claims have not been checked on your actual cards.")}</p>
+        <p className="mt-2">{translate("The link contains a private token for the table, not the table number. If a card is lost or copied, use â€œNew QR codeâ€ on the table (Tables > Edit floor plan) and rewrite that card. Card types, chips and any read-range or phone-compatibility claims have not been checked on your actual cards.")}</p>
       </Card>
-      {isLoading ? <p className="text-sm text-muted-foreground">{translate("Loading…")}</p> : (
+      {isLoading ? <p className="text-sm text-muted-foreground">{translate("Loadingâ€¦")}</p> : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3">
           {tables.map((t) => {
             const url = t.qrToken ? `${origin}/order/${t.qrToken}` : null;

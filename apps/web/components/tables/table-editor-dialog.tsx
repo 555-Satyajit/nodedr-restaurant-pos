@@ -179,7 +179,7 @@ export function TableEditorDialog({
                 </div>
                 <p className="col-span-2 text-xs text-muted-foreground">
                   {bulkNumbers.length > 0
-                    ? t("Will create tables numbered {value}–{value2} ({count} tables).", { value: bulkNumbers[0], value2: bulkNumbers[bulkNumbers.length - 1], count: bulkNumbers.length })
+                    ? t("Will create tables numbered {value}â€“{value2} ({count} tables).", { value: bulkNumbers[0], value2: bulkNumbers[bulkNumbers.length - 1], count: bulkNumbers.length })
                     : t("Enter a starting number and count.")}
                 </p>
               </div>
@@ -255,7 +255,7 @@ export function TableEditorDialog({
           <DialogFooter>
             <Button type="submit" disabled={isPending}>
               {isPending
-                ? t("Saving…")
+                ? t("Savingâ€¦")
                 : isEdit
                   ? t("Save changes")
                   : bulkMode

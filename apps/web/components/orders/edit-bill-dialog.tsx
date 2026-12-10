@@ -117,7 +117,7 @@ export function EditBillDialog({
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-foreground">
-                          {item.quantity}× {item.nameSnapshot}
+                          {item.quantity}Ã— {item.nameSnapshot}
                         </p>
                         {item.modifiers.length > 0 && (
                           <p className="truncate text-xs text-muted-foreground">
@@ -126,11 +126,11 @@ export function EditBillDialog({
                         )}
                         {(item.comboComponents?.length ?? 0) > 0 && (
                           <p className="truncate text-xs text-muted-foreground">
-                            {item.comboComponents!.map((c) => `${c.quantity * item.quantity}× ${c.nameSnapshot}`).join(", ")}
+                            {item.comboComponents!.map((c) => `${c.quantity * item.quantity}Ã— ${c.nameSnapshot}`).join(", ")}
                           </p>
                         )}
                         {locked && (
-                          <p className="text-xs text-warning">{translate("Kitchen has started this — can't change it")}</p>
+                          <p className="text-xs text-warning">{translate("Kitchen has started this â€” can't change it")}</p>
                         )}
                       </div>
                       <div className="flex shrink-0 items-center gap-1">
@@ -186,7 +186,7 @@ export function EditBillDialog({
                           );
                         }}
                       >
-                        <Label htmlFor={`rm-${item.id}`} className="text-xs">{translate("Remove {quantity}× {nameSnapshot}? Reason", { quantity: item.quantity, nameSnapshot: item.nameSnapshot })}</Label>
+                        <Label htmlFor={`rm-${item.id}`} className="text-xs">{translate("Remove {quantity}Ã— {nameSnapshot}? Reason", { quantity: item.quantity, nameSnapshot: item.nameSnapshot })}</Label>
                         <Input
                           id={`rm-${item.id}`}
                           value={reason}
@@ -206,7 +206,7 @@ export function EditBillDialog({
                             variant="destructive"
                             disabled={removeItem.isPending || reason.trim().length === 0}
                           >
-                            {removeItem.isPending ? translate("Removing…") : translate("Remove item")}
+                            {removeItem.isPending ? translate("Removingâ€¦") : translate("Remove item")}
                           </Button>
                         </div>
                       </form>
@@ -239,7 +239,7 @@ export function EditBillDialog({
                     updateOrder.mutate(
                       { orderId, dto: { tableId } },
                       {
-                        onSuccess: () => toast.success(translate("Bill moved — both tables updated")),
+                        onSuccess: () => toast.success(translate("Bill moved â€” both tables updated")),
                         onError: fail,
                       },
                     );
@@ -248,7 +248,7 @@ export function EditBillDialog({
                   <option value="">
                     {freeTables.length === 0
                       ? translate("No free table available")
-                      : translate("Currently {value} — choose a free table", { value: order.table ? (order.table.name ?? `Table ${order.table.number}`) : translate("no table") })}
+                      : translate("Currently {value} â€” choose a free table", { value: order.table ? (order.table.name ?? `Table ${order.table.number}`) : translate("no table") })}
                   </option>
                   {freeTables.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -295,7 +295,7 @@ export function EditBillDialog({
                 />
               </div>
               <Button type="submit" variant="outline" disabled={updateOrder.isPending}>
-                {updateOrder.isPending ? translate("Saving…") : translate("Save details")}
+                {updateOrder.isPending ? translate("Savingâ€¦") : translate("Save details")}
               </Button>
             </form>
 

@@ -12,7 +12,7 @@ function formatElapsed(ms: number): string {
 }
 
 /**
- * Live "how long has this table been in its current state" badge — counts
+ * Live "how long has this table been in its current state" badge â€” counts
  * up from `statusSince` (set server-side the moment a table's status last
  * changed, see Table.statusSince in schema.prisma). Ticks once a minute:
  * a floor/POS glance doesn't need second-level precision, and a slower

@@ -126,7 +126,7 @@ export default function KdsPage() {
           <span className="min-w-0 flex-1">
             {showingSaved
               ? translate("No connection. Showing tickets from {toLocaleTimeString}. You can keep moving tickets along; printing and rejecting need the connection.", { toLocaleTimeString: new Date(tickets.dataUpdatedAt).toLocaleTimeString(fmt.localeTag, { hour: "2-digit", minute: "2-digit" }) })
-              : translate("Sending saved changes…")}
+              : translate("Sending saved changesâ€¦")}
             {waiting > 0 ? (waiting === 1 ? translate(" {waiting} change saved on this phone.", { waiting }) : translate(" {waiting} changes saved on this phone.", { waiting })) : ""}
           </span>
           <Button

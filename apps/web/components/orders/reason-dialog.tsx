@@ -115,7 +115,7 @@ export function ReasonDialog({
               {keepLabel}
             </Button>
             <Button type="submit" variant="destructive" className="h-11" disabled={pending || !reason.trim()}>
-              {pending ? t("Working…") : confirmLabel}
+              {pending ? t("Workingâ€¦") : confirmLabel}
             </Button>
           </DialogFooter>
         </form>
