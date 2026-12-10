@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS startup script by design */
 // Next.js bakes the /api and /socket.io rewrite destinations into the build
 // (see next.config.ts), so BACKEND_URL cannot simply be read at runtime. This
 // runs before the server starts: when BACKEND_URL is set in the container's
