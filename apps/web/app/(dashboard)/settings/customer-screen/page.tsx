@@ -73,9 +73,9 @@ export default function CustomerScreenSettings() {
         <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
           <li><b className="text-foreground">{translate("Idle:")}</b> {translate("adverts play full screen. If there are no adverts it shows a welcome message.")}</li>
           <li><b className="text-foreground">{translate("Order started:")}</b> {translate("the moment staff add the first item, the adverts are removed and the live order shows, with quantities, prices and the total as it changes. Adverts never sit on top of an order and never delay it.")}</li>
-          <li><b className="text-foreground">{translate("Payment:")}</b> {translate("the QR stays up for at least 3 minutes.")} <b className="text-foreground">{translate("Paid:")}</b> {translate("“Thank you” for a few seconds.")}</li>
+          <li><b className="text-foreground">{translate("Payment:")}</b> {translate("the QR stays up for at least 3 minutes.")} <b className="text-foreground">{translate("Paid:")}</b> {translate("â€œThank youâ€ for a few seconds.")}</li>
           <li><b className="text-foreground">{translate("Left alone:")}</b> {translate("an order with no change for the idle time below goes back to adverts.")}</li>
-          <li><b className="text-foreground">{translate("Connection lost:")}</b> {translate("the screen keeps its last picture and shows a small “Reconnecting” note. The till keeps working.")}</li>
+          <li><b className="text-foreground">{translate("Connection lost:")}</b> {translate("the screen keeps its last picture and shows a small â€œReconnectingâ€ note. The till keeps working.")}</li>
         </ul>
       </Card>
 
@@ -120,11 +120,11 @@ export default function CustomerScreenSettings() {
       <section aria-label={translate("Adverts")} className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold">{translate("Adverts")}</h2>
         <Card className="flex flex-col gap-3 p-4">
-          <p className="text-sm text-muted-foreground">{translate("Supported: pictures (JPG, PNG, WebP, GIF, up to 5 MB) and videos (MP4 with H.264, or WebM, up to 60 MB; videos play muted). Best size: 1920×1080 for a landscape screen, 1080×1920 for a portrait one; other sizes are fitted to the screen (see Fit above). Keep video short (under a minute) and compressed.")}</p>
+          <p className="text-sm text-muted-foreground">{translate("Supported: pictures (JPG, PNG, WebP, GIF, up to 5 MB) and videos (MP4 with H.264, or WebM, up to 60 MB; videos play muted). Best size: 1920Ã—1080 for a landscape screen, 1080Ã—1920 for a portrait one; other sizes are fitted to the screen (see Fit above). Keep video short (under a minute) and compressed.")}</p>
           <div className="grid gap-2 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
             <label className="flex flex-col gap-1 text-sm">{translate("File")}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
             <label className="flex flex-col gap-1 text-sm">{translate("Shown on")}<select className={selectClass} value={adFor} onChange={(e) => setAdFor(e.target.value)}><option value="">{translate("Every screen")}</option>{(terminals ?? []).map((t) => (<option key={t.id} value={t.id}>{t.name}</option>))}</select></label>
-            <Button disabled={!file || act.upload.isPending || act.createAd.isPending} onClick={addAd}>{act.upload.isPending ? translate("Uploading…") : translate("Add advert")}</Button>
+            <Button disabled={!file || act.upload.isPending || act.createAd.isPending} onClick={addAd}>{act.upload.isPending ? translate("Uploadingâ€¦") : translate("Add advert")}</Button>
           </div>
           <Input aria-label={translate("Advert title")} className="max-w-sm" placeholder={translate("Title (optional, for your own list)")} value={adTitle} onChange={(e) => setAdTitle(e.target.value)} />
           {adErr && <p role="alert" className="text-sm text-destructive">{adErr}</p>}

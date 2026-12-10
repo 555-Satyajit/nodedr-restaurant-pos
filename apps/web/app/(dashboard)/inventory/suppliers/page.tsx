@@ -34,7 +34,7 @@ export default function SuppliersPage() {
       <InventoryTabs />
 
       <Input
-        placeholder={t("Search suppliers…")}
+        placeholder={t("Search suppliersâ€¦")}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         className="max-w-sm"

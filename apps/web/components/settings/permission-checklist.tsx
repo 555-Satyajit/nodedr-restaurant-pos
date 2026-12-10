@@ -4,7 +4,7 @@ import { useStaffFormat } from "@/hooks/use-staff-format";
 import { PERMISSIONS } from "@nodedr-restaurant/types";
 import { Checkbox } from "@/components/ui/checkbox";
 
-// Computed once at module load — PERMISSIONS is a static const, no need to
+// Computed once at module load â€” PERMISSIONS is a static const, no need to
 // re-group on every render.
 const GROUPED_PERMISSIONS = (() => {
   const map = new Map<string, (typeof PERMISSIONS)[number][]>();
@@ -16,7 +16,7 @@ const GROUPED_PERMISSIONS = (() => {
   return [...map.entries()];
 })();
 
-// Shared by the create/edit role dialogs — grouped by the PERMISSIONS
+// Shared by the create/edit role dialogs â€” grouped by the PERMISSIONS
 // catalog's `category` field so the checkbox list reads as sections
 // ("Orders", "Inventory", "Admin", ...) instead of one flat 19-item list.
 export function PermissionChecklist({

@@ -75,7 +75,7 @@ export function BluetoothPrinterCard() {
             })
           }
         >
-          {test.isPending ? t("Printing…") : t("Print test slip")}
+          {test.isPending ? t("Printingâ€¦") : t("Print test slip")}
         </Button>
         {printer && (
           <Button

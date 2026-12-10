@@ -69,8 +69,8 @@ function StatusLine({ p }: { p: GatewayProvider }) {
   if (!c.enabled)
     return <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"><CircleDashed className="h-4 w-4" aria-hidden />{t("Saved, not switched on")}</span>;
   if (c.mode === "TEST")
-    return <span className={`${PILL} bg-warning/10 text-warning`}><FlaskConical className="h-4 w-4" aria-hidden />{t("On in Test mode — no real money moves")}</span>;
-  return <span className={`${PILL} bg-success/10 text-success`}><Zap className="h-4 w-4" aria-hidden />{t("Live — customers are charged real money")}</span>;
+    return <span className={`${PILL} bg-warning/10 text-warning`}><FlaskConical className="h-4 w-4" aria-hidden />{t("On in Test mode â€” no real money moves")}</span>;
+  return <span className={`${PILL} bg-success/10 text-success`}><Zap className="h-4 w-4" aria-hidden />{t("Live â€” customers are charged real money")}</span>;
 }
 
 function CredentialsForm({ p, country, mode }: { p: GatewayProvider; country: string; mode: GatewayMode }) {
@@ -125,7 +125,7 @@ function CredentialsForm({ p, country, mode }: { p: GatewayProvider; country: st
               autoComplete="off"
               spellCheck={false}
               value={values[f.key] ?? ""}
-              placeholder={isSet ? (f.secret ? t("Saved — leave blank to keep") : t("Saved — type to replace")) : ""}
+              placeholder={isSet ? (f.secret ? t("Saved â€” leave blank to keep") : t("Saved â€” type to replace")) : ""}
               onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))}
             />
             {f.help && <p className="text-xs text-muted-foreground">{t(f.help)}</p>}
@@ -153,7 +153,7 @@ function CredentialsForm({ p, country, mode }: { p: GatewayProvider; country: st
       <StatusNote note={note} onClear={clear} />
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit" disabled={save.isPending}>{save.isPending ? t("Saving…") : t("Save credentials")}</Button>
+        <Button type="submit" disabled={save.isPending}>{save.isPending ? t("Savingâ€¦") : t("Save credentials")}</Button>
         {c && (mode === "TEST" ? c.testKeys.length > 0 : c.liveKeys.length > 0) && (
           <>
             <Button
@@ -167,7 +167,7 @@ function CredentialsForm({ p, country, mode }: { p: GatewayProvider; country: st
                 )
               }
             >
-              {test.isPending ? t("Checking…") : t("Test connection")}
+              {test.isPending ? t("Checkingâ€¦") : t("Test connection")}
             </Button>
             <Button
               type="button"
@@ -186,7 +186,7 @@ function CredentialsForm({ p, country, mode }: { p: GatewayProvider; country: st
         )}
       </div>
       {c?.lastTestedAt && (
-        <p className="text-xs text-muted-foreground">{t("Last check: {when} —", { when: when(t, fmt, c.lastTestedAt) })} {c.lastTestOk ? t("accepted") : (c.lastError ?? t("failed"))}
+        <p className="text-xs text-muted-foreground">{t("Last check: {when} â€”", { when: when(t, fmt, c.lastTestedAt) })} {c.lastTestOk ? t("accepted") : (c.lastError ?? t("failed"))}
         </p>
       )}
     </form>
@@ -226,7 +226,7 @@ function LiveDialog({ p, open, onClose }: { p: GatewayProvider; open: boolean; o
               )
             }
           >
-            {setMode.isPending ? t("Checking credentials…") : t("Switch to Live mode")}
+            {setMode.isPending ? t("Checking credentialsâ€¦") : t("Switch to Live mode")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -280,7 +280,7 @@ function ProviderSetup({ p, country, open, onToggle }: { p: GatewayProvider; cou
           <div className="flex flex-col gap-1 text-sm text-muted-foreground">
             <p>{t("How it works: {integration}. The customer pays on the provider's own page; card details never touch OrderRestro.", { integration })}</p>
             {p.limitations.map((l) => (
-              <p key={l}>• {t(l)}</p>
+              <p key={l}>â€¢ {t(l)}</p>
             ))}
           </div>
 
@@ -305,7 +305,7 @@ function ProviderSetup({ p, country, open, onToggle }: { p: GatewayProvider; cou
                   <p className="text-sm text-muted-foreground">
                     <strong>{t("Test mode.")}</strong> {t("Uses your Test credentials. A test payment verifies the setup without moving real money.")} <em>{t("It does not mark the bill as paid.")}</em>
                   </p>
-                  <div><Button size="sm" variant="outline" disabled={!c.liveComplete} onClick={() => setLiveOpen(true)}>{t("Switch to Live…")}</Button>
+                  <div><Button size="sm" variant="outline" disabled={!c.liveComplete} onClick={() => setLiveOpen(true)}>{t("Switch to Liveâ€¦")}</Button>
                     {!c.liveComplete && <span className="ml-2 text-xs text-muted-foreground">{t("Save all Live credentials first.")}</span>}</div>
                 </>
               ) : (
@@ -374,7 +374,7 @@ function CustomProviderDialog({ country, open, onClose, adapters }: { country: s
           <Input id="cp-docs" type="url" value={docsUrl} onChange={(e) => setDocsUrl(e.target.value)} required />
           <Label htmlFor="cp-adapter">{t("Use an existing integration")}</Label>
           <select id="cp-adapter" className={SELECT} value={adapter} onChange={(e) => setAdapter(e.target.value)}>
-            <option value="">{t("None — reference only")}</option>
+            <option value="">{t("None â€” reference only")}</option>
             {adapters.map((a) => <option key={a.key} value={a.key}>{a.name}</option>)}
           </select>
           {err && <p className="text-sm text-destructive" role="alert">{err}</p>}
@@ -411,7 +411,7 @@ function PaymentRow({ r }: { r: GatewayPaymentRow }) {
         </span>
       </div>
       <p className="text-xs text-muted-foreground">
-        {r.provider} · {r.mode === "TEST" ? t("Test payment, no real money") : t("Live payment")} · <time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleString(fmt.localeTag)}</time>
+        {r.provider} Â· {r.mode === "TEST" ? t("Test payment, no real money") : t("Live payment")} Â· <time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleString(fmt.localeTag)}</time>
       </p>
       {r.note && <p className={`text-sm ${attention ? "text-foreground" : "text-muted-foreground"}`}>{r.note}</p>}
     </li>
@@ -473,7 +473,7 @@ function RecentPayments() {
           <ul className="divide-y divide-border text-sm">
             {badRefunds.map((r) => (
               <li key={r.id} className="flex flex-col gap-1 py-3">
-                <span className="font-medium tabular-nums">{fmt.currency(fromMinorUnits(r.amountMinor, r.currency), r.currency)} · {r.provider}{r.providerRefundId ? ` · ${r.providerRefundId}` : ""}</span>
+                <span className="font-medium tabular-nums">{fmt.currency(fromMinorUnits(r.amountMinor, r.currency), r.currency)} Â· {r.provider}{r.providerRefundId ? ` Â· ${r.providerRefundId}` : ""}</span>
                 {r.note && <span className="text-muted-foreground">{r.note}</span>}
                 {r.status === "NEEDS_REVIEW" && <ResolveRefund id={r.id} linked={r.hasLocalRefund} />}
               </li>
@@ -529,7 +529,7 @@ export default function PaymentGatewaysPage() {
         <h2 className="text-[18px] font-medium text-foreground">{t("1. Where is your business based?")}</h2>
         <Label htmlFor="gw-country" className="sr-only">{t("Business country")}</Label>
         <select id="gw-country" className={SELECT} value={country} onChange={(e) => setPicked(e.target.value)}>
-          <option value="" disabled>{t("Choose a country…")}</option>
+          <option value="" disabled>{t("Choose a countryâ€¦")}</option>
           {options.map((o) => <option key={o.code} value={o.code}>{o.name}</option>)}
         </select>
         <p className="text-xs text-muted-foreground">
@@ -553,7 +553,7 @@ export default function PaymentGatewaysPage() {
                 <ProviderSetup key={p.key} p={p} country={country} open={openKey === p.key} onToggle={() => setOpenKey(openKey === p.key ? null : p.key)} />
               ))}
               <div>
-                <Button variant="outline" onClick={() => setCustomOpen(true)}>{t("Custom provider…")}</Button>
+                <Button variant="outline" onClick={() => setCustomOpen(true)}>{t("Custom providerâ€¦")}</Button>
               </div>
               <CustomProviderDialog
                 country={country}

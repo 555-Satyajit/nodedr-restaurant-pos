@@ -54,7 +54,7 @@ export default function DevicesPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold">{d.name}</span>
                 {d.revokedAt ? <Badge variant="outline">{t("Removed")}</Badge> : <Badge>{t("Active")}</Badge>}
-                <span className="text-sm text-muted-foreground">{d.user.name} · {d.platform ?? t("phone")} {d.appVersion ?? ""}</span>
+                <span className="text-sm text-muted-foreground">{d.user.name} Â· {d.platform ?? t("phone")} {d.appVersion ?? ""}</span>
               </div>
               <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-4">
                 <div><dt className="text-xs text-muted-foreground">{t("Last seen")}</dt><dd>{ago(t, fmt, d.lastSeenAt)}</dd></div>

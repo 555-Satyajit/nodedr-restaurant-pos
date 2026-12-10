@@ -18,7 +18,7 @@ import { useStockItems } from "@/hooks/use-stock-journal";
 import { DailyProduction } from "@/components/inventory/daily-production";
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
-const num = (fmt: StaffFormat, v: string | null | undefined, dp = 2) => (v == null ? "–" : Number(v).toLocaleString(fmt.localeTag, { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const num = (fmt: StaffFormat, v: string | null | undefined, dp = 2) => (v == null ? "â€“" : Number(v).toLocaleString(fmt.localeTag, { minimumFractionDigits: dp, maximumFractionDigits: dp }));
 const STATUS: Record<string, string> = { DRAFT: "Draft", POSTED: "Posted", VOIDED: "Reversed" };
 
 function Section({ title, csv, children }: { title: string; csv?: string; children: React.ReactNode }) {
@@ -86,15 +86,15 @@ export function ManufacturingReportsView({ embedded = false }: { embedded?: bool
           <div className="flex flex-wrap gap-2">{data.statusCounts.map((c) => (<Badge key={c.status} variant="outline">{fmt.label(STATUS[c.status])}: {c.count}</Badge>))}</div>
 
           <Section title={translate("Batches by day")} csv={mfgCsvUrl(branchId, "days", filters)}>
-            {data.batchesByDay.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.batchesByDay.map((d) => (<li key={d.date} className="flex justify-between px-4 py-2"><span>{d.batches === 1 ? translate("{date} · 1 batch", { date: d.date }) : translate("{date} · {batches} batches", { date: d.date, batches: d.batches })}</span><span className="tabular-nums">{num(fmt, d.totalCost)}</span></li>))}</ul></Card> : <Empty t={translate("No posted batches in this period.")} />}
+            {data.batchesByDay.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.batchesByDay.map((d) => (<li key={d.date} className="flex justify-between px-4 py-2"><span>{d.batches === 1 ? translate("{date} Â· 1 batch", { date: d.date }) : translate("{date} Â· {batches} batches", { date: d.date, batches: d.batches })}</span><span className="tabular-nums">{num(fmt, d.totalCost)}</span></li>))}</ul></Card> : <Empty t={translate("No posted batches in this period.")} />}
           </Section>
 
           <Section title={translate("Finished items: quantity and cost per unit")} csv={mfgCsvUrl(branchId, "produced", filters)}>
-            {data.produced.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.produced.map((p) => (<li key={p.itemId} className="grid grid-cols-[1fr_auto] gap-2 px-4 py-2"><span className="font-medium">{p.name}<span className="block text-xs font-normal text-muted-foreground">{p.batches === 1 ? translate("1 batch · total cost {cost}", { cost: num(fmt, p.totalCost) }) : translate("{batches} batches · total cost {cost}", { batches: p.batches, cost: num(fmt, p.totalCost) })}</span></span><span className="text-right tabular-nums">{fmt.quantity(p.quantity)} {fmt.unit(p.unit)}<span className="block text-xs text-muted-foreground">{translate("{num} per unit", { num: num(fmt, p.avgUnitCost, 4) })}</span></span></li>))}</ul></Card> : <Empty t={translate("Nothing produced in this period.")} />}
+            {data.produced.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.produced.map((p) => (<li key={p.itemId} className="grid grid-cols-[1fr_auto] gap-2 px-4 py-2"><span className="font-medium">{p.name}<span className="block text-xs font-normal text-muted-foreground">{p.batches === 1 ? translate("1 batch Â· total cost {cost}", { cost: num(fmt, p.totalCost) }) : translate("{batches} batches Â· total cost {cost}", { batches: p.batches, cost: num(fmt, p.totalCost) })}</span></span><span className="text-right tabular-nums">{fmt.quantity(p.quantity)} {fmt.unit(p.unit)}<span className="block text-xs text-muted-foreground">{translate("{num} per unit", { num: num(fmt, p.avgUnitCost, 4) })}</span></span></li>))}</ul></Card> : <Empty t={translate("Nothing produced in this period.")} />}
           </Section>
 
           <Section title={translate("Ingredients consumed")} csv={mfgCsvUrl(branchId, "consumed", filters)}>
-            {data.consumed.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.consumed.map((c, i) => (<li key={i} className="flex justify-between gap-3 px-4 py-2"><span>{fmt.day(c.date)} · {c.name}</span><span className="tabular-nums">{fmt.quantity(c.quantity)} {fmt.unit(c.unit)} · {num(fmt, c.cost)}</span></li>))}</ul></Card> : <Empty t={translate("No ingredients consumed in this period.")} />}
+            {data.consumed.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.consumed.map((c, i) => (<li key={i} className="flex justify-between gap-3 px-4 py-2"><span>{fmt.day(c.date)} Â· {c.name}</span><span className="tabular-nums">{fmt.quantity(c.quantity)} {fmt.unit(c.unit)} Â· {num(fmt, c.cost)}</span></li>))}</ul></Card> : <Empty t={translate("No ingredients consumed in this period.")} />}
           </Section>
 
           <Section title={translate("Additional production costs by category")} csv={mfgCsvUrl(branchId, "costs", filters)}>
@@ -111,14 +111,14 @@ export function ManufacturingReportsView({ embedded = false }: { embedded?: bool
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted-foreground sm:grid-cols-4">
                     <span>{translate("Menu price at posting")} <b className="text-foreground">{b.sellingPriceAtPost == null ? translate("not recorded") : num(fmt, b.sellingPriceAtPost)}</b></span>
                     <span>{translate("Price changed to")} <b className="text-foreground">{b.priceChange ? num(fmt, b.priceChange.newPrice) : translate("no change")}</b></span>
-                    <span>{translate("Batch ref")} <b className="text-foreground">{b.batchRef ?? "–"}</b></span>
-                    <span>{translate("Made")} {b.manufacturedOn ? new Date(b.manufacturedOn).toLocaleDateString(fmt.localeTag) : "–"} {translate("· expires")} {b.expiryDate ? new Date(b.expiryDate).toLocaleDateString(fmt.localeTag) : "–"}</span>
+                    <span>{translate("Batch ref")} <b className="text-foreground">{b.batchRef ?? "â€“"}</b></span>
+                    <span>{translate("Made")} {b.manufacturedOn ? new Date(b.manufacturedOn).toLocaleDateString(fmt.localeTag) : "â€“"} {translate("Â· expires")} {b.expiryDate ? new Date(b.expiryDate).toLocaleDateString(fmt.localeTag) : "â€“"}</span>
                   </div>
                 )}
                 {b.status === "POSTED" && (
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="text-muted-foreground">{translate("Quality:")}</span>
-                    {b.quality ? <Badge variant={b.quality.result === "PASS" ? "default" : "outline"}>{fmt.label(QUALITY_LABEL[b.quality.result])}{b.quality.grade ? ` · ${b.quality.grade}` : ""}</Badge> : <span className="font-medium text-foreground">{translate("Not recorded")}</span>}
+                    {b.quality ? <Badge variant={b.quality.result === "PASS" ? "default" : "outline"}>{fmt.label(QUALITY_LABEL[b.quality.result])}{b.quality.grade ? ` Â· ${b.quality.grade}` : ""}</Badge> : <span className="font-medium text-foreground">{translate("Not recorded")}</span>}
                     {b.quality?.notes && <span className="text-muted-foreground">{b.quality.notes}</span>}
                     {s?.canQuality && <Button type="button" variant="outline" className="ml-auto h-9" onClick={() => setInspect(b)}>{b.quality ? translate("Change inspection") : translate("Record inspection")}</Button>}
                   </div>
@@ -129,17 +129,17 @@ export function ManufacturingReportsView({ embedded = false }: { embedded?: bool
                 <details className="mt-1 text-xs">
                   <summary className="flex h-9 cursor-pointer items-center font-medium text-foreground">{translate("View full voucher")}</summary>
                   <div className="grid gap-3 pt-1 md:grid-cols-2">
-                    <div><h3 className="mb-1 font-semibold">{translate("Source (Consumption)")}</h3><ul className="divide-y divide-border">{b.lines.filter((l) => l.role === "INPUT").map((l, i) => (<li key={i} className="flex justify-between gap-2 py-1"><span>{l.item}<span className="block text-muted-foreground">{fmt.quantity(l.quantity)} {fmt.unit(l.unit)}{l.rate ? ` × ${num(fmt, l.rate, 4)}` : ""}</span></span><span className="tabular-nums">{num(fmt, l.amount)}</span></li>))}</ul>
+                    <div><h3 className="mb-1 font-semibold">{translate("Source (Consumption)")}</h3><ul className="divide-y divide-border">{b.lines.filter((l) => l.role === "INPUT").map((l, i) => (<li key={i} className="flex justify-between gap-2 py-1"><span>{l.item}<span className="block text-muted-foreground">{fmt.quantity(l.quantity)} {fmt.unit(l.unit)}{l.rate ? ` Ã— ${num(fmt, l.rate, 4)}` : ""}</span></span><span className="tabular-nums">{num(fmt, l.amount)}</span></li>))}</ul>
                       {b.additionalCosts.length > 0 && <ul className="mt-1 divide-y divide-border border-t border-border">{b.additionalCosts.map((c, i) => (<li key={i} className="flex justify-between gap-2 py-1"><span>{c.category}{c.included ? "" : translate(" (not counted)")}</span><span className="tabular-nums">{num(fmt, c.amount)}</span></li>))}</ul>}</div>
                     <div><h3 className="mb-1 font-semibold">{translate("Destination (Production)")}</h3><ul className="divide-y divide-border">{b.lines.filter((l) => l.role === "OUTPUT").map((l, i) => (<li key={i} className="flex justify-between gap-2 py-1"><span>{l.item}</span><span className="tabular-nums">{fmt.quantity(l.quantity)} {fmt.unit(l.unit)}</span></li>))}</ul>
-                      <p className="mt-1 text-muted-foreground">{translate("Cost per unit {num} · total {num2}", { num: num(fmt, b.unitCost, 4), num2: num(fmt, b.totalCost) })}</p></div>
+                      <p className="mt-1 text-muted-foreground">{translate("Cost per unit {num} Â· total {num2}", { num: num(fmt, b.unitCost, 4), num2: num(fmt, b.totalCost) })}</p></div>
                   </div>
                 </details>
               </Card></li>))}</ul> : <Empty t={translate("No batches match these filters.")} />}
           </Section>
 
           <Section title={translate("Menu price changes made from the Stock Journal")} csv={mfgCsvUrl(branchId, "prices", filters)}>
-            {data.priceChanges.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.priceChanges.map((p) => (<li key={p.id} className="grid gap-1 px-4 py-2 sm:grid-cols-[1fr_auto]"><span className="font-medium">{p.item}<span className="block text-xs font-normal text-muted-foreground">{translate("{by} · {toLocaleString} · batch", { by: p.by ?? "", toLocaleString: new Date(p.changedAt).toLocaleString(fmt.localeTag) })} {p.entryNo ?? "–"}</span></span><span className="tabular-nums">{num(fmt, p.oldPrice)} → <b>{num(fmt, p.newPrice)}</b><span className="block text-xs text-muted-foreground">{translate("unit cost then {num}", { num: num(fmt, p.unitCost, 4) })}</span></span></li>))}</ul></Card> : <Empty t={translate("No menu prices were changed from the Stock Journal in this period.")} />}
+            {data.priceChanges.length ? <Card className="p-0"><ul className="divide-y divide-border text-sm">{data.priceChanges.map((p) => (<li key={p.id} className="grid gap-1 px-4 py-2 sm:grid-cols-[1fr_auto]"><span className="font-medium">{p.item}<span className="block text-xs font-normal text-muted-foreground">{translate("{by} Â· {toLocaleString} Â· batch", { by: p.by ?? "", toLocaleString: new Date(p.changedAt).toLocaleString(fmt.localeTag) })} {p.entryNo ?? "â€“"}</span></span><span className="tabular-nums">{num(fmt, p.oldPrice)} â†’ <b>{num(fmt, p.newPrice)}</b><span className="block text-xs text-muted-foreground">{translate("unit cost then {num}", { num: num(fmt, p.unitCost, 4) })}</span></span></li>))}</ul></Card> : <Empty t={translate("No menu prices were changed from the Stock Journal in this period.")} />}
           </Section>
         </>
       ) : null}

@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label";
 import { useCreateRole } from "@/hooks/use-roles";
 import { ApiError } from "@/lib/api";
 
-// Mounted only while the "Create role" dialog is open (see RolesPage) —
+// Mounted only while the "Create role" dialog is open (see RolesPage) â€”
 // conditional mount, not an open-prop + reset-effect, so every open starts
 // with clean state for free.
 export function CreateRoleDialog({ onClose }: { onClose: () => void }) {
@@ -86,7 +86,7 @@ export function CreateRoleDialog({ onClose }: { onClose: () => void }) {
 
           <DialogFooter>
             <Button type="submit" disabled={createRole.isPending}>
-              {createRole.isPending ? t("Creating…") : t("Create role")}
+              {createRole.isPending ? t("Creatingâ€¦") : t("Create role")}
             </Button>
           </DialogFooter>
         </form>

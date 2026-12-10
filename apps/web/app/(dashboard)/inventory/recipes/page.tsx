@@ -88,17 +88,17 @@ export default function RecipesPage() {
           <DialogHeader><DialogTitle>{edit === "new" ? t("New recipe") : t("Edit recipe")}</DialogTitle><DialogDescription>{t("Editing creates the next version. Vouchers already posted keep the version they used.")}</DialogDescription></DialogHeader>
           <div className="flex flex-col gap-3">
             <div className="grid gap-3 sm:grid-cols-[1fr_1fr_8rem]">
-              <div className="flex flex-col gap-1.5"><Label htmlFor="r-prod">{t("Finished product")}</Label><select id="r-prod" className={selectClass} value={product} disabled={edit !== "new"} onChange={(e) => setProduct(e.target.value)}><option value="">{t("Choose…")}</option>{products.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></div>
+              <div className="flex flex-col gap-1.5"><Label htmlFor="r-prod">{t("Finished product")}</Label><select id="r-prod" className={selectClass} value={product} disabled={edit !== "new"} onChange={(e) => setProduct(e.target.value)}><option value="">{t("Chooseâ€¦")}</option>{products.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></div>
               <div className="flex flex-col gap-1.5"><Label htmlFor="r-name">{t("Recipe name")}</Label><Input id="r-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("e.g. Chicken momo")} /></div>
               <div className="flex flex-col gap-1.5"><Label htmlFor="r-base">{t("Base output (")}{byId.get(product)?.unit.toLowerCase() ?? t("units")})</Label><Input id="r-base" inputMode="decimal" value={base} onChange={(e) => setBase(e.target.value)} /></div>
             </div>
             <Label>{t("Ingredients for the base output")}</Label>
             {rows.map((r) => (
               <div key={r.key} className="grid grid-cols-[1fr_6rem_6rem_2rem] gap-2">
-                <select aria-label={t("Ingredient")} className={selectClass} value={r.ingredientId} onChange={(e) => setRows((x) => x.map((y) => (y.key === r.key ? { ...y, ingredientId: e.target.value, unit: byId.get(e.target.value)?.unit ?? "" } : y)))}><option value="">{t("Choose…")}</option>{raw.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>
+                <select aria-label={t("Ingredient")} className={selectClass} value={r.ingredientId} onChange={(e) => setRows((x) => x.map((y) => (y.key === r.key ? { ...y, ingredientId: e.target.value, unit: byId.get(e.target.value)?.unit ?? "" } : y)))}><option value="">{t("Chooseâ€¦")}</option>{raw.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>
                 <Input aria-label={t("Quantity")} inputMode="decimal" value={r.quantity} onChange={(e) => setRows((x) => x.map((y) => (y.key === r.key ? { ...y, quantity: e.target.value } : y)))} />
                 <select aria-label={t("Unit")} className={selectClass} value={r.unit} onChange={(e) => setRows((x) => x.map((y) => (y.key === r.key ? { ...y, unit: e.target.value as IngredientUnit } : y)))}>{(byId.get(r.ingredientId)?.units ?? []).map((u) => <option key={u} value={u}>{fmt.unit(u)}</option>)}</select>
-                <Button type="button" variant="ghost" size="icon-sm" aria-label={t("Remove row")} disabled={rows.length === 1} onClick={() => setRows((x) => x.filter((y) => y.key !== r.key))}>×</Button>
+                <Button type="button" variant="ghost" size="icon-sm" aria-label={t("Remove row")} disabled={rows.length === 1} onClick={() => setRows((x) => x.filter((y) => y.key !== r.key))}>Ã—</Button>
               </div>
             ))}
             <div><Button type="button" variant="ghost" size="sm" onClick={() => setRows([...rows, { key: k++, ingredientId: "", quantity: "", unit: "" }])}>{t("+ Add ingredient")}</Button></div>

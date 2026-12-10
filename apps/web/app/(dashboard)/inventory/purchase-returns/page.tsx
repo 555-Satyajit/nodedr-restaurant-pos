@@ -29,7 +29,7 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 const daysAgo = (n: number) => iso(new Date(Date.now() - n * 86_400_000));
 const chip = (on: boolean) =>
   cn("rounded-full border px-3.5 py-1.5 text-sm transition-colors", on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:bg-secondary");
-const pct = (v: number | null) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v}%`);
+const pct = (v: number | null) => (v == null ? "â€”" : `${v > 0 ? "+" : ""}${v}%`);
 
 export default function PurchaseReturnsPage() {
   const { t } = useI18n();
@@ -93,12 +93,12 @@ function Returns({ branchId }: { branchId: string | null }) {
       <form onSubmit={submit} className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
         <div className="grid gap-3 sm:grid-cols-2">
           <select aria-label={t("Goods receipt")} className="h-9 rounded-lg border border-input bg-background px-3 text-sm" value={grnId} onChange={(e) => { setGrnId(e.target.value); setQty({}); }}>
-            <option value="">{t("Choose the receipt the goods came on…")}</option>
+            <option value="">{t("Choose the receipt the goods came onâ€¦")}</option>
             {receipts?.map((g) => (
-              <option key={g.id} value={g.id}>{g.grnNumber} · {g.supplier.name} · {new Date(g.receivedAt).toLocaleDateString(fmt.localeTag)}</option>
+              <option key={g.id} value={g.id}>{g.grnNumber} Â· {g.supplier.name} Â· {new Date(g.receivedAt).toLocaleDateString(fmt.localeTag)}</option>
             ))}
           </select>
-          <Input aria-label={t("Reason for the return")} placeholder={t("Reason (spoiled, wrong item…)")} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <Input aria-label={t("Reason for the return")} placeholder={t("Reason (spoiled, wrong itemâ€¦)")} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
         {grn && (
           <ul className="divide-y divide-border rounded-lg border border-border text-sm">
@@ -106,7 +106,7 @@ function Returns({ branchId }: { branchId: string | null }) {
               <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
                 <span>
                   <span className="font-medium">{names.get(i.ingredientId) ?? t("Item")}</span>
-                  <span className="text-muted-foreground"> {t("· received {quantity} at {formatCurrency}", { quantity: i.quantity, formatCurrency: fmt.currency(Number(i.unitCost)) })}</span>
+                  <span className="text-muted-foreground"> {t("Â· received {quantity} at {formatCurrency}", { quantity: i.quantity, formatCurrency: fmt.currency(Number(i.unitCost)) })}</span>
                 </span>
                 <Input aria-label={t("Quantity to return of {value}", { value: names.get(i.ingredientId) ?? t("item") })} inputMode="decimal" placeholder={t("Return qty")} className="w-28" value={qty[i.id] ?? ""} onChange={(e) => setQty({ ...qty, [i.id]: e.target.value })} />
               </li>
@@ -127,7 +127,7 @@ function Returns({ branchId }: { branchId: string | null }) {
             <div key={r.id} className="flex flex-wrap items-start justify-between gap-3 px-4 py-3 text-sm">
               <span className="min-w-0">
                 <span className="font-medium text-foreground">{r.returnNumber}</span>
-                <span className="text-muted-foreground"> · {r.supplier.name} · {r.goodsReceipt.grnNumber} · {new Date(r.createdAt).toLocaleDateString(fmt.localeTag)} · {r.reason}</span>
+                <span className="text-muted-foreground"> Â· {r.supplier.name} Â· {r.goodsReceipt.grnNumber} Â· {new Date(r.createdAt).toLocaleDateString(fmt.localeTag)} Â· {r.reason}</span>
                 <span className="block text-xs text-muted-foreground">{r.items.map((i) => `${i.quantity} ${i.ingredient.unit} ${i.ingredient.name}`).join(", ")}</span>
               </span>
               <span className="text-right tabular-nums">
@@ -183,9 +183,9 @@ function Prices({ branchId }: { branchId: string | null }) {
                       <td className="px-3 py-1.5">{l.supplier}</td>
                       <td className="px-3 py-1.5">{l.ingredient}</td>
                       <td className="px-3 py-1.5 tabular-nums">{fmt.quantity(l.quantity)} {fmt.unit(l.unit)}</td>
-                      <td className="px-3 py-1.5 tabular-nums">{l.poUnitCost ?? "—"}</td>
+                      <td className="px-3 py-1.5 tabular-nums">{l.poUnitCost ?? "â€”"}</td>
                       <td className="px-3 py-1.5 tabular-nums">{l.receivedUnitCost}</td>
-                      <td className="px-3 py-1.5 tabular-nums">{l.lastUnitCost ?? "—"}</td>
+                      <td className="px-3 py-1.5 tabular-nums">{l.lastUnitCost ?? "â€”"}</td>
                       <td className="px-3 py-1.5 tabular-nums">{pct(l.poVariancePct)}</td>
                       <td className="px-3 py-1.5 tabular-nums">{pct(l.lastVariancePct)}</td>
                     </tr>

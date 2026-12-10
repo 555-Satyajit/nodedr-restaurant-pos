@@ -18,7 +18,7 @@ import { useUpdateRole, type RoleWithPermissions } from "@/hooks/use-roles";
 import { ApiError } from "@/lib/api";
 
 // Mounted only while a specific role is being edited (see RolesPage), keyed
-// by role.id — a fresh mount per role means `label`/`permissionKeys` can be
+// by role.id â€” a fresh mount per role means `label`/`permissionKeys` can be
 // lazily initialized straight from `role` with no reset effect needed even
 // when the user switches which role they're editing.
 export function EditRoleDialog({
@@ -86,7 +86,7 @@ export function EditRoleDialog({
 
           <DialogFooter>
             <Button type="submit" disabled={updateRole.isPending}>
-              {updateRole.isPending ? t("Saving…") : t("Save changes")}
+              {updateRole.isPending ? t("Savingâ€¦") : t("Save changes")}
             </Button>
           </DialogFooter>
         </form>

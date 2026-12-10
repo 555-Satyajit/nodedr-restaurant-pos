@@ -58,7 +58,7 @@ export function ItemCombobox({
 }) {
   const { t } = useI18n();
   const fmt = useStaffFormat();
-  const placeholder = providedPlaceholder ?? t("Search items…");
+  const placeholder = providedPlaceholder ?? t("Search itemsâ€¦");
   const options = useMemo(() => stockItemOptions(t, fmt, items), [items, t, fmt]);
   return (
     <SearchSelect

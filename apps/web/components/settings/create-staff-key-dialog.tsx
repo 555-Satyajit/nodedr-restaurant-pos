@@ -51,7 +51,7 @@ export function CreateStaffKeyDialog({
               autoFocus
             />
             <p className="text-xs text-muted-foreground">
-              {t("This key lets an AI client (like Claude Desktop) or any script act as you, with your exact permissions — see the MCP connection details below once created.")}
+              {t("This key lets an AI client (like Claude Desktop) or any script act as you, with your exact permissions â€” see the MCP connection details below once created.")}
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export function CreateStaffKeyDialog({
               {t("Cancel")}
             </Button>
             <Button type="submit" disabled={createKey.isPending}>
-              {createKey.isPending ? t("Creating…") : t("Create key")}
+              {createKey.isPending ? t("Creatingâ€¦") : t("Create key")}
             </Button>
           </DialogFooter>
         </form>

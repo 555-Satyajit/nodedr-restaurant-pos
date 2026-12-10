@@ -112,16 +112,16 @@ export default function StaffPage() {
                 <TableRow key={member.id}>
                   <TableCell className="font-medium text-foreground">{member.name}</TableCell>
                   <TableCell className="hidden text-muted-foreground md:table-cell">
-                    {member.email || member.phone || "—"}
+                    {member.email || member.phone || "â€”"}
                   </TableCell>
                   <TableCell>
                     <Badge variant="secondary" className="font-normal">
                       {fmt.role(member.role.name, member.role.label)}
                     </Badge>
                   </TableCell>
-                  <TableCell className="hidden text-muted-foreground md:table-cell">{member.department?.name ?? "—"}</TableCell>
+                  <TableCell className="hidden text-muted-foreground md:table-cell">{member.department?.name ?? "â€”"}</TableCell>
                   <TableCell className="hidden text-muted-foreground lg:table-cell">
-                    {member.branches.map((b) => b.branch.name).join(", ") || "—"}
+                    {member.branches.map((b) => b.branch.name).join(", ") || "â€”"}
                   </TableCell>
                   <TableCell className="text-right">
                     <Switch

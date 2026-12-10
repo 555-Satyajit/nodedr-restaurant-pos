@@ -39,7 +39,7 @@ export function QualityDialog({ branchId, batch, onClose }: { branchId: string |
       <DialogContent className="max-h-[100dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("Quality inspection")}</DialogTitle>
-          <DialogDescription>{batch.entryNo} · {batch.item ?? t("batch")}{t(". This does not change stock, cost or price.")}</DialogDescription>
+          <DialogDescription>{batch.entryNo} Â· {batch.item ?? t("batch")}{t(". This does not change stock, cost or price.")}</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           {error && <div id="q-error" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}
@@ -52,7 +52,7 @@ export function QualityDialog({ branchId, batch, onClose }: { branchId: string |
         </div>
         <DialogFooter className="gap-2 sm:gap-2">
           <Button type="button" variant="outline" className="h-11" disabled={save.isPending} onClick={onClose}>{t("Cancel")}</Button>
-          <Button type="button" className="h-11" disabled={save.isPending} onClick={submit}>{save.isPending ? t("Saving…") : t("Save inspection")}</Button>
+          <Button type="button" className="h-11" disabled={save.isPending} onClick={submit}>{save.isPending ? t("Savingâ€¦") : t("Save inspection")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -30,7 +30,7 @@ export default function BuzzersPage() {
   const [url, setUrl] = useState("");
   const [secret, setSecret] = useState("");
   const [err, setErr] = useState<string | null>(null);
-  const tables = (floors ?? []).flatMap((f) => f.tables.map((t) => ({ id: t.id, label: `${f.name} · ${t.number}` })));
+  const tables = (floors ?? []).flatMap((f) => f.tables.map((t) => ({ id: t.id, label: `${f.name} Â· ${t.number}` })));
   const free = tables.filter((t) => !buzzers?.some((b) => b.tableId === t.id));
 
   const add = () => {
@@ -51,7 +51,7 @@ export default function BuzzersPage() {
       <Card className="flex flex-col gap-3 p-4 text-sm text-muted-foreground">
         <p><b className="text-foreground">{translate("Which hardware?")}</b> {translate("Not decided yet. Two ways to connect a buzzer are built so the real devices can be wired in once they are tested:")}</p>
         <ul className="list-disc space-y-1 pl-5">
-          <li><b className="text-foreground">{translate("Simulated / polling device:")}</b> {translate("the buzzer (or the Simulator page) asks the server “is there a page for me?” with its own token every second or two and acknowledges it. Needs a device that can make HTTP requests.")}</li>
+          <li><b className="text-foreground">{translate("Simulated / polling device:")}</b> {translate("the buzzer (or the Simulator page) asks the server â€œis there a page for me?â€ with its own token every second or two and acknowledges it. Needs a device that can make HTTP requests.")}</li>
           <li><b className="text-foreground">{translate("Webhook base station:")}</b> {translate("the server POSTs a JSON call to an address you give it, signed with a secret (HMAC-SHA256 in the")} <code>X-OrderRestro-Signature</code> {translate("header). For a base station or small gateway that then drives the buzzers by radio.")}</li>
         </ul>
         <p>{translate("Nothing here claims to work with a particular buzzer product until it has been tested on the real devices.")}</p>
@@ -72,7 +72,7 @@ export default function BuzzersPage() {
           {buzzers.map((b) => (
             <Card key={b.id} className="flex flex-col gap-2 p-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold">{b.name}{b.number ? ` · #${b.number}` : ""}</span>
+                <span className="font-semibold">{b.name}{b.number ? ` Â· #${b.number}` : ""}</span>
                 <Badge variant="outline">{b.driver === "WEBHOOK" ? translate("Webhook") : translate("Polling")}</Badge>
                 {b.driver === "SIMULATED" && (b.online ? <Badge>{translate("Online")}</Badge> : <Badge variant="destructive">{translate("Offline")}</Badge>)}
                 {b.activeCall && <Badge variant="outline">{translate("Paging now")}</Badge>}

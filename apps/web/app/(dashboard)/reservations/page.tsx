@@ -116,8 +116,8 @@ export default function ReservationsPage() {
                   <ChannelBadge channel={r.channel} />
                 </span>
                 <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <Users className="h-3 w-3" />{t("{guestCount} guests", { guestCount: r.guestCount })}{r.table && <> · {r.table.name ?? t("Table {number}", { number: r.table.number })}</>}
-                  {r.phone && <> · {r.phone}</>}
+                  <Users className="h-3 w-3" />{t("{guestCount} guests", { guestCount: r.guestCount })}{r.table && <> Â· {r.table.name ?? t("Table {number}", { number: r.table.number })}</>}
+                  {r.phone && <> Â· {r.phone}</>}
                 </span>
               </button>
               <div className="flex items-center gap-3">

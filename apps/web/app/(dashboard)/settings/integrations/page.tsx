@@ -86,13 +86,13 @@ function WebhookDetails({ p }: { p: IntegrationProviderInfo }) {
     <details className="rounded-lg border border-border bg-secondary/40 p-3 text-xs">
       <summary className="cursor-pointer font-medium text-foreground">{t("Webhook setup")}</summary>
       <div className="mt-2 flex flex-col gap-2 text-muted-foreground">
-        <p>{t("Give your aggregator (UrbanPiper, Petpooja, Dotpe…) or {name} merchant webhook this URL. The server must be reachable from the internet (a Cloudflare Tunnel works).", { name: t(p.name) })}</p>
+        <p>{t("Give your aggregator (UrbanPiper, Petpooja, Dotpeâ€¦) or {name} merchant webhook this URL. The server must be reachable from the internet (a Cloudflare Tunnel works).", { name: t(p.name) })}</p>
         <div className="flex items-center gap-2">
           <code className="min-w-0 flex-1 break-all rounded bg-background px-2 py-1 text-foreground">{url}</code>
           <CopyButton text={url} label={t("webhook URL")} />
         </div>
         <p>
-          {t("Send")} <code>POST</code> {t("JSON with headers")} <code>X-OrderRestro-Timestamp</code> {t("(unix seconds) and")} <code>X-OrderRestro-Signature: sha256=HMAC_SHA256(secret, timestamp + &quot;.&quot; + body)</code>{t(". Items are matched by menu item name or id; prices always come from your menu. Send")} <code>{`{"event":"ping"}`}</code> {t("to test — this card turns Connected only when a correctly signed event arrives.")}
+          {t("Send")} <code>POST</code> {t("JSON with headers")} <code>X-OrderRestro-Timestamp</code> {t("(unix seconds) and")} <code>X-OrderRestro-Signature: sha256=HMAC_SHA256(secret, timestamp + &quot;.&quot; + body)</code>{t(". Items are matched by menu item name or id; prices always come from your menu. Send")} <code>{`{"event":"ping"}`}</code> {t("to test â€” this card turns Connected only when a correctly signed event arrives.")}
         </p>
         <pre className="overflow-x-auto rounded bg-background p-2 text-foreground">{SAMPLE_PAYLOAD}</pre>
         <p>{t("Orders arrive as online orders waiting for acceptance. Cancel with")} <code>order.cancelled</code>{t(". Full reference: docs/INTEGRATIONS.md.")}</p>
@@ -144,7 +144,7 @@ function ProviderCard({ p, onConfigure }: { p: IntegrationProviderInfo; onConfig
 
       {c && (
         <dl className="grid grid-cols-1 gap-x-4 gap-y-1 text-xs sm:grid-cols-2">
-          <div className="flex gap-1.5"><dt className="text-muted-foreground">{p.accountIdLabel ? t(p.accountIdLabel) : t("Account")}:</dt><dd className="min-w-0 break-words text-foreground">{c.externalAccountId ?? "—"}</dd></div>
+          <div className="flex gap-1.5"><dt className="text-muted-foreground">{p.accountIdLabel ? t(p.accountIdLabel) : t("Account")}:</dt><dd className="min-w-0 break-words text-foreground">{c.externalAccountId ?? "â€”"}</dd></div>
           <div className="flex gap-1.5"><dt className="text-muted-foreground">{t("Last checked:")}</dt><dd className="text-foreground">{when(t, fmt, c.lastSyncAt)}</dd></div>
           <div className="flex gap-1.5"><dt className="text-muted-foreground">{t("Last success:")}</dt><dd className="text-foreground">{when(t, fmt, c.lastSuccessAt)}</dd></div>
           {c.lastError && (
@@ -170,7 +170,7 @@ function ProviderCard({ p, onConfigure }: { p: IntegrationProviderInfo; onConfig
                 })
               }
             >
-              {test.isPending ? t("Checking…") : p.webhookPath ? t("Check status") : t("Test connection")}
+              {test.isPending ? t("Checkingâ€¦") : p.webhookPath ? t("Check status") : t("Test connection")}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setShowLog((v) => !v)} aria-expanded={showLog}>
               {t("Activity")}
@@ -193,7 +193,7 @@ function ProviderCard({ p, onConfigure }: { p: IntegrationProviderInfo; onConfig
 
       {showLog && (
         <ul className="flex max-h-48 flex-col divide-y divide-border overflow-y-auto rounded-lg border border-border text-xs">
-          {logs.isLoading && <li className="p-2 text-muted-foreground">{t("Loading…")}</li>}
+          {logs.isLoading && <li className="p-2 text-muted-foreground">{t("Loadingâ€¦")}</li>}
           {logs.data?.length === 0 && <li className="p-2 text-muted-foreground">{t("No activity yet.")}</li>}
           {logs.data?.map((l) => (
             <li key={l.id} className="flex gap-2 p-2">
@@ -270,7 +270,7 @@ function ConfigureDialog({ p, onClose }: { p: IntegrationProviderInfo; onClose: 
                   type={f.secret && f.key !== "webhookSecret" ? "password" : "text"}
                   autoComplete="off"
                   maxLength={500}
-                  placeholder={isSet ? t("Saved — leave blank to keep") : ""}
+                  placeholder={isSet ? t("Saved â€” leave blank to keep") : ""}
                   value={values[f.key] ?? ""}
                   onChange={(e) => setValues({ ...values, [f.key]: e.target.value })}
                 />
@@ -280,7 +280,7 @@ function ConfigureDialog({ p, onClose }: { p: IntegrationProviderInfo; onClose: 
           <StatusNote note={note} onClear={clear} />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>{t("Cancel")}</Button>
-            <Button type="submit" disabled={save.isPending}>{save.isPending ? t("Saving…") : t("Save")}</Button>
+            <Button type="submit" disabled={save.isPending}>{save.isPending ? t("Savingâ€¦") : t("Save")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

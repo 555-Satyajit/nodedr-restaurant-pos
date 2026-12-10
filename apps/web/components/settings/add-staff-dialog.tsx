@@ -179,7 +179,7 @@ export function AddStaffDialog() {
 
           <DialogFooter>
             <Button type="submit" disabled={createStaff.isPending}>
-              {createStaff.isPending ? t("Adding…") : t("Add staff")}
+              {createStaff.isPending ? t("Addingâ€¦") : t("Add staff")}
             </Button>
           </DialogFooter>
         </form>

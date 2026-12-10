@@ -136,7 +136,7 @@ export function CreatePurchaseRequestDialog({ branchId }: { branchId: string | n
 
           <DialogFooter>
             <Button type="submit" disabled={!canSubmit || createRequest.isPending}>
-              {createRequest.isPending ? t("Creating…") : t("Create request")}
+              {createRequest.isPending ? t("Creatingâ€¦") : t("Create request")}
             </Button>
           </DialogFooter>
         </form>

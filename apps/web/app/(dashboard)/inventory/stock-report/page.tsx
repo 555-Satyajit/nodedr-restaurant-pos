@@ -88,7 +88,7 @@ export default function StockReportPage() {
               {rows.map((r) => (
                 <TableRow key={r.ingredientId}>
                   <TableCell className="font-medium">{r.name} <span className="text-xs text-muted-foreground">{fmt.unit(r.unit)}</span></TableCell>
-                  <TableCell className="text-muted-foreground">{r.location ?? "–"}</TableCell>
+                  <TableCell className="text-muted-foreground">{r.location ?? "â€“"}</TableCell>
                   <TableCell className="text-right tabular-nums">{n(fmt, r.opening)}</TableCell>
                   <TableCell className="text-right tabular-nums">{signed(fmt, r.receipts)}</TableCell>
                   <TableCell className="text-right tabular-nums">{signed(fmt, r.manufacturingUsed)}</TableCell>

@@ -329,7 +329,7 @@ export function BackupScheduleCard({ status }: { status: BackupStatus }) {
                 )}
               </time>
             ) : (
-              <p className="text-sm text-muted-foreground">—</p>
+              <p className="text-sm text-muted-foreground">â€”</p>
             )}
           </div>
         </div>

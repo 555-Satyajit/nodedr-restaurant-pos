@@ -255,8 +255,8 @@ export function JournalEntryForm({
             <ReviewTable title={t("Leaving stock")} tone="out" empty={t("Nothing leaves stock.")}>
               {leaving.map(({ r, it, cost }) => (
                 <li key={r.key} className="flex flex-wrap items-baseline gap-x-3 px-4 py-2.5">
-                  <span className="min-w-0 flex-1"><span className="font-medium">{it?.name}</span>{(r.from || r.wasteReason) && <span className="block text-xs text-muted-foreground">{[r.wasteReason && WASTE_REASONS.find((w) => w.value === r.wasteReason)?.label, r.from && `from ${placeName(r.from)}`].filter(Boolean).join(" · ")}</span>}</span>
-                  <span className="tabular-nums text-destructive">−{fmt.quantity(r.quantity)} {fmt.unit(r.unit)}</span>
+                  <span className="min-w-0 flex-1"><span className="font-medium">{it?.name}</span>{(r.from || r.wasteReason) && <span className="block text-xs text-muted-foreground">{[r.wasteReason && WASTE_REASONS.find((w) => w.value === r.wasteReason)?.label, r.from && `from ${placeName(r.from)}`].filter(Boolean).join(" Â· ")}</span>}</span>
+                  <span className="tabular-nums text-destructive">âˆ’{fmt.quantity(r.quantity)} {fmt.unit(r.unit)}</span>
                   {cost != null && <span className="w-full text-right text-xs tabular-nums text-muted-foreground">{money(fmt, cost)}</span>}
                 </li>
               ))}
@@ -288,7 +288,7 @@ export function JournalEntryForm({
         <div className="sticky bottom-0 max-lg:bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex flex-col-reverse gap-2 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:flex-row sm:justify-between">
           <Button variant="ghost" onClick={() => setStep("edit")} disabled={busy}>{t("Back to edit")}</Button>
           <div className="flex flex-col-reverse gap-2 sm:flex-row">
-            <Button variant="outline" onClick={() => save(false)} disabled={busy}>{act.create.isPending || act.update.isPending ? t("Saving…") : t("Save draft")}</Button>
+            <Button variant="outline" onClick={() => save(false)} disabled={busy}>{act.create.isPending || act.update.isPending ? t("Savingâ€¦") : t("Save draft")}</Button>
             <Button onClick={() => setConfirming(true)} disabled={busy || shortages.length > 0}>{t("Post journal")}</Button>
           </div>
         </div>
@@ -304,7 +304,7 @@ export function JournalEntryForm({
             {serverError && <p role="alert" className="text-sm text-destructive">{serverError}</p>}
             <DialogFooter>
               <Button variant="outline" onClick={() => setConfirming(false)} disabled={busy}>{t("Not yet")}</Button>
-              <Button onClick={() => save(true)} disabled={busy} autoFocus>{busy ? t("Posting…") : t("Post and update stock")}</Button>
+              <Button onClick={() => save(true)} disabled={busy} autoFocus>{busy ? t("Postingâ€¦") : t("Post and update stock")}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -360,7 +360,7 @@ export function JournalEntryForm({
               const it = byId.get(r.ingredientId);
               const eff = effects.find((x) => x.r.key === r.key);
               return (
-                <li key={r.key} className="rounded-xl border border-border bg-card p-3 sm:p-4">
+                <li key={r.key} className="rounded-2xl border border-border/80 bg-card shadow-2xs p-3 sm:p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-xs font-medium text-muted-foreground">{t("Item")} {idx + 1}</span>
                     <Button type="button" variant="ghost" size="icon-sm" aria-label={t("Remove item {value}", { value: idx + 1 })} disabled={rows.length === 1} onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))}><Trash2 className="size-4" /></Button>
@@ -369,7 +369,7 @@ export function JournalEntryForm({
                     <div className="md:col-span-5">
                       <ItemCombobox items={items ?? []} value={r.ingredientId} onChange={(id) => pickItem(r.key, id)} label={t("Item {value}", { value: idx + 1 })} invalid={!!err(r.key, t("item"))} describedBy={errId(r.key, "item")} autoFocus={idx > 0 && !r.ingredientId} />
                       {fieldError(r.key, "item")}
-                      {it && <p className="mt-1 text-xs text-muted-foreground">{t("In stock:")} <span className="tabular-nums">{fmt.quantity(it.currentStock)} {fmt.unit(it.unit)}</span>{eff?.available != null && (type === "TRANSFER" || r.from) ? <> · {eff.where}: <span className={cn("tabular-nums", eff.short && "font-semibold text-destructive")}>{q3(eff.available)} {fmt.unit(it.unit)}</span></> : null}</p>}
+                      {it && <p className="mt-1 text-xs text-muted-foreground">{t("In stock:")} <span className="tabular-nums">{fmt.quantity(it.currentStock)} {fmt.unit(it.unit)}</span>{eff?.available != null && (type === "TRANSFER" || r.from) ? <> Â· {eff.where}: <span className={cn("tabular-nums", eff.short && "font-semibold text-destructive")}>{q3(eff.available)} {fmt.unit(it.unit)}</span></> : null}</p>}
                     </div>
                     {type === "CORRECTION" && (
                       <fieldset className="md:col-span-3">
@@ -403,14 +403,14 @@ export function JournalEntryForm({
                     {type === "TRANSFER" && (
                       <>
                         <div className="flex flex-col gap-1.5"><Label htmlFor={`f-${r.key}`}>{t("From")}</Label>{placeSelect(`f-${r.key}`, r.from, (v) => patch(r.key, { from: v }), t("Not yet placed anywhere"))}</div>
-                        <div className="flex flex-col gap-1.5"><Label htmlFor={`t-${r.key}`}>{t("To")}</Label>{placeSelect(`t-${r.key}`, r.to, (v) => patch(r.key, { to: v }), t("Choose a place…"), !!err(r.key, t("to")), errId(r.key, "to"))}{fieldError(r.key, "to")}</div>
+                        <div className="flex flex-col gap-1.5"><Label htmlFor={`t-${r.key}`}>{t("To")}</Label>{placeSelect(`t-${r.key}`, r.to, (v) => patch(r.key, { to: v }), t("Choose a placeâ€¦"), !!err(r.key, t("to")), errId(r.key, "to"))}{fieldError(r.key, "to")}</div>
                       </>
                     )}
                     {type === "WASTE" && (
                       <>
                         <div className="flex flex-col gap-1.5">
                           <Label htmlFor={`r-${r.key}`}>{t("Reason")}</Label>
-                          <SearchSelect id={`r-${r.key}`} value={r.wasteReason} placeholder={t("Choose or type a reason…")} onChange={(v) => patch(r.key, { wasteReason: v as WasteReason })} invalid={!!err(r.key, t("reason"))} aria-describedby={errId(r.key, "reason")}
+                          <SearchSelect id={`r-${r.key}`} value={r.wasteReason} placeholder={t("Choose or type a reasonâ€¦")} onChange={(v) => patch(r.key, { wasteReason: v as WasteReason })} invalid={!!err(r.key, t("reason"))} aria-describedby={errId(r.key, "reason")}
                             options={WASTE_REASONS.map((w) => ({ value: w.value, label: t(w.label) }))} />
                           {fieldError(r.key, "reason")}
                         </div>
@@ -428,7 +428,7 @@ export function JournalEntryForm({
                       {fieldError(r.key, "note")}
                     </div>
                   </div>
-                  {eff?.cost != null && type !== "TRANSFER" && <p className="mt-2 text-right text-xs text-muted-foreground">{t("≈ {money} at average cost", { money: money(fmt, eff.cost) })}</p>}
+                  {eff?.cost != null && type !== "TRANSFER" && <p className="mt-2 text-right text-xs text-muted-foreground">{t("â‰ˆ {money} at average cost", { money: money(fmt, eff.cost) })}</p>}
                 </li>
               );
             })}
@@ -454,7 +454,7 @@ export function JournalEntryForm({
         <Button type="button" variant="ghost" onClick={onCancel} disabled={busy}>{t("Cancel")}</Button>
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
           <span className="hidden text-xs text-muted-foreground lg:inline">{t("A draft changes no stock.")}</span>
-          <Button type="button" variant="outline" onClick={() => save(false)} disabled={busy}>{act.create.isPending || act.update.isPending ? t("Saving…") : t("Save draft")}</Button>
+          <Button type="button" variant="outline" onClick={() => save(false)} disabled={busy}>{act.create.isPending || act.update.isPending ? t("Savingâ€¦") : t("Save draft")}</Button>
           <Button type="submit" disabled={busy}>{t("Review and post")}</Button>
         </div>
       </div>

@@ -235,10 +235,10 @@ export function PrinterDiagnosticsCard() {
                 disabled={updateBranch.isPending}
                 onChange={(e) => save({ printerCodepage: e.target.value as typeof branch.printerCodepage })}
               >
-                <option value="CP858">{t("CP858 — Spanish/Western + € (recommended)")}</option>
-                <option value="CP850">{t("CP850 — Western Europe")}</option>
-                <option value="CP437">{t("CP437 — US / legacy")}</option>
-                <option value="CP1252">{t("WPC1252 — Windows Latin")}</option>
+                <option value="CP858">{t("CP858 â€” Spanish/Western + â‚¬ (recommended)")}</option>
+                <option value="CP850">{t("CP850 â€” Western Europe")}</option>
+                <option value="CP437">{t("CP437 â€” US / legacy")}</option>
+                <option value="CP1252">{t("WPC1252 â€” Windows Latin")}</option>
               </select>
             </div>
             <div className="flex flex-col gap-1.5">
@@ -265,7 +265,7 @@ export function PrinterDiagnosticsCard() {
             </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            {t("Text is sent as native printer text, not an image. Run “Send test print” after changing these: the ruler line should fill one line exactly and the accents line should read correctly.")}
+            {t("Text is sent as native printer text, not an image. Run â€œSend test printâ€ after changing these: the ruler line should fill one line exactly and the accents line should read correctly.")}
           </p>
         </div>
       )}
@@ -283,7 +283,7 @@ export function PrinterDiagnosticsCard() {
             })
           }
         >
-          {testPrint.isPending ? t("Printing…") : t("Send test print")}
+          {testPrint.isPending ? t("Printingâ€¦") : t("Send test print")}
         </Button>
         <Button
           variant="outline"
@@ -298,7 +298,7 @@ export function PrinterDiagnosticsCard() {
             })
           }
         >
-          {testKot.isPending ? t("Printing…") : t("Test kitchen ticket")}
+          {testKot.isPending ? t("Printingâ€¦") : t("Test kitchen ticket")}
         </Button>
         <Button
           variant="outline"
@@ -316,7 +316,7 @@ export function PrinterDiagnosticsCard() {
           {t("Open cash drawer")}
         </Button>
         <p className="mt-2 text-xs text-muted-foreground">
-          {t("The drawer must be plugged into the printer’s drawer (RJ11) port. Receipts printed via USB for cash payments open it automatically.")}
+          {t("The drawer must be plugged into the printerâ€™s drawer (RJ11) port. Receipts printed via USB for cash payments open it automatically.")}
         </p>
       </div>
     </Card>

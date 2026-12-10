@@ -95,7 +95,7 @@ function InventoryView() {
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
           <div className="flex flex-col gap-1">
             <p className="font-medium text-foreground">{(trackingStatus.problems.length === 1 ? translate("{count} stock-tracked menu item will deduct nothing when sold", { count: trackingStatus.problems.length }) : translate("{count} stock-tracked menu items will deduct nothing when sold", { count: trackingStatus.problems.length }))}</p>
-            <p className="text-muted-foreground">{translate("Add a recipe or pick the stock item (Menu → Edit item → Stock when sold): {join}", { join: trackingStatus.problems.map((p) => p.name).join(", ") })}</p>
+            <p className="text-muted-foreground">{translate("Add a recipe or pick the stock item (Menu â†’ Edit item â†’ Stock when sold): {join}", { join: trackingStatus.problems.map((p) => p.name).join(", ") })}</p>
           </div>
         </div>
       )}
@@ -116,7 +116,7 @@ function InventoryView() {
       </section>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Input placeholder={translate("Search items…")} aria-label={translate("Search items")} value={search} onChange={(e) => setSearch(e.target.value)} className="max-w-xs" />
+        <Input placeholder={translate("Search itemsâ€¦")} aria-label={translate("Search items")} value={search} onChange={(e) => setSearch(e.target.value)} className="max-w-xs" />
         {([["all", "All"], ["raw", "Raw materials"], ["made", "Finished food"]] as const).map(([k, label]) => (
           <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)}
             className={"rounded-full border px-3.5 py-1.5 text-sm " + (view === k ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:bg-secondary")}>{translate(label)}</button>

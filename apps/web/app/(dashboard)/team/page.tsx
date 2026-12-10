@@ -63,7 +63,7 @@ function Schedule({ branchId }: { branchId: string | null }) {
           onChange={(e) => setForm({ ...form, userId: e.target.value })}
           className="rounded-lg border border-border bg-background px-2 py-2 text-sm"
         >
-          <option value="">{t("Staff…")}</option>
+          <option value="">{t("Staffâ€¦")}</option>
           {staff?.map((s) => (
             <option key={s.userId} value={s.userId}>
               {s.name}
@@ -76,9 +76,9 @@ function Schedule({ branchId }: { branchId: string | null }) {
         <Button onClick={submit} disabled={addShift.isPending}>{t("Add shift")}</Button>
       </Card>
       <div className="flex items-center gap-2 text-sm">
-        <Button size="sm" variant="outline" onClick={() => setFrom(iso(addDays(new Date(from), -7)))}>{t("← Prev")}</Button>
-        <span className="text-muted-foreground">{fmtDate(fmt, from)} – {fmtDate(fmt, to)}</span>
-        <Button size="sm" variant="outline" onClick={() => setFrom(iso(addDays(new Date(from), 7)))}>{t("Next →")}</Button>
+        <Button size="sm" variant="outline" onClick={() => setFrom(iso(addDays(new Date(from), -7)))}>{t("â† Prev")}</Button>
+        <span className="text-muted-foreground">{fmtDate(fmt, from)} â€“ {fmtDate(fmt, to)}</span>
+        <Button size="sm" variant="outline" onClick={() => setFrom(iso(addDays(new Date(from), 7)))}>{t("Next â†’")}</Button>
       </div>
       <Card className="flex flex-col divide-y divide-border p-2">
         {isLoading ? (
@@ -88,7 +88,7 @@ function Schedule({ branchId }: { branchId: string | null }) {
             <div key={s.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
               <span className="font-medium text-foreground">{s.user.name}</span>
               <span className="text-muted-foreground">
-                {fmtDate(fmt, s.startsAt)} · {fmtTime(fmt, s.startsAt)} – {fmtTime(fmt, s.endsAt)}
+                {fmtDate(fmt, s.startsAt)} Â· {fmtTime(fmt, s.startsAt)} â€“ {fmtTime(fmt, s.endsAt)}
               </span>
               <Button size="sm" variant="outline" onClick={() => deleteShift.mutate(s.id)}>{t("Remove")}</Button>
             </div>
@@ -115,11 +115,11 @@ function Leave({ branchId }: { branchId: string | null }) {
           <div key={l.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
             <div>
               <p className="font-medium text-foreground">
-                {l.user?.name} · {fmt.code(l.type)}
+                {l.user?.name} Â· {fmt.code(l.type)}
               </p>
               <p className="text-xs text-muted-foreground">
-                {fmtDate(fmt, l.startDate)} – {fmtDate(fmt, l.endDate)}
-                {l.reason && ` · ${l.reason}`}
+                {fmtDate(fmt, l.startDate)} â€“ {fmtDate(fmt, l.endDate)}
+                {l.reason && ` Â· ${l.reason}`}
               </p>
             </div>
             {l.status === "PENDING" ? (
@@ -157,8 +157,8 @@ function RunDetail({ branchId, id }: { branchId: string | null; id: string }) {
   return (
     <Card className="flex flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-medium text-foreground">{t("{fmtDate} – {fmtDate2} · {code} · tip pool {currency}", { fmtDate: fmtDate(fmt, data.periodStart), fmtDate2: fmtDate(fmt, data.periodEnd), code: fmt.code(data.status), currency: fmt.currency(data.tipPool) })}{data.status === "PAID" && data.paidAt
-            ? t(" · paid {fmtDate}{value}", { fmtDate: fmtDate(fmt, data.paidAt), value: data.paymentMethod ? t(" by {code}", { code: fmt.code(data.paymentMethod) }) : "" })
+        <p className="text-sm font-medium text-foreground">{t("{fmtDate} â€“ {fmtDate2} Â· {code} Â· tip pool {currency}", { fmtDate: fmtDate(fmt, data.periodStart), fmtDate2: fmtDate(fmt, data.periodEnd), code: fmt.code(data.status), currency: fmt.currency(data.tipPool) })}{data.status === "PAID" && data.paidAt
+            ? t(" Â· paid {fmtDate}{value}", { fmtDate: fmtDate(fmt, data.paidAt), value: data.paymentMethod ? t(" by {code}", { code: fmt.code(data.paymentMethod) }) : "" })
             : ""}
         </p>
         {data.status === "DRAFT" && (
@@ -178,8 +178,8 @@ function RunDetail({ branchId, id }: { branchId: string | null; id: string }) {
         <table className="w-full min-w-[640px] text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr>
-              <th className="py-1">{t("Staff")}</th><th>{t("Hours")}</th><th>{t("Base")}</th><th>{t("Leave −")}</th><th>{t("Tips")}</th>
-              <th>{t("Allow. +")}</th><th>{t("Bonus +")}</th><th>{t("Advance −")}</th><th>{t("Other −")}</th>
+              <th className="py-1">{t("Staff")}</th><th>{t("Hours")}</th><th>{t("Base")}</th><th>{t("Leave âˆ’")}</th><th>{t("Tips")}</th>
+              <th>{t("Allow. +")}</th><th>{t("Bonus +")}</th><th>{t("Advance âˆ’")}</th><th>{t("Other âˆ’")}</th>
               <th className="text-right">{t("Net")}</th><th />
             </tr>
           </thead>
@@ -307,7 +307,7 @@ function Payroll({ branchId }: { branchId: string | null }) {
           {t("Run payroll")}
         </Button>
         <p className="w-full text-xs text-muted-foreground">
-          {t("Uses clocked hours from Attendance, approved unpaid leave, and splits the period’s tips by hours worked.")}
+          {t("Uses clocked hours from Attendance, approved unpaid leave, and splits the periodâ€™s tips by hours worked.")}
         </p>
       </Card>
       {runs?.map((r) => (
@@ -317,7 +317,7 @@ function Payroll({ branchId }: { branchId: string | null }) {
             onClick={() => setOpen(open === r.id ? null : r.id)}
             className="flex items-center justify-between rounded-xl border border-border px-4 py-3 text-left text-sm hover:bg-secondary"
           >
-            <span>{fmtDate(fmt, r.periodStart)} – {fmtDate(fmt, r.periodEnd)} · {fmt.code(r.status)}</span>
+            <span>{fmtDate(fmt, r.periodStart)} â€“ {fmtDate(fmt, r.periodEnd)} Â· {fmt.code(r.status)}</span>
             <span className="font-medium">{fmt.currency(r.totalNet)}</span>
           </button>
           {open === r.id && <RunDetail branchId={branchId} id={r.id} />}
@@ -354,7 +354,7 @@ function Performance({ branchId }: { branchId: string | null }) {
                   <td>{fmt.currency(r.sales)}</td>
                   <td>{fmt.currency(r.tips)}</td>
                   <td>{r.hoursWorked}</td>
-                  <td className="text-right">{r.salesPerHour == null ? "—" : fmt.currency(r.salesPerHour)}</td>
+                  <td className="text-right">{r.salesPerHour == null ? "â€”" : fmt.currency(r.salesPerHour)}</td>
                 </tr>
               ))}
             </tbody>

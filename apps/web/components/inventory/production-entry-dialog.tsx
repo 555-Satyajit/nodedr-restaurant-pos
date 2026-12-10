@@ -140,14 +140,14 @@ export function ProductionEntryDialog({
     return (
       <div key={r.key} className="grid grid-cols-[1fr_5.5rem_2rem] items-center gap-2 rounded-lg border border-border p-2 sm:grid-cols-[1fr_6.5rem_5.5rem_2rem] sm:border-0 sm:p-0">
         <select aria-label={t("{label} item", { label })} className={`${selectClass} col-span-3 sm:col-span-1`} value={r.ingredientId} onChange={(e) => pick(set, r.key, e.target.value)}>
-          <option value="">{t("Choose…")}</option>
+          <option value="">{t("Chooseâ€¦")}</option>
           {list.map((i) => (<option key={i.id} value={i.id}>{i.name}</option>))}
         </select>
         <Input aria-label={t("{label} quantity", { label })} className="col-span-1" inputMode="decimal" placeholder={r.hint ? t("last: {hint}", { hint: r.hint }) : t("Qty")} value={r.quantity} onChange={(e) => setRow(set, r.key, { quantity: e.target.value })} />
         <select aria-label={t("{label} unit", { label })} className={selectClass} value={r.unit} onChange={(e) => setRow(set, r.key, { unit: e.target.value as IngredientUnit })}>
           {unitOptions.map((u) => (<option key={u} value={u}>{fmt.unit(u)}</option>))}
         </select>
-        <Button type="button" variant="ghost" size="icon-sm" aria-label={t("Remove {label} row", { label })} disabled={rows.length === 1} onClick={() => set(rows.filter((x) => x.key !== r.key))}>×</Button>
+        <Button type="button" variant="ghost" size="icon-sm" aria-label={t("Remove {label} row", { label })} disabled={rows.length === 1} onClick={() => set(rows.filter((x) => x.key !== r.key))}>Ã—</Button>
       </div>
     );
   };
@@ -168,7 +168,7 @@ export function ProductionEntryDialog({
               <Label>{t("Made (actual quantity)")}</Label>
               {outputs.map((r) => lineRow(setOutputs, outputs, r, products, "Finished product"))}
               {products.length === 0 && (
-                <p className="text-xs text-muted-foreground">{t("No finished products yet. Add one under Stock items with type “Finished product”.")}</p>
+                <p className="text-xs text-muted-foreground">{t("No finished products yet. Add one under Stock items with type â€œFinished productâ€.")}</p>
               )}
               <div><Button type="button" variant="ghost" size="sm" onClick={() => setOutputs([...outputs, blank()])}>{t("+ Another finished product")}</Button></div>
             </section>
@@ -184,7 +184,7 @@ export function ProductionEntryDialog({
               </div>
               {inputs.map((r) => lineRow(setInputs, inputs, r, raw, "Ingredient"))}
               <div><Button type="button" variant="ghost" size="sm" onClick={() => setInputs([...inputs, blank()])}>{t("+ Add ingredient")}</Button></div>
-              {!!suggestions?.length && <p className="text-xs text-muted-foreground">{t("The list only reminds you which ingredients were used. Type today’s real quantities.")}</p>}
+              {!!suggestions?.length && <p className="text-xs text-muted-foreground">{t("The list only reminds you which ingredients were used. Type todayâ€™s real quantities.")}</p>}
             </section>
 
             <section className="grid grid-cols-2 gap-3" aria-label={t("Details")}>
@@ -221,7 +221,7 @@ export function ProductionEntryDialog({
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{t("Cancel")}</Button>
-              <Button type="button" onClick={review} disabled={busy}>{busy ? t("Checking…") : t("Review")}</Button>
+              <Button type="button" onClick={review} disabled={busy}>{busy ? t("Checkingâ€¦") : t("Review")}</Button>
             </DialogFooter>
           </div>
         ) : (
@@ -237,7 +237,7 @@ export function ProductionEntryDialog({
               <Button type="button" variant="outline" onClick={() => setStep("form")}>{t("Back")}</Button>
               <div className="flex gap-2">
                 {!correcting && <Button type="button" variant="outline" onClick={draft} disabled={busy}>{t("Save draft")}</Button>}
-                <Button type="button" onClick={post} disabled={busy || !preview?.canPost}>{busy ? t("Posting…") : correcting ? t("Reverse old and post this") : t("Post")}</Button>
+                <Button type="button" onClick={post} disabled={busy || !preview?.canPost}>{busy ? t("Postingâ€¦") : correcting ? t("Reverse old and post this") : t("Post")}</Button>
               </div>
             </DialogFooter>
           </div>

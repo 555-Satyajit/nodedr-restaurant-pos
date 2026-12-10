@@ -20,7 +20,7 @@ import { ApiError } from "@/lib/api";
 const CONFIRM_WORD = "RESTORE";
 
 // Mounted only while a specific backup is targeted for restore (see
-// BackupPage) — conditional mount, not an open-prop + reset-effect, so the
+// BackupPage) â€” conditional mount, not an open-prop + reset-effect, so the
 // typed confirmation text always starts empty on a fresh open, same
 // pattern as CreateRoleDialog/EditRoleDialog. Mirrors zulivio's actual
 // type-"RESTORE"-to-confirm interaction (~/zulivio/apps/web/src/app/(app)/
@@ -44,7 +44,7 @@ export function RestoreBackupDialog({
       { id: backup.id, dto: { confirm: CONFIRM_WORD } },
       {
         onSuccess: () => {
-          toast.success(t("Restore completed — database and uploads reverted to this backup"));
+          toast.success(t("Restore completed â€” database and uploads reverted to this backup"));
           onClose();
         },
         onError: (err) =>
@@ -62,7 +62,7 @@ export function RestoreBackupDialog({
           </DialogHeader>
 
           <div className="flex flex-col gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
-            <p>{t("This overwrites the entire database and uploaded files — for every restaurant on this instance — with the contents of the backup taken {toLocaleString}. This cannot be undone.", { toLocaleString: new Date(backup.createdAt).toLocaleString(fmt.localeTag) })}</p>
+            <p>{t("This overwrites the entire database and uploaded files â€” for every restaurant on this instance â€” with the contents of the backup taken {toLocaleString}. This cannot be undone.", { toLocaleString: new Date(backup.createdAt).toLocaleString(fmt.localeTag) })}</p>
             <p>
               {t("Type")} <code className="rounded bg-background/50 px-1 font-mono">RESTORE</code> {t("to confirm.")}</p>
           </div>
@@ -93,7 +93,7 @@ export function RestoreBackupDialog({
               variant="destructive"
               disabled={confirmText !== CONFIRM_WORD || restoreBackup.isPending}
             >
-              {restoreBackup.isPending ? t("Restoring…") : t("Confirm restore")}
+              {restoreBackup.isPending ? t("Restoringâ€¦") : t("Confirm restore")}
             </Button>
           </DialogFooter>
         </form>

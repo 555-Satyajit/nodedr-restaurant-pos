@@ -51,7 +51,7 @@ export default function SyncSettingsPage() {
       { ...conn, mode },
       {
         onSuccess: () => {
-          toast.success(t("Connected — syncing. Sign in again if you are asked to."));
+          toast.success(t("Connected â€” syncing. Sign in again if you are asked to."));
           setApiKey("");
         },
         onError: (e) => toast.error(errMsg(e, t("Could not connect"))),
@@ -97,7 +97,7 @@ export default function SyncSettingsPage() {
             })()}
             <p className="text-sm text-muted-foreground">
               {t("Last time the server accepted changes from this PC:")}{" "}
-              {data.lastSyncAt ? new Date(data.lastSyncAt).toLocaleString(fmt.localeTag) : t("never")} {t("· saved here, not yet on the server: {pendingChanges}", { pendingChanges: data.pendingChanges })}</p>
+              {data.lastSyncAt ? new Date(data.lastSyncAt).toLocaleString(fmt.localeTag) : t("never")} {t("Â· saved here, not yet on the server: {pendingChanges}", { pendingChanges: data.pendingChanges })}</p>
             {data.lastError && <p className="text-sm text-destructive">{data.lastError}</p>}
             {data.conflicts.length > 0 && (
               <details className="text-sm">
@@ -122,7 +122,7 @@ export default function SyncSettingsPage() {
                   })
                 }
               >
-                {syncNow.isPending ? t("Syncing…") : t("Sync now")}
+                {syncNow.isPending ? t("Syncingâ€¦") : t("Sync now")}
               </Button>
               <Button
                 size="sm"
@@ -188,14 +188,14 @@ export default function SyncSettingsPage() {
                   })
                 }
               >
-                {test.isPending ? t("Testing…") : t("Test connection")}
+                {test.isPending ? t("Testingâ€¦") : t("Test connection")}
               </Button>
               <Button
                 size="sm"
                 disabled={!conn.serverUrl || !conn.apiKey || enable.isPending}
                 onClick={connect}
               >
-                {enable.isPending ? t("Connecting…") : t("Connect & sync")}
+                {enable.isPending ? t("Connectingâ€¦") : t("Connect & sync")}
               </Button>
             </div>
           </div>

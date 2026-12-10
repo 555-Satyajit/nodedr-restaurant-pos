@@ -174,7 +174,7 @@ export function CreatePoDialog({ branchId }: { branchId: string | null }) {
 
           <DialogFooter>
             <Button type="submit" disabled={!canSubmit || createPo.isPending}>
-              {createPo.isPending ? t("Creating…") : t("Create purchase order")}
+              {createPo.isPending ? t("Creatingâ€¦") : t("Create purchase order")}
             </Button>
           </DialogFooter>
         </form>

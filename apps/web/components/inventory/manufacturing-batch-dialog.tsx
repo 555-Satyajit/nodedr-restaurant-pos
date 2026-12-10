@@ -19,7 +19,7 @@ let k = 1;
 const blankRow = (o: Partial<Row> = {}): Row => ({ key: k++, ingredientId: "", quantity: "", unit: "", rate: "", ...o });
 const COST_CATEGORIES = ["Labour", "Packaging", "Fuel & utilities", "Delivery into production area", "Other overhead"];
 const STEPS = ["What", "Ingredients", "Other costs", "Cost & price", "Confirm"] as const;
-const num = (v: string | null | undefined, dp = 2) => (v == null || v === "" ? "–" : Number(v).toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const num = (v: string | null | undefined, dp = 2) => (v == null || v === "" ? "â€“" : Number(v).toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp }));
 const todayLocal = () => { const d = new Date(); const p = (n: number) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
 
 // Guided, phone-first production batch with costing. One thing per screen; the primary action sits in a footer that
@@ -129,8 +129,8 @@ export function ManufacturingBatchDialog({ branchId, open, onOpenChange }: { bra
   const metric = (m: MfgPreview["proposedPriceMetrics"]) => (m ? (
     <dl className="grid grid-cols-3 gap-2 text-sm">
       <div><dt className="text-xs text-muted-foreground">Gross profit per unit</dt><dd className="font-semibold tabular-nums">{num(m.grossProfit)}</dd></div>
-      <div><dt className="text-xs text-muted-foreground">Gross margin (of price)</dt><dd className="font-semibold tabular-nums">{m.marginPercent === null ? "–" : `${num(m.marginPercent)}%`}</dd></div>
-      <div><dt className="text-xs text-muted-foreground">Markup (on cost)</dt><dd className="font-semibold tabular-nums">{m.markupPercent === null ? "–" : `${num(m.markupPercent)}%`}</dd></div>
+      <div><dt className="text-xs text-muted-foreground">Gross margin (of price)</dt><dd className="font-semibold tabular-nums">{m.marginPercent === null ? "â€“" : `${num(m.marginPercent)}%`}</dd></div>
+      <div><dt className="text-xs text-muted-foreground">Markup (on cost)</dt><dd className="font-semibold tabular-nums">{m.markupPercent === null ? "â€“" : `${num(m.markupPercent)}%`}</dd></div>
     </dl>
   ) : null);
 
@@ -154,7 +154,7 @@ export function ManufacturingBatchDialog({ branchId, open, onOpenChange }: { bra
               <h3 className="text-sm font-semibold">Destination (Production): what this batch made</h3>
               <div className="flex flex-col gap-1.5"><Label htmlFor="m-prod">Finished product</Label>
                 <select id="m-prod" className={`${selectClass} h-11`} value={product} onChange={(e) => { setProduct(e.target.value); setUnit(byId.get(e.target.value)?.unit ?? ""); setExpected(null); setPv(null); }}>
-                  <option value="">Choose…</option>{products.map((p) => (<option key={p.id} value={p.id}>{p.name}</option>))}</select>
+                  <option value="">Chooseâ€¦</option>{products.map((p) => (<option key={p.id} value={p.id}>{p.name}</option>))}</select>
                 {products.length === 0 && <p className="text-xs text-muted-foreground">No finished products yet. Add one under Stock items as &ldquo;Finished product&rdquo;.</p>}</div>
               <div className="grid grid-cols-[1fr_7rem] gap-3">
                 <div className="flex flex-col gap-1.5"><Label htmlFor="m-qty">Quantity made</Label><Input id="m-qty" className="h-11" inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} /></div>
@@ -165,7 +165,7 @@ export function ManufacturingBatchDialog({ branchId, open, onOpenChange }: { bra
                 <div className="flex flex-col gap-1.5"><Label htmlFor="m-made">Made on (optional)</Label><Input id="m-made" className="h-11" type="date" value={madeOn} onChange={(e) => setMadeOn(e.target.value)} /></div>
                 <div className="flex flex-col gap-1.5"><Label htmlFor="m-exp">Use by (optional)</Label><Input id="m-exp" className="h-11" type="date" value={expiry} onChange={(e) => setExpiry(e.target.value)} /></div>
               </div>
-              <div className="flex flex-col gap-1.5"><Label htmlFor="m-ref">Batch number (optional)</Label><Input id="m-ref" className="h-11" value={batchRef} onChange={(e) => setBatchRef(e.target.value)} /><p className="text-xs text-muted-foreground">The voucher number (PR-…) is given automatically when you post.</p></div>
+              <div className="flex flex-col gap-1.5"><Label htmlFor="m-ref">Batch number (optional)</Label><Input id="m-ref" className="h-11" value={batchRef} onChange={(e) => setBatchRef(e.target.value)} /><p className="text-xs text-muted-foreground">The voucher number (PR-â€¦) is given automatically when you post.</p></div>
             </div>
           )}
 
@@ -181,7 +181,7 @@ export function ManufacturingBatchDialog({ branchId, open, onOpenChange }: { bra
                     <legend className="px-1 text-xs text-muted-foreground">Ingredient {i + 1}</legend>
                     <Label className="sr-only" htmlFor={`i-${r.key}`}>Ingredient</Label>
                     <select id={`i-${r.key}`} className={`${selectClass} h-11`} value={r.ingredientId} onChange={(e) => setRow(r.key, { ingredientId: e.target.value, unit: byId.get(e.target.value)?.unit ?? "" })}>
-                      <option value="">Choose ingredient…</option>{(items ?? []).filter((x) => x.id !== product).map((x) => (<option key={x.id} value={x.id}>{x.name}</option>))}</select>
+                      <option value="">Choose ingredientâ€¦</option>{(items ?? []).filter((x) => x.id !== product).map((x) => (<option key={x.id} value={x.id}>{x.name}</option>))}</select>
                     <div className="grid grid-cols-[1fr_6rem] gap-2">
                       <div className="flex flex-col gap-1"><Label htmlFor={`q-${r.key}`} className="text-xs">Quantity used</Label><Input id={`q-${r.key}`} className="h-11" inputMode="decimal" value={r.quantity} onChange={(e) => setRow(r.key, { quantity: e.target.value })} /></div>
                       <div className="flex flex-col gap-1"><Label htmlFor={`u-${r.key}`} className="text-xs">Unit</Label><select id={`u-${r.key}`} className={`${selectClass} h-11`} value={r.unit} onChange={(e) => setRow(r.key, { unit: e.target.value as IngredientUnit })}>{(it?.units ?? []).map((u) => (<option key={u}>{u}</option>))}</select></div>
@@ -233,7 +233,7 @@ export function ManufacturingBatchDialog({ branchId, open, onOpenChange }: { bra
                   <div className="flex justify-between"><dt>Finished quantity</dt><dd className="tabular-nums">{pv.finished.quantity} {pv.finished.unit}</dd></div>
                   <div className="flex justify-between text-base font-semibold"><dt>Cost per finished unit</dt><dd className="tabular-nums">{num(pv.unitCost, 4)}</dd></div>
                 </dl>
-                <ul className="mt-3 divide-y divide-border text-sm">{pv.lines.map((l) => (<li key={l.ingredientId} className="flex justify-between gap-3 py-1.5"><span>{l.name}<span className="block text-xs text-muted-foreground">{l.quantity} {l.unit} × {num(l.rate, 4)} ({l.rateSource})</span></span><span className="tabular-nums">{num(l.lineCost)}</span></li>))}</ul>
+                <ul className="mt-3 divide-y divide-border text-sm">{pv.lines.map((l) => (<li key={l.ingredientId} className="flex justify-between gap-3 py-1.5"><span>{l.name}<span className="block text-xs text-muted-foreground">{l.quantity} {l.unit} Ã— {num(l.rate, 4)} ({l.rateSource})</span></span><span className="tabular-nums">{num(l.lineCost)}</span></li>))}</ul>
                 {pv.shortages.length > 0 && <p role="alert" className="mt-2 text-sm text-destructive">Not enough stock of: {pv.shortages.join(", ")}. Fix the count or the quantity before posting.</p>}
                 <p className="mt-2 text-xs text-muted-foreground">Rounding: each ingredient line is rounded to 4 decimals, the cost per unit is rounded to 4 decimals, and the batch total is the figure that is kept.</p>
               </section>
@@ -294,12 +294,12 @@ export function ManufacturingBatchDialog({ branchId, open, onOpenChange }: { bra
                 {!rows.some((r) => r.ingredientId && Number(r.quantity) > 0) && <li className="py-1 text-muted-foreground">No ingredients entered yet</li>}
               </ul>
             </section>
-            <div aria-hidden className="text-center text-muted-foreground">↓</div>
+            <div aria-hidden className="text-center text-muted-foreground">â†“</div>
             <section aria-label="Destination (Production)" className="rounded-xl border border-border p-3 text-sm">
               <h3 className="font-semibold">Destination (Production)</h3>
               <p className="text-xs text-muted-foreground">Enters stock when you post</p>
               <p className="mt-2">{out && Number(qty) > 0 ? <><b>{qty} {unit}</b> {out.name}</> : <span className="text-muted-foreground">Choose the finished product and quantity</span>}</p>
-              {pv && <p className="mt-2 text-xs text-muted-foreground">Cost per unit <b className="text-foreground tabular-nums">{num(pv.unitCost, 4)}</b> · batch total <b className="text-foreground tabular-nums">{num(pv.totalCost)}</b></p>}
+              {pv && <p className="mt-2 text-xs text-muted-foreground">Cost per unit <b className="text-foreground tabular-nums">{num(pv.unitCost, 4)}</b> Â· batch total <b className="text-foreground tabular-nums">{num(pv.totalCost)}</b></p>}
             </section>
           </aside>
         </div>
@@ -308,11 +308,11 @@ export function ManufacturingBatchDialog({ branchId, open, onOpenChange }: { bra
           {step < 4 ? (
             <div className="flex items-center gap-3">
               <Button type="button" variant="outline" className="h-12 flex-1" disabled={busy} onClick={() => (step === 0 ? onOpenChange(false) : go(step - 1))}>{step === 0 ? "Cancel" : "Back"}</Button>
-              <Button type="button" className="h-12 flex-[2]" disabled={busy || (step === 3 && (!pv || pv.missingRates.length > 0))} onClick={next}>{preview.isPending ? "Working it out…" : "Next"}</Button>
+              <Button type="button" className="h-12 flex-[2]" disabled={busy || (step === 3 && (!pv || pv.missingRates.length > 0))} onClick={next}>{preview.isPending ? "Working it outâ€¦" : "Next"}</Button>
             </div>
           ) : (
             <div className="flex flex-col gap-3">
-              <Button type="button" className="h-12 w-full" disabled={busy || !ack || !pv?.canPost || !settings?.canPost} onClick={submit}>{post.isPending ? "Posting…" : "Post batch"}</Button>
+              <Button type="button" className="h-12 w-full" disabled={busy || !ack || !pv?.canPost || !settings?.canPost} onClick={submit}>{post.isPending ? "Postingâ€¦" : "Post batch"}</Button>
               {!settings?.canPost && <p className="text-xs text-muted-foreground">You can save a draft; a manager needs to post it.</p>}
               <div className="flex gap-3 pt-1">
                 <Button type="button" variant="outline" className="h-11 flex-1" disabled={busy} onClick={() => go(3)}>Back</Button>

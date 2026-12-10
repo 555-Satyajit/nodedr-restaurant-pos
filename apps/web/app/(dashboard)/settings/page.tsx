@@ -164,7 +164,7 @@ function NotificationSettingsCard() {
         <div className="flex flex-col gap-0.5">
           <Label htmlFor="notification-sound">{t("Notification sound")}</Label>
           <p className="text-xs text-muted-foreground">
-            {t("Plays a chime for new orders, reservations, and kitchen display tickets. This only affects this device/browser — mute the kitchen display separately from the office if needed.")}
+            {t("Plays a chime for new orders, reservations, and kitchen display tickets. This only affects this device/browser â€” mute the kitchen display separately from the office if needed.")}
           </p>
         </div>
         <Switch
@@ -345,12 +345,12 @@ function GeneralSettingsForm({
                 >
                   <ImagePlus className="h-4 w-4" />
                   <span className="text-[10px]">
-                    {uploadLogo.isPending ? t("Uploading…") : t("Upload")}
+                    {uploadLogo.isPending ? t("Uploadingâ€¦") : t("Upload")}
                   </span>
                 </button>
               )}
               <p className="text-xs text-muted-foreground">
-                {t("Shows in the app sidebar and login screen instead of the OrderRestro mark. Square, at least 256×256px, PNG with a transparent background works best.")}
+                {t("Shows in the app sidebar and login screen instead of the OrderRestro mark. Square, at least 256Ã—256px, PNG with a transparent background works best.")}
               </p>
             </div>
           </div>
@@ -431,7 +431,7 @@ function GeneralSettingsForm({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-sm font-medium text-foreground">{t("Referral rewards")}</h3>
-                <p className="text-xs text-muted-foreground">{t("Customers share a dish or their personal link. Points are paid only after the new customer's first purchase is paid. Points are worth the “1 point redeems for” amount above (for 100 points = {currency} 10, enter 0.10).", { currency })}</p>
+                <p className="text-xs text-muted-foreground">{t("Customers share a dish or their personal link. Points are paid only after the new customer's first purchase is paid. Points are worth the â€œ1 point redeems forâ€ amount above (for 100 points = {currency} 10, enter 0.10).", { currency })}</p>
               </div>
               <Switch
                 id="r-referral-enabled"
@@ -566,7 +566,7 @@ function GeneralSettingsForm({
                 onChange={(e) => setMaxDiscount(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                {t("100 means no limit. Owners, administrators and roles with “Discount Above the Cashier Limit” can go higher.")}
+                {t("100 means no limit. Owners, administrators and roles with â€œDiscount Above the Cashier Limitâ€ can go higher.")}
               </p>
             </div>
             <label className="flex items-start gap-2 text-sm sm:pt-7">
@@ -642,7 +642,7 @@ function GeneralSettingsForm({
 
           <StatusNote note={saveNote} onClear={clearSaveNote} />
           <Button type="submit" disabled={updateRestaurant.isPending} className="self-start">
-            {updateRestaurant.isPending ? t("Saving…") : t("Save restaurant")}
+            {updateRestaurant.isPending ? t("Savingâ€¦") : t("Save restaurant")}
           </Button>
         </form>
       </Card>
@@ -704,7 +704,7 @@ function GeneralSettingsForm({
               </Select>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">{t("{exampleRates} — set the exact rate per menu item under Menu.", { exampleRates: preset.exampleRates })}</p>
+          <p className="text-xs text-muted-foreground">{t("{exampleRates} â€” set the exact rate per menu item under Menu.", { exampleRates: preset.exampleRates })}</p>
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
               <Label htmlFor="b-country">{t("Country code")}</Label>
@@ -759,7 +759,7 @@ function GeneralSettingsForm({
           <p className="text-xs text-muted-foreground">{t("Added to every bill after discounts and not taxed. Leave both at 0 for no service charge.")}</p>
 
           <Button type="submit" disabled={updateBranch.isPending} className="self-start">
-            {updateBranch.isPending ? t("Saving…") : t("Save branch")}
+            {updateBranch.isPending ? t("Savingâ€¦") : t("Save branch")}
           </Button>
         </form>
       </Card>

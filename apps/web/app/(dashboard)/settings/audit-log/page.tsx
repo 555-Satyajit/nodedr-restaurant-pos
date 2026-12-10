@@ -229,7 +229,7 @@ function EntityChip({
 
 // Owns its own expand/collapse state so toggling one row's JSON metadata
 // never touches the parent list's state (and doesn't need an effect to
-// "reset" anything — each row is keyed by entry.id, so a fresh mount already
+// "reset" anything â€” each row is keyed by entry.id, so a fresh mount already
 // starts collapsed).
 function AuditLogRow({ entry }: { entry: AuditLogEntry }) {
   const fmt = useStaffFormat();
@@ -263,7 +263,7 @@ function AuditLogRow({ entry }: { entry: AuditLogEntry }) {
               {expanded ? t("Hide") : t("View")}
             </Button>
           ) : (
-            <span className="text-xs text-muted-foreground">—</span>
+            <span className="text-xs text-muted-foreground">â€”</span>
           )}
         </TableCell>
       </TableRow>

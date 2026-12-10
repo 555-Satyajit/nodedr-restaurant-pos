@@ -68,7 +68,7 @@ export function RecordPaymentDialog({
             <DialogTitle>{t("Record a payment")}</DialogTitle>
           </DialogHeader>
 
-          <p className="text-sm text-muted-foreground">{t("{invoiceNumber} — {formatCurrency} remaining of {formatCurrency2}", { invoiceNumber: invoice.invoiceNumber, formatCurrency: fmt.currency(remaining), formatCurrency2: fmt.currency(Number(invoice.totalAmount)) })}</p>
+          <p className="text-sm text-muted-foreground">{t("{invoiceNumber} â€” {formatCurrency} remaining of {formatCurrency2}", { invoiceNumber: invoice.invoiceNumber, formatCurrency: fmt.currency(remaining), formatCurrency2: fmt.currency(Number(invoice.totalAmount)) })}</p>
 
           <div className="flex flex-col gap-2">
             <Label>{t("Amount")}</Label>
@@ -98,7 +98,7 @@ export function RecordPaymentDialog({
 
           <DialogFooter>
             <Button type="submit" disabled={!canSubmit || recordPayment.isPending}>
-              {recordPayment.isPending ? t("Recording…") : t("Record payment")}
+              {recordPayment.isPending ? t("Recordingâ€¦") : t("Record payment")}
             </Button>
           </DialogFooter>
         </form>

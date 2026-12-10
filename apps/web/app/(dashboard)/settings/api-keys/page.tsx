@@ -102,7 +102,7 @@ function StaffApiKeysCard() {
             {keys.map((key) => (
               <TableRow key={key.id}>
                 <TableCell className="font-medium text-foreground">{key.name}</TableCell>
-                <TableCell className="font-mono text-xs text-muted-foreground">…{key.lastFour}</TableCell>
+                <TableCell className="font-mono text-xs text-muted-foreground">â€¦{key.lastFour}</TableCell>
                 <TableCell className="text-muted-foreground">
                   {key.lastUsedAt ? new Date(key.lastUsedAt).toLocaleString(fmt.localeTag) : t("Never")}
                 </TableCell>
@@ -167,7 +167,7 @@ function IntegrationApiKeysCard() {
         <div>
           <h2 className="text-[18px] font-medium text-foreground">{t("Integration API keys")}</h2>
           <p className="text-sm text-muted-foreground">
-            {t("Credentials for an external website or system to use OrderRestro as a backend — browse the menu, place orders, and book tables for a location. Not tied to any staff account.")}
+            {t("Credentials for an external website or system to use OrderRestro as a backend â€” browse the menu, place orders, and book tables for a location. Not tied to any staff account.")}
           </p>
         </div>
         <Button size="sm" onClick={() => setShowCreate(true)}>
@@ -192,7 +192,7 @@ function IntegrationApiKeysCard() {
             {keys.map((key) => (
               <TableRow key={key.id}>
                 <TableCell className="font-medium text-foreground">{key.name}</TableCell>
-                <TableCell className="font-mono text-xs text-muted-foreground">…{key.lastFour}</TableCell>
+                <TableCell className="font-mono text-xs text-muted-foreground">â€¦{key.lastFour}</TableCell>
                 <TableCell className="text-muted-foreground">{key.branch?.name ?? t("All locations")}</TableCell>
                 <TableCell className="text-muted-foreground">
                   <div className="flex flex-wrap gap-1">

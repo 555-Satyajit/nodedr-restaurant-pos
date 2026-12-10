@@ -56,7 +56,7 @@ export function MakeProducibleDialog({ branchId, item, onDone, onCancel }: {
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onCancel} disabled={make.isPending}>{t("Cancel")}</Button>
-          <Button type="button" onClick={confirm} disabled={make.isPending}>{make.isPending ? t("Linking…") : t("Use {name} as finished product", { name: item.name })}</Button>
+          <Button type="button" onClick={confirm} disabled={make.isPending}>{make.isPending ? t("Linkingâ€¦") : t("Use {name} as finished product", { name: item.name })}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
