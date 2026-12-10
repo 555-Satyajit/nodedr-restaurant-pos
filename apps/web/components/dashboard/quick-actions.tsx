@@ -1,4 +1,4 @@
-import { CalendarPlus, ChefHat, LayoutGrid, Plus, ShoppingCart, UtensilsCrossed } from "lucide-react";
+import { CalendarPlus, ChefHat, LayoutGrid, Plus, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
