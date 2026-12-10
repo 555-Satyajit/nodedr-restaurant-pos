@@ -451,12 +451,12 @@ export function CartPanel({
 
       {checkingTable && (
         <p role="status" className="shrink-0 rounded-lg bg-secondary/60 px-3 py-2 text-xs text-muted-foreground">
-          {translate("Checking this table's open bills…")}
+          {translate("Checking this table's open billsâ€¦")}
         </p>
       )}
       {openBills && openBills.length > 1 && (
         <div className="flex shrink-0 flex-wrap items-center gap-2 text-xs text-muted-foreground" role="group" aria-label={translate("Open bills on this table")}>
-          <span>{translate("{count} open bills here — add to:", { count: openBills.length })}</span>
+          <span>{translate("{count} open bills here â€” add to:", { count: openBills.length })}</span>
           {openBills.map((b) => (
             <Button
               key={b.id}
@@ -475,7 +475,7 @@ export function CartPanel({
       {existingOrderNumber && (
         <div className="shrink-0 rounded-lg bg-secondary/60 px-3 py-2 text-xs text-muted-foreground">
           <span>{translate("This table already has open order")} <span className="font-medium text-foreground">#{existingOrderNumber}</span>
-            {lines.length > 0 && translate(" — these items will be added to it as a new round.")}
+            {lines.length > 0 && translate(" â€” these items will be added to it as a new round.")}
           </span>
         </div>
       )}
@@ -502,8 +502,8 @@ export function CartPanel({
                     {line.allergyNote ? (
                       <p className="text-xs font-semibold text-destructive">
                         {line.seatNumber != null
-                          ? t("ALLERGY — Seat {seat}: {note} — please confirm with server", { seat: line.seatNumber, note: line.allergyNote })
-                          : t("ALLERGY: {note} — please confirm with server", { note: line.allergyNote })}
+                          ? t("ALLERGY â€” Seat {seat}: {note} â€” please confirm with server", { seat: line.seatNumber, note: line.allergyNote })
+                          : t("ALLERGY: {note} â€” please confirm with server", { note: line.allergyNote })}
                       </p>
                     ) : line.seatNumber != null ? (
                       <p className="text-xs text-muted-foreground">{t("Seat {number}", { number: line.seatNumber })}</p>
@@ -635,7 +635,7 @@ export function CartPanel({
         {hasPaused && <p role="status" className="text-sm text-warning">{t("menu.removePaused")}</p>}
         <Button className="h-11 w-full" disabled={!canSubmit} onClick={onSubmit}>
           {isSubmitting
-            ? translate(ticketMode === "BILL_ONLY" ? "Saving bill…" : "Sending to kitchen…")
+            ? translate(ticketMode === "BILL_ONLY" ? "Saving billâ€¦" : "Sending to kitchenâ€¦")
             : existingOrderNumber
               ? translate(ticketMode === "BILL_ONLY" ? "Add to order & save bill" : "Add to order & send to kitchen")
               : translate(ticketMode === "BILL_ONLY" ? "Save bill" : "Send to kitchen")}

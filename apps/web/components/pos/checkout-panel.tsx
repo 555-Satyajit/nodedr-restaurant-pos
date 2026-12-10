@@ -154,7 +154,7 @@ export function CheckoutPanel({
       {
         onSuccess: (r) => {
           onPrinted(r);
-          if (reprint) toast.success(t("Reprint sent — marked REPRINT on paper"));
+          if (reprint) toast.success(t("Reprint sent â€” marked REPRINT on paper"));
         },
         onError: (err) => {
           if (err instanceof ApiError && err.code === "ALREADY_PRINTED") {
@@ -174,9 +174,9 @@ export function CheckoutPanel({
   const qrScheme = QR_SCHEMES.find((s) => s.currency === qrCurrency);
   const supportsUpi = !!qrScheme;
   const methods = supportsUpi ? METHODS : METHODS.filter((value) => value !== "UPI");
-  // Delivery riders on the bill itself (assign → picked up → delivered),
+  // Delivery riders on the bill itself (assign â†’ picked up â†’ delivered),
   // instead of a trip to the Delivery module. Same endpoints/permissions.
-  // Hooks live here — above the `completed` early return — like every other
+  // Hooks live here â€” above the `completed` early return â€” like every other
   // hook in this panel.
   const isDelivery = (live?.type ?? "") === "DELIVERY";
   const canManageDelivery = hasPermission(me?.user, "delivery.manage");
@@ -343,7 +343,7 @@ export function CheckoutPanel({
             toast.success(t("Payment recorded"));
           } else {
             toast.success(
-              t("Part payment of {formatCurrency} recorded — {formatCurrency2} still due", { formatCurrency: fmt.currency(result.settlement.amountPaid), formatCurrency2: fmt.currency(result.settlement.balanceDue) }),
+              t("Part payment of {formatCurrency} recorded â€” {formatCurrency2} still due", { formatCurrency: fmt.currency(result.settlement.amountPaid), formatCurrency2: fmt.currency(result.settlement.balanceDue) }),
             );
           }
         },
@@ -400,7 +400,7 @@ export function CheckoutPanel({
               })
             }
           >
-            {printUsb.isPending ? t("Printing…") : phone ? t("Bluetooth receipt") : t("Thermal receipt")}
+            {printUsb.isPending ? t("Printingâ€¦") : phone ? t("Bluetooth receipt") : t("Thermal receipt")}
           </Button>
           <Button variant="outline" className="h-11" onClick={() => setShareOrderId(completed.id)}>
             <QrCode className="h-4 w-4" />
@@ -442,7 +442,7 @@ export function CheckoutPanel({
   // printed copy itself) and adjustments stay collapsed until needed.
   const simpleMode = settings?.branch.ticketMode === "BILL_ONLY";
   const paidSoFar = live?.payments ?? [];
-  const partialLabel = t("Record partial payment · {currency}", { currency: fmt.currency(plan.applied) });
+  const partialLabel = t("Record partial payment Â· {currency}", { currency: fmt.currency(plan.applied) });
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-5 overflow-x-hidden overflow-y-auto">
@@ -512,13 +512,13 @@ export function CheckoutPanel({
             onClick={() => printKotNow(false)}
           >
             <Printer className="h-4 w-4" />
-            {printKot.isPending ? t("Printing…") : phone ? t("KOT (Bluetooth)") : t("KOT (thermal)")}
+            {printKot.isPending ? t("Printingâ€¦") : phone ? t("KOT (Bluetooth)") : t("KOT (thermal)")}
           </Button>
           </div>
         </div>
         {!locked && (
           <p className="mt-2 rounded-lg bg-secondary/60 px-3 py-2 text-xs text-muted-foreground">
-            {t("No need to pay right now — use the buttons at the top to go back, and bill this one later from here or the Tables page.")}
+            {t("No need to pay right now â€” use the buttons at the top to go back, and bill this one later from here or the Tables page.")}
           </p>
         )}
       </div>
@@ -547,8 +547,8 @@ export function CheckoutPanel({
       {isDelivery && canManageDelivery && (
         <div className="flex flex-col gap-2 rounded-xl border border-border px-3 py-2">
           <p className="break-words text-xs font-medium text-muted-foreground">
-            {t("Delivery")} · {live?.deliveryStatus ? fmt.label(live.deliveryStatus.replace("_", " ")) : t("Unassigned")}
-            {live?.deliveryAddress ? ` · ${live.deliveryAddress}` : ""}
+            {t("Delivery")} Â· {live?.deliveryStatus ? fmt.label(live.deliveryStatus.replace("_", " ")) : t("Unassigned")}
+            {live?.deliveryAddress ? ` Â· ${live.deliveryAddress}` : ""}
           </p>
           {live?.deliveryStatus !== "DELIVERED" && live?.deliveryStatus !== "FAILED" && (
             <div className="flex flex-wrap items-center gap-2">
@@ -558,7 +558,7 @@ export function CheckoutPanel({
                 value={riderId}
                 onChange={(e) => setRiderId(e.target.value)}
               >
-                <option value="">{t("Assign rider…")}</option>
+                <option value="">{t("Assign riderâ€¦")}</option>
                 {(drivers ?? []).map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.name}{d.riderOnline ? "" : ` (${t("offline")})`}
@@ -619,7 +619,7 @@ export function CheckoutPanel({
       )}
 
       {/* Express checkout: discount/tip/loyalty/coupon/gift-card live behind
-          one expander so the common cash sale is Print → Complete payment.
+          one expander so the common cash sale is Print â†’ Complete payment.
           Any already-entered adjustment keeps the section open. */}
       <button
         type="button"
@@ -633,7 +633,7 @@ export function CheckoutPanel({
             <span className="ml-2 text-xs font-normal text-muted-foreground">{t("in use")}</span>
           )}
         </span>
-        <span aria-hidden>{adjustmentsOpen || !simpleMode ? "▾" : "▸"}</span>
+        <span aria-hidden>{adjustmentsOpen || !simpleMode ? "â–¾" : "â–¸"}</span>
       </button>
       {(adjustmentsOpen || !simpleMode) && (
       <div className="flex flex-col gap-5">
@@ -786,11 +786,11 @@ export function CheckoutPanel({
               disabled={!giftCardCode || checkingGiftCard}
               onClick={checkGiftCard}
             >
-              {checkingGiftCard ? t("Checking…") : t("Check")}
+              {checkingGiftCard ? t("Checkingâ€¦") : t("Check")}
             </Button>
           </div>
           {giftCardBalance !== null && (
-            <p className="text-xs text-success">{t("Balance {formatCurrency} — applying {formatCurrency2}", { formatCurrency: fmt.currency(giftCardBalance), formatCurrency2: fmt.currency(giftCardApplied) })}</p>
+            <p className="text-xs text-success">{t("Balance {formatCurrency} â€” applying {formatCurrency2}", { formatCurrency: fmt.currency(giftCardBalance), formatCurrency2: fmt.currency(giftCardApplied) })}</p>
           )}
         </div>
       )}
@@ -831,7 +831,7 @@ export function CheckoutPanel({
                 <p className="rounded-lg bg-success/10 px-3 py-2 text-base font-semibold tabular-nums text-success" role="status">{t("Change due {formatCurrency}", { formatCurrency: fmt.currency(plan.change) })}</p>
               )}
               {plan.valid && plan.partial && (
-                <p className="rounded-lg bg-warning/10 px-3 py-2 text-sm text-warning" role="status">{t("Part payment — {formatCurrency} will stay due and the table stays open.", { formatCurrency: fmt.currency(plan.balanceAfter) })}</p>
+                <p className="rounded-lg bg-warning/10 px-3 py-2 text-sm text-warning" role="status">{t("Part payment â€” {formatCurrency} will stay due and the table stays open.", { formatCurrency: fmt.currency(plan.balanceAfter) })}</p>
               )}
               {plan.clamped && (
                 <p className="text-xs text-muted-foreground" role="status">{t("{method} can only pay the balance ({formatCurrency}); only that will be charged.", { method: fmt.code(method), formatCurrency: fmt.currency(remainingDue) })}</p>
@@ -844,12 +844,12 @@ export function CheckoutPanel({
               {upiUri ? (
                 <>
                   <QRCodeSVG value={upiUri} size={176} level="M" marginSize={1} />
-                  <p className="text-xs font-medium text-[#17251d]">{t("Scan with any {scheme} app · {formatCurrency} pre-filled", { scheme: qrLabel, formatCurrency: fmt.currency(upiAmount) })}</p>
+                  <p className="text-xs font-medium text-[#17251d]">{t("Scan with any {scheme} app Â· {formatCurrency} pre-filled", { scheme: qrLabel, formatCurrency: fmt.currency(upiAmount) })}</p>
                   <p className="text-[11px] text-neutral-500">{t("Also shown on the customer display")}</p>
                 </>
               ) : (
                 <p className="text-center text-xs text-neutral-600">
-                  {t("No {scheme} payee set yet.", { scheme: qrLabel })} <Link href="/settings" className="font-medium underline">{t("Add it in Settings → Restaurant")}</Link> {t("to show a payment QR here.")}
+                  {t("No {scheme} payee set yet.", { scheme: qrLabel })} <Link href="/settings" className="font-medium underline">{t("Add it in Settings â†’ Restaurant")}</Link> {t("to show a payment QR here.")}
                 </p>
               )}
             </div>
@@ -874,7 +874,7 @@ export function CheckoutPanel({
             </div>
           </div>
           {split > 1 && bill && (
-            <p className="-mt-2 text-center text-xs text-muted-foreground">{t("{formatCurrency} each — enter each guest's share as a part payment, or collect separately and complete payment once for the whole table.", { formatCurrency: fmt.currency(round2(balance / split)) })}</p>
+            <p className="-mt-2 text-center text-xs text-muted-foreground">{t("{formatCurrency} each â€” enter each guest's share as a part payment, or collect separately and complete payment once for the whole table.", { formatCurrency: fmt.currency(round2(balance / split)) })}</p>
           )}
         </>
       )}
@@ -903,7 +903,7 @@ export function CheckoutPanel({
             title={t("Prints the bill on the thermal printer. Nothing is charged and the cash drawer stays shut.")}
           >
             <Printer className="h-4 w-4" />
-            {printUsb.isPending ? t("Printing…") : phone ? t("Print bill (Bluetooth)") : t("Print bill (thermal)")}
+            {printUsb.isPending ? t("Printingâ€¦") : phone ? t("Print bill (Bluetooth)") : t("Print bill (thermal)")}
           </Button>
         </div>
 
@@ -934,13 +934,13 @@ export function CheckoutPanel({
           onClick={handleCheckout}
         >
           {checkout.isPending
-            ? t("Processing…")
+            ? t("Processingâ€¦")
             : plan.partial
               ? partialLabel
               : plan.change > 0
-                ? t("Complete payment · change {formatCurrency}", { formatCurrency: fmt.currency(plan.change) })
+                ? t("Complete payment Â· change {formatCurrency}", { formatCurrency: fmt.currency(plan.change) })
                 : bill
-                  ? t("Complete payment · {formatCurrency}", { formatCurrency: fmt.currency(bill.totalDue) })
+                  ? t("Complete payment Â· {formatCurrency}", { formatCurrency: fmt.currency(bill.totalDue) })
                   : t("Complete payment")}
         </Button>
       </div>
@@ -968,7 +968,7 @@ function BillSummary({
   const fmt = useStaffFormat();
   const { t } = useI18n();
   if (!bill) {
-    return <p className="text-sm text-muted-foreground">{t("Pricing the bill…")}</p>;
+    return <p className="text-sm text-muted-foreground">{t("Pricing the billâ€¦")}</p>;
   }
   const source = bill.couponCode
     ? t("coupon {couponCode}", { couponCode: bill.couponCode })
@@ -984,7 +984,7 @@ function BillSummary({
         {bill.discountAmount > 0 && (
           <Row
             label={t("Discount{value}", { value: source ? ` (${source})` : "" })}
-            value={`− ${discountSummary(bill.discountPercent, bill.discountAmount, fmt.currency, (value) => fmt.percent(value, Number.isInteger(value) ? 0 : 2))}`}
+            value={`âˆ’ ${discountSummary(bill.discountPercent, bill.discountAmount, fmt.currency, (value) => fmt.percent(value, Number.isInteger(value) ? 0 : 2))}`}
             accent
           />
         )}
@@ -992,7 +992,7 @@ function BillSummary({
         {bill.loyaltyDiscountAmount > 0 && (
           <Row
             label={t("Loyalty ({loyaltyPointsRedeemed} pts)", { loyaltyPointsRedeemed: bill.loyaltyPointsRedeemed })}
-            value={`− ${fmt.currency(bill.loyaltyDiscountAmount)}`}
+            value={`âˆ’ ${fmt.currency(bill.loyaltyDiscountAmount)}`}
             accent
           />
         )}
@@ -1009,7 +1009,7 @@ function BillSummary({
           <Row label={t("Paid so far")} value={fmt.currency(bill.amountPaid)} />
         </dl>
       )}
-      {giftCardApplied > 0 && <Row label={t("Gift card")} value={`− ${fmt.currency(giftCardApplied)}`} accent />}
+      {giftCardApplied > 0 && <Row label={t("Gift card")} value={`âˆ’ ${fmt.currency(giftCardApplied)}`} accent />}
       <div className="mt-1 flex items-center justify-between">
         <span className="text-sm text-muted-foreground">{t("Balance due")}</span>
         <span className="text-base font-semibold tabular-nums text-foreground">

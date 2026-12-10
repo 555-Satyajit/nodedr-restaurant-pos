@@ -64,7 +64,7 @@ export function ProductGrid({
     <div className="flex h-full flex-col gap-4">
       <div className="flex flex-col gap-2 sm:flex-row">
         <Input
-          placeholder={t("Search menu…")}
+          placeholder={t("Search menuâ€¦")}
           aria-label={t("Search menu")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -167,7 +167,7 @@ export function ProductGrid({
                   {c && (
                     <>
                       <span className="block truncate">
-                        {c.isToday ? t("Today’s production cost") : t("Production cost ({toLocaleDateString}, not today)", { toLocaleDateString: new Date(`${c.costDate}T12:00:00`).toLocaleDateString(fmt.localeTag, { day: "numeric", month: "short" }) })}
+                        {c.isToday ? t("Todayâ€™s production cost") : t("Production cost ({toLocaleDateString}, not today)", { toLocaleDateString: new Date(`${c.costDate}T12:00:00`).toLocaleDateString(fmt.localeTag, { day: "numeric", month: "short" }) })}
                       </span>
                       <b className="tabular-nums text-foreground">{fmt.currency(c.costPerPortion)}</b>
                     </>

@@ -110,7 +110,7 @@ function PosPageInner() {
   // Customer identified by the typed phone number at cart stage; attached
   // to the order at creation and handed to checkout already selected.
   const [cartCustomer, setCartCustomer] = useState<Customer | null>(null);
-  // Digits whose identified customer the cashier explicitly removed (✕):
+  // Digits whose identified customer the cashier explicitly removed (âœ•):
   // order creation must skip phone linking for this exact number while
   // keeping it as guest contact detail. Cleared when a customer is
   // (re)attached, on tab switch, and on reset.
@@ -198,7 +198,7 @@ function PosPageInner() {
     existingOrders?.find((o) => o.id === selectedBillId) ?? existingOrders?.[0];
 
   // Adding items to an existing bill: that bill's customer (if any) is the
-  // identity — a cart-stage phone match must not attach to it silently.
+  // identity â€” a cart-stage phone match must not attach to it silently.
   const [seenExistingId, setSeenExistingId] = useState(existingOrder?.id ?? "");
   const existingIdNow = existingOrder?.id ?? "";
   if (existingIdNow !== seenExistingId) {
@@ -245,7 +245,7 @@ function PosPageInner() {
   const handleSelect = (item: MenuItem) => {
     const pause = pauseLabels.get(item.id);
     if (pause) {
-      toast.warning(`${item.name} · ${pause}`);
+      toast.warning(`${item.name} Â· ${pause}`);
       return;
     }
     if (item.modifierGroups.length > 0 || item.halfPrice != null || item.soldByWeight || (item.isCombo && item.comboMaxSelect > 0)) {
@@ -466,7 +466,7 @@ function PosPageInner() {
             setActiveOrder(order);
             setJustSent(true);
             setCartOpen(true);
-            toast.success(translate("Added to order #{orderNumber} — sent to kitchen", { orderNumber: order.orderNumber }));
+            toast.success(translate("Added to order #{orderNumber} â€” sent to kitchen", { orderNumber: order.orderNumber }));
           },
           onError: (err) => handleOrderError(err, translate("Could not add items")),
         },
@@ -593,7 +593,7 @@ function PosPageInner() {
   // the table grid only appears when the cashier picks Dine-in (or arrives
   // via ?tableId=...).
   // Click-to-order: for a fresh dine-in ticket, land on a visual table grid
-  // first — the rest of the flow (menu, cart, bill-or-add-more) is
+  // first â€” the rest of the flow (menu, cart, bill-or-add-more) is
   // unchanged once a table's picked. Takeaway orders and orders already
   // mid-flow (tableId set, or viewing/paying an order) skip straight past
   // it, same as arriving here from the Tables page's own "New order" link
@@ -619,7 +619,7 @@ function PosPageInner() {
           target="_blank"
           rel="noreferrer"
           className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-          title={translate("Opens the customer-facing screen in a new window — drag it to the second monitor")}
+          title={translate("Opens the customer-facing screen in a new window â€” drag it to the second monitor")}
         >
           <MonitorSmartphone className="h-3.5 w-3.5" />
           {translate("Customer display")}
@@ -677,7 +677,7 @@ function PosPageInner() {
                 <p className="text-sm font-medium text-foreground">
                   {justSent ? translate("Order #{orderNumber} sent to kitchen", { orderNumber: activeOrder.orderNumber }) : translate("Bill #{orderNumber}", { orderNumber: activeOrder.orderNumber })}
                   {orderType === "DINE_IN" && tableId && (
-                    <span className="font-normal text-muted-foreground"> · {tableLabel}</span>
+                    <span className="font-normal text-muted-foreground"> Â· {tableLabel}</span>
                   )}
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -759,10 +759,10 @@ function PosPageInner() {
           <span className="flex items-center gap-2 text-sm font-semibold">
             <ShoppingCart className="h-5 w-5" />
             {activeOrder
-              ? translate("Order #{orderNumber} — pay", { orderNumber: activeOrder.orderNumber })
+              ? translate("Order #{orderNumber} â€” pay", { orderNumber: activeOrder.orderNumber })
               : lines.length > 0
-                ? translate(lines.reduce((n, l) => n + l.quantity, 0) === 1 ? "View cart · 1 item" : "View cart · {reduce} items", { reduce: lines.reduce((n, l) => n + l.quantity, 0) })
-                : translate("Open bill #{orderNumber} — view", { orderNumber: (existingOrder?.orderNumber) ?? "" })}
+                ? translate(lines.reduce((n, l) => n + l.quantity, 0) === 1 ? "View cart Â· 1 item" : "View cart Â· {reduce} items", { reduce: lines.reduce((n, l) => n + l.quantity, 0) })
+                : translate("Open bill #{orderNumber} â€” view", { orderNumber: (existingOrder?.orderNumber) ?? "" })}
           </span>
           {!activeOrder && lines.length > 0 && (
             <span className="text-sm font-semibold tabular-nums" aria-live="polite">
