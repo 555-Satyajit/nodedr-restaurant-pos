@@ -13,7 +13,9 @@ never sees or stores card numbers, CVVs or any card data.
 | Cashfree Payments | IN | Hosted Payment Link | Same status, plus: the webhook body shape is taken from Cashfree's docs (which differ across API versions) and was not exercised live. Confirmation never depends on it: the server always re-reads the link from Cashfree, and the customer return page triggers that re-read too |
 | **Mercado Pago** | BR, MX, AR, CL, CO, PE, UY | Checkout Pro hosted page (cards, Pix, cash vouchers, wallet) + refunds | Implemented from the docs; unit-tested. **Not run against a Mercado Pago account.** The webhook signature layout (`id:<data.id>;request-id:<x-request-id>;ts:<ts>;`, HMAC-SHA256) follows the commonly documented scheme and was not confirmed on a docs page; a rejected webhook is harmless because the customer return page and polling also confirm the payment |
 | **OpenPix (Woovi)** | BR | Pix charge with QR + copy-and-paste code | Implemented from the docs; unit-tested. **Not run against a Woovi account.** Refunds are made in the Woovi dashboard. The webhook uses the documented HMAC-SHA1 `X-OpenPix-Signature` |
-| PayPal, Square, Adyen, Worldpay, Checkout.com, PayU, CCAvenue, BillDesk, PhonePe, Redsys, PAYCOMET, Mollie, Alipay, WeChat Pay, KOMOJU, GMO-PG, Moneris, Tyro, Conekta, Xendit, Midtrans, iyzico, PayTR, Moyasar, HyperPay, Toss Payments, PortOne, YooKassa, T-Bank, Datatrans, Payrexx | see Settings → Payments | none | **Listed for reference only. OrderRestro cannot take payments through them yet** and refuses to store credentials for them |
+| **Mollie** | NL, DE, FR, IT, ES, GB | Hosted checkout (iDEAL, cards, Bancontact, SEPA, ...) + refunds | Implemented from the docs; unit-tested. **Not run against a Mollie account.** Mollie's payment webhook is unsigned by design (it only names the payment); OrderRestro always re-reads the payment before settling. Two-decimal currencies only; refund status is not re-checked automatically |
+| **Moyasar** | SA | Hosted invoice page (mada, cards, Apple Pay, STC Pay) | Implemented from the docs; unit-tested. **Not run against a Moyasar account.** SAR only. The invoice callback's authenticity scheme is not documented where it could be read, so it is used only as a hint; the paid state is always read back from Moyasar. Refunds are made in Moyasar's dashboard. Live keys only work from your *Allowed IPs* list |
+| PayPal, Square, Adyen, Worldpay, Checkout.com, PayU, CCAvenue, BillDesk, PhonePe, Redsys, PAYCOMET, Alipay, WeChat Pay, KOMOJU, GMO-PG, Moneris, Tyro, Conekta, Xendit, Midtrans, iyzico, PayTR, HyperPay, Toss Payments, PortOne, YooKassa, T-Bank, Datatrans, Payrexx | see Settings → Payments | none | **Listed for reference only. OrderRestro cannot take payments through them yet** and refuses to store credentials for them |
 
 ### Country and currency are enforced, not just filtered
 
@@ -162,6 +164,7 @@ and watch Settings → Payments → Recent online payments show *Paid* with "Tes
 Countries are the 20 largest economies by nominal GDP: US, CN, DE, JP, IN, GB, FR, IT, CA, BR, RU, KR, AU, MX, ES, ID, NL, TR, SA, CH. Every one has at least two listed providers
 (`top20-catalog.spec.ts` keeps it that way). Vendor docs were read for Mercado Pago and OpenPix; the other new rows were
 chosen for being widely used local acquirers and have the vendor docs URL as their source, but their country
-availability and merchant requirements were **not** independently verified. **Next adapters worth building**
-(one adapter each unlocks several countries): Mollie (NL, DE, FR, IT, ES, GB), Square (US, CA, AU, GB, JP),
-Xendit (ID), Moyasar (SA), KOMOJU (JP), iyzico (TR), Toss Payments (KR).
+availability and merchant requirements were **not** independently verified. Mollie and Moyasar were added the same day. **Xendit was deliberately not built**: its API docs could not be read
+(callback token and field names unconfirmed) and its Invoice product is marked legacy in favour of Payment Sessions.
+**Next adapters worth building**: Square (US, CA, AU, GB, JP), Xendit once its current docs are available, KOMOJU (JP),
+iyzico (TR), Toss Payments (KR). China needs a mainland-China business entity; Russia is off by default.

@@ -294,15 +294,33 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
     notes: 'Pix only, BRL only. Test mode uses the separate Woovi sandbox.',
     sources: [S.openpix, S.openpixWh],
   },
+  {
+    key: 'mollie',
+    name: 'Mollie',
+    countries: ['NL', 'DE', 'FR', 'IT', 'ES', 'GB'],
+    integration:
+      'Hosted checkout (iDEAL, cards, Bancontact, SEPA, Satispay, Bizum)',
+    docsUrl: 'https://docs.mollie.com/reference/create-payment',
+    adapter: 'mollie',
+    notes:
+      'Methods shown depend on your Mollie profile. Zero-decimal currencies are not offered.',
+    sources: [
+      'https://docs.mollie.com/reference/create-payment',
+      'https://docs.mollie.com/docs/webhooks',
+    ],
+  },
+  {
+    key: 'moyasar',
+    name: 'Moyasar',
+    countries: ['SA'],
+    integration: 'Hosted invoice page (mada, cards, Apple Pay, STC Pay)',
+    docsUrl: 'https://docs.moyasar.com/api/invoices/01-create-invoice',
+    adapter: 'moyasar',
+    notes:
+      'SAR only. Add this server’s IP to your Moyasar Allowed IPs list before going Live.',
+    sources: ['https://docs.moyasar.com/api/invoices/01-create-invoice'],
+  },
   // ---- Researched, not yet integrated (reference only) -----------------------
-  ref(
-    'mollie',
-    'Mollie',
-    ['NL', 'DE', 'FR', 'IT', 'ES', 'GB'],
-    'Payments API / payment links',
-    'https://docs.mollie.com/reference/create-payment',
-    'Strong local methods: iDEAL (NL), Bancontact, SEPA, Satispay (IT), Bizum (ES).',
-  ),
   ref(
     'alipay',
     'Alipay (Ant Group)',
@@ -359,7 +377,8 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
     'Xendit',
     ['ID'],
     'Invoices (QRIS, virtual accounts, e-wallets)',
-    'https://docs.xendit.co/apidocs/create-invoice',
+    'https://docs.xendit.co/api-reference/',
+    'Not built: its docs could not be read (callback token and field names unconfirmed) and the Invoice product is marked legacy in favour of Payment Sessions. QRIS scan-to-pay works without it.',
   ),
   ref(
     'midtrans',
@@ -370,13 +389,6 @@ export const BUILTIN_CATALOG: CatalogSeed[] = [
   ),
   ref('iyzico', 'iyzico', ['TR'], 'Checkout form', 'https://docs.iyzico.com/'),
   ref('paytr', 'PayTR', ['TR'], 'iFrame / Link API', 'https://dev.paytr.com/'),
-  ref(
-    'moyasar',
-    'Moyasar',
-    ['SA'],
-    'Invoices / hosted (mada, Apple Pay, STC Pay)',
-    'https://docs.moyasar.com/',
-  ),
   ref(
     'hyperpay',
     'HyperPay',
