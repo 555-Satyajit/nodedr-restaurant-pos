@@ -55,7 +55,10 @@ describe('iyzico adapter', () => {
     expect(url).toBe(
       'https://sandbox-api.iyzipay.com/payment/iyzipos/checkoutform/initialize/auth/ecom',
     );
-    const body = JSON.parse(init.body as string) as Record<string, any>;
+    const body = JSON.parse(init.body as string) as {
+      basketItems: Record<string, unknown>[];
+      buyer: Record<string, unknown>;
+    };
     expect(body).toMatchObject({
       price: '125.50',
       paidPrice: '125.50',
