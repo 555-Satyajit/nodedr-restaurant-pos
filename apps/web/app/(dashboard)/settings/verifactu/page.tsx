@@ -57,7 +57,7 @@ function SettingsForm({ branchId, s }: { branchId: string; s: VerifactuSettings 
       </div>
 
       <div role="note" className="rounded-xl border border-border bg-muted/40 p-4 text-sm">
-        <strong>{t("Implemented, not certified.")}</strong> {t("OrderRestro has not been run against the live AEAT portal and Raktim Ranjit has not issued its DeclaraciÃ³n Responsable. Test with AEATâ€™s pre-production portal and ask your gestor before relying on it.")}
+        <strong>{t("Implemented, not certified.")}</strong> {t("OrderRestro has not been run against the live AEAT portal and Raktim Ranjit has not issued its Declaración Responsable. Test with AEAT’s pre-production portal and ask your gestor before relying on it.")}
       </div>
 
       {s.problems.length > 0 && (
@@ -117,13 +117,13 @@ function SettingsForm({ branchId, s }: { branchId: string; s: VerifactuSettings 
         <div>
           <h3 className="font-medium text-foreground">{t("Digital certificate")}</h3>
           <p className="text-sm text-muted-foreground">
-            {t("The companyâ€™s electronic certificate (.p12 or .pfx) is needed to report to AEAT. It is stored encrypted.")}
+            {t("The company’s electronic certificate (.p12 or .pfx) is needed to report to AEAT. It is stored encrypted.")}
           </p>
         </div>
         {s.hasCertificate ? (
           <p className="text-sm">
             {t("Loaded:")} <span className="font-mono text-xs">{s.certSubject}</span>
-            {s.certExpiresAt && <> {t("Â· expires {toLocaleDateString}", { toLocaleDateString: new Date(s.certExpiresAt).toLocaleDateString(fmt.localeTag) })}</>}
+            {s.certExpiresAt && <> {t("· expires {toLocaleDateString}", { toLocaleDateString: new Date(s.certExpiresAt).toLocaleDateString(fmt.localeTag) })}</>}
           </p>
         ) : (
           <p className="text-sm text-muted-foreground">{t("None uploaded yet. Records queue until one is.")}</p>
@@ -179,7 +179,7 @@ function Records({ branchId, s }: { branchId: string; s: VerifactuSettings }) {
           <p className="text-sm text-muted-foreground">
             {Object.entries(s.counts)
               .map(([k, n]) => `${n} ${fmt.label(STATUS_LABEL[k as VerifactuRecordRow["status"]] ?? k)}`)
-              .join(" Â· ") || t("No records yet.")}
+              .join(" · ") || t("No records yet.")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -276,7 +276,7 @@ export default function VerifactuPage() {
       <SettingsTabs />
       {country && country !== "ES" ? (
         <Card className="max-w-3xl p-6 text-sm">
-          {t("VERI*FACTU applies only to branches in Spain. Set this branchâ€™s country to Spain (and its tax regime to Spain â€“ IVA) under General to use it.")}
+          {t("VERI*FACTU applies only to branches in Spain. Set this branch’s country to Spain (and its tax regime to Spain – IVA) under General to use it.")}
         </Card>
       ) : isLoading || !data || !branchId ? (
         <Skeleton className="h-72 max-w-3xl rounded-xl" />

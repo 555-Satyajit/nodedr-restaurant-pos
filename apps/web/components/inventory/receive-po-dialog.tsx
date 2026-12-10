@@ -72,7 +72,7 @@ export function ReceivePoDialog({ branchId, po }: { branchId: string | null; po:
       },
       {
         onSuccess: () => {
-          toast.success(t("Goods receipt recorded â€” stock updated"));
+          toast.success(t("Goods receipt recorded — stock updated"));
           setOpen(false);
         },
         onError: (err) =>
@@ -92,7 +92,7 @@ export function ReceivePoDialog({ branchId, po }: { branchId: string | null; po:
             <DialogTitle>{t("Receive against {poNumber}", { poNumber: po.poNumber })}</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            {t("Enter what actually arrived â€” quantity and cost can differ from what was ordered. Each line becomes its own batch with a lot number and optional expiry date.")}
+            {t("Enter what actually arrived — quantity and cost can differ from what was ordered. Each line becomes its own batch with a lot number and optional expiry date.")}
           </p>
           <div className="flex flex-col gap-4">
             {rows.map((row, index) => (
@@ -136,7 +136,7 @@ export function ReceivePoDialog({ branchId, po }: { branchId: string | null; po:
           </div>
           <DialogFooter>
             <Button type="submit" disabled={!canSubmit || createGrn.isPending}>
-              {createGrn.isPending ? t("Recordingâ€¦") : t("Record goods receipt")}
+              {createGrn.isPending ? t("Recording…") : t("Record goods receipt")}
             </Button>
           </DialogFooter>
         </form>

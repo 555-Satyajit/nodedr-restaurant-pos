@@ -98,7 +98,7 @@ export default function WastePage() {
             <TableBody>
               {entries.map((w) => (
                 <TableRow key={w.id}>
-                  <TableCell className="whitespace-nowrap text-muted-foreground">{new Date(w.occurredAt).toLocaleString(fmt.localeTag)}{w.shift ? ` Â· ${w.shift}` : ""}</TableCell>
+                  <TableCell className="whitespace-nowrap text-muted-foreground">{new Date(w.occurredAt).toLocaleString(fmt.localeTag)}{w.shift ? ` · ${w.shift}` : ""}</TableCell>
                   <TableCell className="font-medium">{w.ingredient.name}<span className="block text-xs text-muted-foreground">{w.kind === "FINISHED" ? translate("Finished food") : translate("Ingredient")}</span></TableCell>
                   <TableCell className="text-right tabular-nums">{fmt.quantity(w.enteredQuantity)} {fmt.unit(w.enteredUnit)}</TableCell>
                   <TableCell>{translate(WASTE_REASONS.find((r) => r.value === w.reason)?.label ?? "")}{w.includedInProduction && <span className="block text-xs text-muted-foreground">{translate("Already in production")}</span>}{w.note && <span className="block text-xs text-muted-foreground">{w.note}</span>}{w.photoUrl && <a href={w.photoUrl} target="_blank" rel="noreferrer" className="block text-xs underline">{translate("View photo")}</a>}</TableCell>

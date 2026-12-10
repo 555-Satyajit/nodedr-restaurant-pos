@@ -33,7 +33,7 @@ export function KitchenTicketsCard({
       <div>
         <h2 className="text-[18px] font-medium text-foreground">{t("Kitchen tickets")}</h2>
         <p className="text-sm text-muted-foreground">
-          {t("Counter-service branches can turn kitchen tickets off completely: orders from every channel (POS, table QR, kiosk, online) become bills only â€” no KOT is created and nothing is sent to the Kitchen Display. That is the simple mode for takeaway counters: order, print the bill, take payment.")}
+          {t("Counter-service branches can turn kitchen tickets off completely: orders from every channel (POS, table QR, kiosk, online) become bills only — no KOT is created and nothing is sent to the Kitchen Display. That is the simple mode for takeaway counters: order, print the bill, take payment.")}
         </p>
       </div>
       <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
@@ -55,7 +55,7 @@ export function KitchenTicketsCard({
           <div className="flex flex-col gap-0.5">
             <Label htmlFor="kds-fast-flow">{t("Fast kitchen flow")}</Label>
             <p className="text-xs text-muted-foreground">
-              {t("On = a new ticket's main button is â€œStart cookingâ€, skipping the accept step (still recorded). Fewer taps per ticket. Off = the full New â†’ Accepted â†’ Preparing â†’ Ready â†’ Served steps.")}
+              {t("On = a new ticket's main button is “Start cooking”, skipping the accept step (still recorded). Fewer taps per ticket. Off = the full New → Accepted → Preparing → Ready → Served steps.")}
             </p>
           </div>
           <Switch

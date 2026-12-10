@@ -39,7 +39,7 @@ export default function SecurityPage() {
         <div>
           <h2 className="text-lg font-semibold text-foreground">{t("Two-factor authentication")}</h2>
           <p className="text-sm text-muted-foreground">
-            {t("Ask for a code from an authenticator app (Google Authenticator, Authy, 1Passwordâ€¦) every time you sign in with your password. PIN quick-login is turned off for your account while this is on.")}
+            {t("Ask for a code from an authenticator app (Google Authenticator, Authy, 1Password…) every time you sign in with your password. PIN quick-login is turned off for your account while this is on.")}
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function SecurityPage() {
           <div className="flex flex-col gap-3">
             <p className="text-sm font-medium text-foreground">{t("Two-factor authentication is on.")}</p>
             <p className="text-sm text-muted-foreground">
-              {t("Save these recovery codes somewhere safe. Each works once if you lose your phone. They wonâ€™t be shown again.")}
+              {t("Save these recovery codes somewhere safe. Each works once if you lose your phone. They won’t be shown again.")}
             </p>
             <div className="grid grid-cols-2 gap-2 rounded-xl bg-secondary p-4 font-mono text-sm">
               {recoveryCodes.map((c) => (
@@ -60,12 +60,12 @@ export default function SecurityPage() {
               <Button variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(recoveryCodes.join("\n")).then(() => toast.success(t("Copied")))}>
                 {t("Copy")}
               </Button>
-              <Button size="sm" onClick={() => setRecoveryCodes(null)}>{t("Iâ€™ve saved them")}</Button>
+              <Button size="sm" onClick={() => setRecoveryCodes(null)}>{t("I’ve saved them")}</Button>
             </div>
           </div>
         ) : status?.enabled ? (
           <div className="flex flex-col gap-3">
-            <p className="text-sm text-foreground">{(status.recoveryCodesLeft === 1 ? t("On Â· {recoveryCodesLeft} recovery code left", { recoveryCodesLeft: status.recoveryCodesLeft }) : t("On Â· {recoveryCodesLeft} recovery codes left", { recoveryCodesLeft: status.recoveryCodesLeft }))}</p>
+            <p className="text-sm text-foreground">{(status.recoveryCodesLeft === 1 ? t("On · {recoveryCodesLeft} recovery code left", { recoveryCodesLeft: status.recoveryCodesLeft }) : t("On · {recoveryCodesLeft} recovery codes left", { recoveryCodesLeft: status.recoveryCodesLeft }))}</p>
             {!confirmingDisable ? (
               <div>
                 <Button variant="outline" onClick={() => setConfirmingDisable(true)}>{t("Turn off")}</Button>
@@ -114,7 +114,7 @@ export default function SecurityPage() {
               <QRCodeSVG value={pending.otpauthUrl} size={168} />
             </div>
             <p className="text-xs text-muted-foreground">
-              {t("Canâ€™t scan? Enter this key manually:")} <span className="select-all font-mono text-foreground">{pending.secret}</span>
+              {t("Can’t scan? Enter this key manually:")} <span className="select-all font-mono text-foreground">{pending.secret}</span>
             </p>
             <div className="flex gap-2">
               <Input className="w-40" inputMode="numeric" autoComplete="one-time-code" placeholder="123456" value={code} onChange={(e) => setCode(e.target.value)} />

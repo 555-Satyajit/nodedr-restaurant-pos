@@ -161,7 +161,7 @@ export function CreateQuotationDialog({ branchId }: { branchId: string | null })
 
           <DialogFooter>
             <Button type="submit" disabled={!canSubmit || createQuotation.isPending}>
-              {createQuotation.isPending ? t("Savingâ€¦") : t("Save quotation")}
+              {createQuotation.isPending ? t("Saving…") : t("Save quotation")}
             </Button>
           </DialogFooter>
         </form>

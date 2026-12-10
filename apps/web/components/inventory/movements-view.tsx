@@ -109,7 +109,7 @@ export function MovementsView() {
                   <TableCell className="font-medium">{m.ingredient.name}</TableCell>
                   <TableCell><Badge variant="outline">{fmt.label(TYPES[m.type] ?? m.type)}</Badge></TableCell>
                   <TableCell className={`text-right tabular-nums ${Number(m.quantity) < 0 ? "text-destructive" : ""}`}>{Number(m.quantity) > 0 ? "+" : ""}{fmt.quantity(m.quantity)} {fmt.unit(m.ingredient.unit)}</TableCell>
-                  <TableCell className="text-muted-foreground">{m.locationId ? (placeName.get(m.locationId) ?? t("Place removed")) : "â€“"}</TableCell>
+                  <TableCell className="text-muted-foreground">{m.locationId ? (placeName.get(m.locationId) ?? t("Place removed")) : "–"}</TableCell>
                   <TableCell className="text-muted-foreground">{m.createdBy.name}{m.deviceId ? ` (${m.deviceId})` : ""}</TableCell>
                   <TableCell className="max-w-64 truncate text-muted-foreground" title={m.note ?? ""}>{m.note}</TableCell>
                 </TableRow>
@@ -129,7 +129,7 @@ export function MovementsView() {
             <DialogDescription>{mode === "receive" ? t("Record raw material that arrived.") : t("Correct a count. A reason is required and stock cannot go below zero.")}</DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-3">
-            <SearchSelect aria-label={t("Item")} value={item} onChange={(v) => { setItem(v); setUnit(""); }} placeholder={t("Search itemsâ€¦")} emptyText={t("No item matches")} options={stockItemOptions(t, fmt, items ?? [])} />
+            <SearchSelect aria-label={t("Item")} value={item} onChange={(v) => { setItem(v); setUnit(""); }} placeholder={t("Search items…")} emptyText={t("No item matches")} options={stockItemOptions(t, fmt, items ?? [])} />
             {mode === "adjust" && (
               <SearchSelect aria-label={t("Direction")} value={dir} onChange={(v) => v && setDir(v as "ADD" | "REMOVE")} options={[{ value: "REMOVE", label: t("Remove from stock") }, { value: "ADD", label: t("Add to stock") }]} />
             )}

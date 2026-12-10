@@ -70,7 +70,7 @@ export default function StockTakePage() {
           <p className="text-sm text-muted-foreground">{t("{count} item(s) counted, {count2} different from the system. Each difference is in the Stock journal as an adjustment.", { count: result.lines.length, count2: changed.length })}</p>
           {changed.length > 0 && (
             <ul className="flex flex-col gap-1 text-sm">
-              {changed.map((l) => (<li key={l.ingredientId} className="flex justify-between"><span>{l.name}</span><span className={`tabular-nums ${Number(l.difference) < 0 ? "text-destructive" : ""}`}>{l.expected} â†’ {fmt.quantity(l.counted)} {fmt.unit(l.unit)} ({Number(l.difference) > 0 ? "+" : ""}{fmt.quantity(l.difference)})</span></li>))}
+              {changed.map((l) => (<li key={l.ingredientId} className="flex justify-between"><span>{l.name}</span><span className={`tabular-nums ${Number(l.difference) < 0 ? "text-destructive" : ""}`}>{l.expected} → {fmt.quantity(l.counted)} {fmt.unit(l.unit)} ({Number(l.difference) > 0 ? "+" : ""}{fmt.quantity(l.difference)})</span></li>))}
             </ul>
           )}
           <div><Button onClick={() => setResult(null)}>{t("Start another count")}</Button></div>
@@ -107,7 +107,7 @@ export default function StockTakePage() {
                 <div className="grid grid-cols-[1fr_6rem_5rem] items-center gap-2 rounded-lg border border-border p-2 sm:grid-cols-[1fr_8rem_6rem_7rem]">
                   <div className="col-span-3 sm:col-span-1">
                     <p className="font-medium">{i.name}</p>
-                    <p className="text-xs text-muted-foreground">{i.storageLocation ?? t("No storage area")}{blind ? "" : ` Â· ${place ? `recorded here: ${placeLevel(i.id) ?? 0}` : `system: ${fmt.quantity(i.currentStock)}`} ${fmt.unit(i.unit)}`}</p>
+                    <p className="text-xs text-muted-foreground">{i.storageLocation ?? t("No storage area")}{blind ? "" : ` · ${place ? `recorded here: ${placeLevel(i.id) ?? 0}` : `system: ${fmt.quantity(i.currentStock)}`} ${fmt.unit(i.unit)}`}</p>
                   </div>
                   <Input aria-label={t("Counted {name}", { name: i.name })} inputMode="decimal" placeholder={t("Counted")} value={c.v} onChange={(e) => setCounts({ ...counts, [i.id]: { ...c, v: e.target.value } })} />
                   <select aria-label={t("Unit for {name}", { name: i.name })} className={selectClass} value={c.u || i.unit} onChange={(e) => setCounts({ ...counts, [i.id]: { ...c, u: e.target.value === i.unit ? "" : (e.target.value as IngredientUnit) } })}>
@@ -125,7 +125,7 @@ export default function StockTakePage() {
         <Input aria-label={t("Note")} className="max-w-xs" placeholder={t("Note (optional)")} value={note} onChange={(e) => setNote(e.target.value)} />
         <span className="text-sm text-muted-foreground">{t("{count} counted", { count: filled.length })}</span>
         {error && <span role="alert" className="text-sm text-destructive">{error}</span>}
-        <Button className="ml-auto" disabled={filled.length === 0 || take.isPending} onClick={submit}>{take.isPending ? t("Savingâ€¦") : t("Save count")}</Button>
+        <Button className="ml-auto" disabled={filled.length === 0 || take.isPending} onClick={submit}>{take.isPending ? t("Saving…") : t("Save count")}</Button>
       </div>
     </div>
   );

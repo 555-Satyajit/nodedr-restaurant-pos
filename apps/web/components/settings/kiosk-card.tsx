@@ -52,7 +52,7 @@ export function KioskCard({
       <div>
         <h2 className="text-[18px] font-medium text-foreground">{t("Customer kiosk")}</h2>
         <p className="text-sm text-muted-foreground">
-          {t("A full-screen, self-service ordering page for a customer-facing touchscreen. It shows only the menu and an order basket â€” no staff screens, no customer records. Orders go straight to the kitchen display; payment is taken separately at the counter.")}
+          {t("A full-screen, self-service ordering page for a customer-facing touchscreen. It shows only the menu and an order basket — no staff screens, no customer records. Orders go straight to the kitchen display; payment is taken separately at the counter.")}
         </p>
       </div>
 
@@ -84,7 +84,7 @@ export function KioskCard({
                     navigator.clipboard
                       .writeText(url)
                       .then(() => toast.success(t("Copied")))
-                      .catch(() => toast.error(t("Copy failed â€” select the address and copy it")))
+                      .catch(() => toast.error(t("Copy failed — select the address and copy it")))
                   }
                 >
                   <Copy className="h-4 w-4" />
@@ -111,7 +111,7 @@ export function KioskCard({
 
           <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
             <div className="flex flex-col gap-0.5">
-              <Label htmlFor="kiosk-dine-in">{t("Offer â€œEat hereâ€")}</Label>
+              <Label htmlFor="kiosk-dine-in">{t("Offer “Eat here”")}</Label>
               <p className="text-xs text-muted-foreground">
                 {t("If only one option is on, the kiosk skips the choice screen.")}
               </p>
@@ -124,7 +124,7 @@ export function KioskCard({
             />
           </div>
           <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
-            <Label htmlFor="kiosk-takeaway">{t("Offer â€œTake awayâ€")}</Label>
+            <Label htmlFor="kiosk-takeaway">{t("Offer “Take away”")}</Label>
             <Switch
               id="kiosk-takeaway"
               checked={branch.kioskTakeawayEnabled}

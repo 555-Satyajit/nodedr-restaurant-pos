@@ -54,9 +54,9 @@ export function AdjustStockDialog({
       <DialogContent className="sm:max-w-sm">
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <DialogHeader>
-            <DialogTitle>{t("Adjust stock â€” {name}", { name: ingredient.name })}</DialogTitle>
+            <DialogTitle>{t("Adjust stock — {name}", { name: ingredient.name })}</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-muted-foreground">{t("Current: {currentStock} {unit}. Use this only for stocktake corrections â€” receiving stock should go through a purchase order + GRN, and losses should go through the waste log.", { currentStock: ingredient.currentStock, unit: ingredient.unit })}</p>
+          <p className="text-sm text-muted-foreground">{t("Current: {currentStock} {unit}. Use this only for stocktake corrections — receiving stock should go through a purchase order + GRN, and losses should go through the waste log.", { currentStock: ingredient.currentStock, unit: ingredient.unit })}</p>
           <div className="flex flex-col gap-2">
             <Label htmlFor="adj-qty">{t("Quantity change")}</Label>
             <Input
@@ -82,7 +82,7 @@ export function AdjustStockDialog({
           </div>
           <DialogFooter>
             <Button type="submit" disabled={adjustStock.isPending}>
-              {adjustStock.isPending ? t("Savingâ€¦") : t("Save adjustment")}
+              {adjustStock.isPending ? t("Saving…") : t("Save adjustment")}
             </Button>
           </DialogFooter>
         </form>

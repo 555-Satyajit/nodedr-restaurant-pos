@@ -32,7 +32,7 @@ function Deliveries({ id }: { id: string }) {
               d.status === "FAILED" && "text-destructive",
               d.status === "PENDING" && "text-muted-foreground",
             )}
-          >{(d.attempts === 1 ? t("{code} Â· {attempts} attempt", { code: fmt.code(d.status), attempts: d.attempts }) : t("{code} Â· {attempts} attempts", { code: fmt.code(d.status), attempts: d.attempts }))}{d.lastError && ` Â· ${d.lastError}`}
+          >{(d.attempts === 1 ? t("{code} · {attempts} attempt", { code: fmt.code(d.status), attempts: d.attempts }) : t("{code} · {attempts} attempts", { code: fmt.code(d.status), attempts: d.attempts }))}{d.lastError && ` · ${d.lastError}`}
           </span>
         </li>
       ))}
@@ -65,13 +65,13 @@ export default function WebhooksPage() {
         <div>
           <h2 className="text-lg font-semibold text-foreground">{t("Webhooks")}</h2>
           <p className="text-sm text-muted-foreground">
-            {t("Send signed events to a URL when something happens â€” connect accounting, WhatsApp/SMS, payment or delivery tools through an automation service (n8n, Zapier, Make) or your own server.")}
+            {t("Send signed events to a URL when something happens — connect accounting, WhatsApp/SMS, payment or delivery tools through an automation service (n8n, Zapier, Make) or your own server.")}
           </p>
         </div>
 
         {secret && (
           <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
-            <p className="font-medium text-foreground">{t("Signing secret â€” copy it now, it wonâ€™t be shown again")}</p>
+            <p className="font-medium text-foreground">{t("Signing secret — copy it now, it won’t be shown again")}</p>
             <p className="mt-1 select-all break-all font-mono text-xs">{secret}</p>
             <div className="mt-2 flex gap-2">
               <Button size="sm" variant="outline" onClick={() => navigator.clipboard.writeText(secret).then(() => toast.success(t("Copied")))}>
@@ -132,7 +132,7 @@ export default function WebhooksPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className={cn("truncate font-mono text-sm", !h.isActive && "text-muted-foreground line-through")}>{h.url}</p>
-                  <p className="text-xs text-muted-foreground">{h.events.join(", ")}{h.description && ` Â· ${h.description}`}</p>
+                  <p className="text-xs text-muted-foreground">{h.events.join(", ")}{h.description && ` · ${h.description}`}</p>
                 </div>
                 <div className="flex gap-2">
                   <Button

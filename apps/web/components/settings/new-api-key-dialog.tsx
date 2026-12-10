@@ -6,7 +6,7 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-// Shown exactly once, right after creating a Staff or Integration API key â€”
+// Shown exactly once, right after creating a Staff or Integration API key —
 // the raw token is never retrievable again after this dialog closes (only
 // its masked lastFour is stored/shown from then on), so the copy action
 // here is the user's only chance to grab it.
@@ -26,7 +26,7 @@ export function NewApiKeyDialog({ token, onClose }: { token: string; onClose: ()
         <DialogHeader>
           <DialogTitle>{t("API key created")}</DialogTitle>
           <DialogDescription>
-            {t("Copy this key now â€” for security, it will not be shown again. If you lose it, revoke it and create a new one.")}
+            {t("Copy this key now — for security, it will not be shown again. If you lose it, revoke it and create a new one.")}
           </DialogDescription>
         </DialogHeader>
 

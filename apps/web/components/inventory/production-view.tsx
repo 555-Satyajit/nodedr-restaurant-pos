@@ -149,9 +149,9 @@ export function ProductionView({ embedded = false }: { embedded?: boolean }) {
                 <span className="font-semibold">{e.entryNo}</span>
                 <Badge variant={e.status === "POSTED" ? "default" : "outline"}>{STATUS_LABEL[e.status]}</Badge>
                 <span className="text-sm text-muted-foreground">{new Date(e.producedAt).toLocaleString()}</span>
-                {e.shift && <span className="text-sm text-muted-foreground">Â· {e.shift}</span>}
-                {e.location && <span className="text-sm text-muted-foreground">Â· {e.location}</span>}
-                {e.responsibleName && <span className="text-sm text-muted-foreground">Â· {e.responsibleName}</span>}
+                {e.shift && <span className="text-sm text-muted-foreground">· {e.shift}</span>}
+                {e.location && <span className="text-sm text-muted-foreground">· {e.location}</span>}
+                {e.responsibleName && <span className="text-sm text-muted-foreground">· {e.responsibleName}</span>}
               </div>
               <div className="grid gap-3 text-sm md:grid-cols-2">
                 <div>

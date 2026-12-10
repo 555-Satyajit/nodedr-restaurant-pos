@@ -83,8 +83,8 @@ function ConflictRow({ c }: { c: SyncConflict }) {
   return (
     <li className="flex flex-col gap-2 rounded-lg border p-3 text-sm">
       <p className="font-medium">{headline(t, c)}</p>
-      <p className="text-xs text-muted-foreground">{t("Found {toLocaleString}", { toLocaleString: new Date(c.createdAt).toLocaleString(fmt.localeTag) })}{c.loserTs ? t(" Â· saved version edited {toLocaleString}", { toLocaleString: new Date(c.loserTs).toLocaleString(fmt.localeTag) }) : ""}
-        {c.winnerTs ? t(" Â· current version edited {toLocaleString}", { toLocaleString: new Date(c.winnerTs).toLocaleString(fmt.localeTag) }) : ""}
+      <p className="text-xs text-muted-foreground">{t("Found {toLocaleString}", { toLocaleString: new Date(c.createdAt).toLocaleString(fmt.localeTag) })}{c.loserTs ? t(" · saved version edited {toLocaleString}", { toLocaleString: new Date(c.loserTs).toLocaleString(fmt.localeTag) }) : ""}
+        {c.winnerTs ? t(" · current version edited {toLocaleString}", { toLocaleString: new Date(c.winnerTs).toLocaleString(fmt.localeTag) }) : ""}
       </p>
       {diff.length > 0 && (
         <table className="w-full text-left text-xs">
@@ -179,10 +179,10 @@ export function SyncPeersCard() {
         <ul className="flex flex-col gap-2 text-sm">
           {data.map((p) => (
             <li key={p.deviceId} className="flex flex-wrap items-center gap-2 rounded-lg border p-3">
-              <code className="text-xs">{p.deviceId.slice(0, 10)}â€¦</code>
+              <code className="text-xs">{p.deviceId.slice(0, 10)}…</code>
               {p.revokedAt && <Badge variant="destructive">{t("Removed")}</Badge>}
               <span className="text-muted-foreground">{t("last seen {when}", { when: when(p.lastSeenAt) })}</span>
-              <span className="text-muted-foreground">{t("Â· last upload {when}", { when: when(p.lastPushAt) })}</span>
+              <span className="text-muted-foreground">{t("· last upload {when}", { when: when(p.lastPushAt) })}</span>
               <Button
                 size="sm"
                 variant="outline"

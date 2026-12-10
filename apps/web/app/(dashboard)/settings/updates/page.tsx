@@ -37,7 +37,7 @@ function pollUntilBackUp(t: Translate, onFailed: () => void, onDone: () => void)
     if (Date.now() - start > timeoutMs) {
       clearInterval(interval);
       onFailed();
-      toast.error(t("Still not back after 10 minutes â€” check the server directly."));
+      toast.error(t("Still not back after 10 minutes — check the server directly."));
       return;
     }
     try {
@@ -142,7 +142,7 @@ export default function UpdatesPage() {
             onClick={() => refetch()}
             disabled={isFetching}
           >
-            {isFetching ? t("Checkingâ€¦") : t("Check for update")}
+            {isFetching ? t("Checking…") : t("Check for update")}
           </Button>
         </div>
 
@@ -175,7 +175,7 @@ export default function UpdatesPage() {
 
             {data.currentVersion === "dev" && (
               <p className="text-sm text-muted-foreground">
-                {t("Running a dev build â€” version comparison isn't meaningful here.")}
+                {t("Running a dev build — version comparison isn't meaningful here.")}
               </p>
             )}
 
@@ -200,7 +200,7 @@ export default function UpdatesPage() {
                 disabled={applying}
                 onClick={() => setConfirmOpen(true)}
               >
-                {applying ? t("Updatingâ€¦") : t("Update now")}
+                {applying ? t("Updating…") : t("Update now")}
               </Button>
             )}
           </div>
@@ -212,7 +212,7 @@ export default function UpdatesPage() {
           <DialogHeader>
             <DialogTitle>{t("Update and restart the application?")}</DialogTitle>
             <DialogDescription>
-              {t("This pulls the latest release and rebuilds/restarts every service. The app will be briefly unreachable while it restarts â€” this page will reload automatically once it's back.")}
+              {t("This pulls the latest release and rebuilds/restarts every service. The app will be briefly unreachable while it restarts — this page will reload automatically once it's back.")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

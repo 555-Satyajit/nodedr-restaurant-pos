@@ -16,7 +16,7 @@ import { ApiError } from "@/lib/api";
 
 const ALL_LOCATIONS = "__all__";
 
-// Conditional mount, not open-prop + reset-effect â€” same pattern as
+// Conditional mount, not open-prop + reset-effect — same pattern as
 // RestoreBackupDialog/CreateRoleDialog, so form state always starts fresh.
 export function CreateIntegrationKeyDialog({
   onClose,
@@ -121,7 +121,7 @@ export function CreateIntegrationKeyDialog({
               {t("Cancel")}
             </Button>
             <Button type="submit" disabled={createKey.isPending}>
-              {createKey.isPending ? t("Creatingâ€¦") : t("Create key")}
+              {createKey.isPending ? t("Creating…") : t("Create key")}
             </Button>
           </DialogFooter>
         </form>

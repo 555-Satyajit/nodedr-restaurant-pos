@@ -42,7 +42,7 @@ const STATUS_VARIANT: Record<BackupStatusValue, "outline" | "secondary" | "destr
 };
 
 function formatBytes(fmt: StaffFormat, bytes: number | null): string {
-  if (bytes === null) return "â€”";
+  if (bytes === null) return "—";
   if (bytes < 1024 * 1024) return `${fmt.number((bytes / 1024), 1)} KB`;
   return `${fmt.number((bytes / (1024 * 1024)), 1)} MB`;
 }
@@ -253,10 +253,10 @@ export default function BackupPage() {
               <div>
                 <p className="break-all text-foreground">
                   {status.bucket}{" "}
-                  <span className="text-muted-foreground">Â· {status.endpoint}</span>
+                  <span className="text-muted-foreground">· {status.endpoint}</span>
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {t("backup.maskedKey", { key: status.accessKeyIdMasked ?? "â€”" })} Â·{" "}
+                  {t("backup.maskedKey", { key: status.accessKeyIdMasked ?? "—" })} ·{" "}
                   {t(status.source === "environment" ? "backup.envSource" : "backup.dbSource")}
                 </p>
               </div>

@@ -119,7 +119,7 @@ export function VoucherAddItemDialog({ branchId, kind, existing, open, onOpenCha
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>{t("Cancel")}</Button>
-            <Button type="submit" disabled={busy}>{busy ? t("Addingâ€¦") : existing ? t("Put on POS menu") : finished ? t("Add menu item") : t("Add inventory item")}</Button>
+            <Button type="submit" disabled={busy}>{busy ? t("Adding…") : existing ? t("Put on POS menu") : finished ? t("Add menu item") : t("Add inventory item")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

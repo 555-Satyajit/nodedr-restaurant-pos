@@ -77,7 +77,7 @@ export function AddSupplierDialog({ branchId }: { branchId: string | null }) {
           </div>
           <DialogFooter>
             <Button type="submit" disabled={createSupplier.isPending}>
-              {createSupplier.isPending ? t("Addingâ€¦") : t("Add supplier")}
+              {createSupplier.isPending ? t("Adding…") : t("Add supplier")}
             </Button>
           </DialogFooter>
         </form>

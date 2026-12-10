@@ -130,14 +130,14 @@ export function AddIngredientDialog({ branchId }: { branchId: string | null }) {
                 <select aria-label={t("Unit")} className={`${selectClass} w-24`} value={c.unit} onChange={(e) => setConvs(convs.map((x, j) => (j === i ? { ...x, unit: e.target.value as IngredientUnit } : x)))}>
                   {UNITS.filter((u) => u !== unit).map((u) => (<option key={u} value={u}>{fmt.unit(u)}</option>))}
                 </select>
-                <Button type="button" variant="ghost" size="icon-sm" aria-label={t("Remove conversion")} onClick={() => setConvs(convs.filter((_, j) => j !== i))}>Ã—</Button>
+                <Button type="button" variant="ghost" size="icon-sm" aria-label={t("Remove conversion")} onClick={() => setConvs(convs.filter((_, j) => j !== i))}>×</Button>
               </div>
             ))}
             <div><Button type="button" variant="ghost" size="sm" onClick={() => setConvs([...convs, { unit: UNITS.find((u) => u !== unit) ?? "G", per: "" }])}>{t("+ Add a unit")}</Button></div>
           </div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <DialogFooter>
-            <Button type="submit" disabled={createIngredient.isPending}>{createIngredient.isPending ? t("Addingâ€¦") : t("Add item")}</Button>
+            <Button type="submit" disabled={createIngredient.isPending}>{createIngredient.isPending ? t("Adding…") : t("Add item")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

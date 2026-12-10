@@ -66,7 +66,7 @@ function LeaveRequestCard({ branchId }: { branchId: string | null }) {
         <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
           {mine.slice(0, 5).map((l) => (
             <li key={l.id}>
-              {fmt.day(l.startDate)} â†’ {fmt.day(l.endDate)} Â· {fmt.code(l.type)} Â· {fmt.code(l.status)}
+              {fmt.day(l.startDate)} → {fmt.day(l.endDate)} · {fmt.code(l.type)} · {fmt.code(l.status)}
             </li>
           ))}
         </ul>
@@ -137,7 +137,7 @@ export default function AttendancePage() {
                 <div key={r.id} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
                   <span className="font-medium text-foreground">{r.user.name}</span>
                   <span className="text-muted-foreground">
-                    {time(fmt, r.clockInAt)} â€“ {r.clockOutAt ? time(fmt, r.clockOutAt) : t("on shift")} Â·{" "}
+                    {time(fmt, r.clockInAt)} – {r.clockOutAt ? time(fmt, r.clockOutAt) : t("on shift")} ·{" "}
                     {duration(r.clockInAt, r.clockOutAt)}
                   </span>
                 </div>

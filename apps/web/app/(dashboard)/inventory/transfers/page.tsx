@@ -85,7 +85,7 @@ export default function TransfersPage() {
             <div className="flex flex-col gap-1">
               <label htmlFor="tr-ing" className="text-xs text-muted-foreground">{translate("Ingredient (this branch)")}</label>
               <select id="tr-ing" className={selectCls} value={ingredientId} onChange={(e) => setIngredient(e.target.value)}>
-                <option value="">{translate("Chooseâ€¦")}</option>
+                <option value="">{translate("Choose…")}</option>
                 {ingredients?.map((i) => <option key={i.id} value={i.id}>{i.name} ({fmt.quantity(i.currentStock)} {fmt.unit(i.unit)})</option>)}
               </select>
             </div>
@@ -96,7 +96,7 @@ export default function TransfersPage() {
             <div className="flex flex-col gap-1">
               <label htmlFor="tr-to" className="text-xs text-muted-foreground">{translate("To branch")}</label>
               <select id="tr-to" className={selectCls} value={toBranchId} onChange={(e) => setTo(e.target.value)}>
-                <option value="">{translate("Chooseâ€¦")}</option>
+                <option value="">{translate("Choose…")}</option>
                 {data?.branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
               </select>
             </div>
@@ -105,7 +105,7 @@ export default function TransfersPage() {
               <Input id="tr-note" className="w-52" maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} />
             </div>
             <Button disabled={!ingredientId || !toBranchId || !(Number(quantity) > 0) || send.isPending} onClick={() => send.mutate()}>
-              {send.isPending ? translate("Movingâ€¦") : translate("Transfer")}
+              {send.isPending ? translate("Moving…") : translate("Transfer")}
             </Button>
           </div>
         )}

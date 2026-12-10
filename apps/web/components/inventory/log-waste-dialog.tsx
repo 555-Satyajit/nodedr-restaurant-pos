@@ -89,7 +89,7 @@ export function LogWasteDialog({ branchId }: { branchId: string | null }) {
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="w-item">{t("Item")}</Label>
             <select id="w-item" className={selectClass} value={item} onChange={(e) => { setItem(e.target.value); setUnit(""); setProdId(""); }} required>
-              <option value="">{t("Chooseâ€¦")}</option>
+              <option value="">{t("Choose…")}</option>
               <optgroup label={t("Finished food")}>{(items ?? []).filter((i) => i.kind === "PREPARED").map((i) => (<option key={i.id} value={i.id}>{i.name}</option>))}</optgroup>
               <optgroup label={t("Ingredients")}>{(items ?? []).filter((i) => i.kind === "PURCHASED").map((i) => (<option key={i.id} value={i.id}>{i.name}</option>))}</optgroup>
             </select>
@@ -113,13 +113,13 @@ export function LogWasteDialog({ branchId }: { branchId: string | null }) {
             <label className="flex items-center gap-2 text-sm"><input type="radio" checked={inProd} onChange={() => setInProd(true)} /> {t("Yes, the batch simply made less (stock is not changed again)")}</label>
             {inProd && (
               <select aria-label={t("Production entry")} className={selectClass} value={prodId} onChange={(e) => setProdId(e.target.value)} required>
-                <option value="">{t("Choose the production entryâ€¦")}</option>
-                {candidates.map((c) => (<option key={c.id} value={c.id}>{c.entryNo} Â· {new Date(c.producedAt).toLocaleDateString(fmt.localeTag)}</option>))}
+                <option value="">{t("Choose the production entry…")}</option>
+                {candidates.map((c) => (<option key={c.id} value={c.id}>{c.entryNo} · {new Date(c.producedAt).toLocaleDateString(fmt.localeTag)}</option>))}
               </select>
             )}
           </fieldset>
           {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
-          <DialogFooter><Button type="submit" disabled={create.isPending || uploading || !item}>{create.isPending || uploading ? t("Savingâ€¦") : t("Record waste")}</Button></DialogFooter>
+          <DialogFooter><Button type="submit" disabled={create.isPending || uploading || !item}>{create.isPending || uploading ? t("Saving…") : t("Record waste")}</Button></DialogFooter>
         </form>
       </DialogContent>
     </Dialog>

@@ -71,15 +71,15 @@ export function StatusBadge({ status }: { status: JournalStatus }) {
   );
 }
 
-function Lines({ lines, sign }: { lines: JournalRow["out"]; sign: "âˆ’" | "+" }) {
+function Lines({ lines, sign }: { lines: JournalRow["out"]; sign: "−" | "+" }) {
   const fmt = useStaffFormat();
   const { t } = useI18n();
-  if (!lines.length) return <span className="text-muted-foreground">â€“</span>;
+  if (!lines.length) return <span className="text-muted-foreground">–</span>;
   const shown = lines.slice(0, 2);
   return (
     <span className="flex flex-col">
       {shown.map((l, i) => (
-        <span key={i} className="truncate"><span className={cn("tabular-nums", sign === "âˆ’" ? "text-destructive" : "text-success")}>{sign}{fmt.quantity(l.quantity)} {fmt.unit(l.unit)}</span> {l.name}</span>
+        <span key={i} className="truncate"><span className={cn("tabular-nums", sign === "−" ? "text-destructive" : "text-success")}>{sign}{fmt.quantity(l.quantity)} {fmt.unit(l.unit)}</span> {l.name}</span>
       ))}
       {lines.length > 2 && <span className="text-xs text-muted-foreground">+{lines.length - 2} {t("more")}</span>}
     </span>
@@ -126,7 +126,7 @@ export function JournalList({ branchId, onNew, onEdit, onEditProduction, notice 
           <div className="relative flex-1">
             <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Label htmlFor="sj-search" className="sr-only">{translate("Search by reference or item")}</Label>
-            <Input id="sj-search" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={translate("Search reference (SJ-â€¦, PR-â€¦) or item")} className="h-10 pl-9" />
+            <Input id="sj-search" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={translate("Search reference (SJ-…, PR-…) or item")} className="h-10 pl-9" />
           </div>
           {filtered && <Button variant="ghost" size="sm" onClick={clear}><X aria-hidden className="size-4" /> {translate("Clear filters")}</Button>}
           <a href={csvUrl("journal/entries.csv", branchId, filters)} download className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">{translate("Export CSV")}</a>
@@ -144,7 +144,7 @@ export function JournalList({ branchId, onNew, onEdit, onEditProduction, notice 
       </div>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground" aria-live="polite">
-        <span>{rows ? (rows.length === 1 ? translate("{count} entry{value2}", { count: rows.length, value2: drafts ? (drafts === 1 ? translate(" Â· {drafts} draft not posted", { drafts }) : translate(" Â· {drafts} drafts not posted", { drafts })) : "" }) : translate("{count} entries{value2}", { count: rows.length, value2: drafts ? (drafts === 1 ? translate(" Â· {drafts} draft not posted", { drafts }) : translate(" Â· {drafts} drafts not posted", { drafts })) : "" })) : ""}{isFetching && rows ? translate(" Â· updatingâ€¦") : ""}</span>
+        <span>{rows ? (rows.length === 1 ? translate("{count} entry{value2}", { count: rows.length, value2: drafts ? (drafts === 1 ? translate(" · {drafts} draft not posted", { drafts }) : translate(" · {drafts} drafts not posted", { drafts })) : "" }) : translate("{count} entries{value2}", { count: rows.length, value2: drafts ? (drafts === 1 ? translate(" · {drafts} draft not posted", { drafts }) : translate(" · {drafts} drafts not posted", { drafts })) : "" })) : ""}{isFetching && rows ? translate(" · updating…") : ""}</span>
         {rows && rows.length >= 300 && <span>{translate("Showing the first 300; narrow the dates to see more.")}</span>}
       </div>
 
@@ -185,13 +185,13 @@ export function JournalList({ branchId, onNew, onEdit, onEditProduction, notice 
                       <button type="button" className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline" onClick={(e) => { e.stopPropagation(); setOpen({ id: r.id, kind: r.kind }); }}>{r.entryNo}</button>
                       <span className={cn("mt-1 block w-fit rounded px-1.5 py-0.5 text-[11px] font-medium", KIND_TONE[r.kind])}>{fmt.label(KIND_LABEL[r.kind])}</span>
                     </td>
-                    <td className="px-3 py-2.5"><Lines lines={r.out} sign="âˆ’" /></td>
+                    <td className="px-3 py-2.5"><Lines lines={r.out} sign="−" /></td>
                     <td className="px-3 py-2.5">
                       {r.kind === "TRANSFER" ? (
                         <span className="flex flex-col">{r.in.slice(0, 2).map((l, i) => <span key={i} className="flex items-center gap-1 truncate"><ArrowRight aria-hidden className="size-3.5 shrink-0" />{l.place}</span>)}</span>
                       ) : <Lines lines={r.in} sign="+" />}
                     </td>
-                    <td className="px-3 py-2.5 text-right tabular-nums">{money(fmt, r.value) ?? <span className="text-muted-foreground">â€“</span>}</td>
+                    <td className="px-3 py-2.5 text-right tabular-nums">{money(fmt, r.value) ?? <span className="text-muted-foreground">–</span>}</td>
                     <td className="px-3 py-2.5"><StatusBadge status={r.status} /></td>
                   </tr>
                 ))}
@@ -213,9 +213,9 @@ export function JournalList({ branchId, onNew, onEdit, onEditProduction, notice 
                     <span className={cn("rounded px-1.5 py-0.5 text-[11px] font-medium", KIND_TONE[r.kind])}>{fmt.label(KIND_LABEL[r.kind])}</span>
                     <span className="ml-auto"><StatusBadge status={r.status} /></span>
                   </span>
-                  <span className="text-xs text-muted-foreground">{fmtDate(fmt, r.date)}{r.places.length ? ` Â· ${r.places.join(", ")}` : ""}</span>
+                  <span className="text-xs text-muted-foreground">{fmtDate(fmt, r.date)}{r.places.length ? ` · ${r.places.join(", ")}` : ""}</span>
                   <span className="grid grid-cols-2 gap-2">
-                    <Lines lines={r.out} sign="âˆ’" />
+                    <Lines lines={r.out} sign="−" />
                     {r.kind === "TRANSFER" ? <span className="text-muted-foreground">{translate("to {join}", { join: [...new Set(r.in.map((l) => l.place))].join(", ") })}</span> : <Lines lines={r.in} sign="+" />}
                   </span>
                 </button>
@@ -273,7 +273,7 @@ function ReverseDialog({ title, description, open, onClose, onConfirm, pending, 
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={pending}>{t("Keep it")}</Button>
-          <Button variant="destructive" disabled={reason.trim().length < 3 || pending} onClick={() => onConfirm(reason.trim())}>{pending ? t("Reversingâ€¦") : t("Reverse entry")}</Button>
+          <Button variant="destructive" disabled={reason.trim().length < 3 || pending} onClick={() => onConfirm(reason.trim())}>{pending ? t("Reversing…") : t("Reverse entry")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -298,7 +298,7 @@ function JournalDetails({ branchId, id, onClose, onEdit }: { branchId: string | 
     <Sheet open onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-xl data-[side=right]:sm:max-w-xl">
         <SheetHeader className="border-b border-border p-4">
-          <SheetTitle className="flex flex-wrap items-center gap-2 pr-8">{e?.entryNo ?? t("Loadingâ€¦")}{e && <StatusBadge status={e.status} />}</SheetTitle>
+          <SheetTitle className="flex flex-wrap items-center gap-2 pr-8">{e?.entryNo ?? t("Loading…")}{e && <StatusBadge status={e.status} />}</SheetTitle>
           <SheetDescription>{typeMeta ? `${typeMeta.label}. ${fmt.label(STATUS_HELP[e!.status])}.` : " "}</SheetDescription>
         </SheetHeader>
         {isLoading ? (
@@ -322,7 +322,7 @@ function JournalDetails({ branchId, id, onClose, onEdit }: { branchId: string | 
                   <li key={l.id} className="flex flex-col gap-1 px-3 py-2.5">
                     <div className="flex items-baseline gap-2">
                       <span className="min-w-0 flex-1 font-medium">{l.ingredient.name}</span>
-                      <span className={cn("tabular-nums", e.type === "TRANSFER" ? "" : l.direction === "OUT" ? "text-destructive" : "text-success")}>{e.type === "TRANSFER" ? "" : l.direction === "OUT" ? "âˆ’" : "+"}{fmt.quantity(l.enteredQuantity)} {fmt.unit(l.enteredUnit)}</span>
+                      <span className={cn("tabular-nums", e.type === "TRANSFER" ? "" : l.direction === "OUT" ? "text-destructive" : "text-success")}>{e.type === "TRANSFER" ? "" : l.direction === "OUT" ? "−" : "+"}{fmt.quantity(l.enteredQuantity)} {fmt.unit(l.enteredUnit)}</span>
                     </div>
                     <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
                       {e.type === "TRANSFER" && <span className="flex items-center gap-1">{l.fromLocationName ?? t("Not yet placed")} <ArrowRight aria-label={t("to")} className="size-3" /> {l.toLocationName}</span>}
@@ -363,7 +363,7 @@ function JournalDetails({ branchId, id, onClose, onEdit }: { branchId: string | 
               {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDialog(null)} disabled={busy}>{t("Not yet")}</Button>
-                <Button autoFocus disabled={busy} onClick={() => act.post.mutate(e.id, { onSuccess: () => { setDialog(null); setDone(t("{entryNo} posted. Stock is updated.", { entryNo: e.entryNo })); }, onError: fail })}>{busy ? t("Postingâ€¦") : t("Post and update stock")}</Button>
+                <Button autoFocus disabled={busy} onClick={() => act.post.mutate(e.id, { onSuccess: () => { setDialog(null); setDone(t("{entryNo} posted. Stock is updated.", { entryNo: e.entryNo })); }, onError: fail })}>{busy ? t("Posting…") : t("Post and update stock")}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -373,7 +373,7 @@ function JournalDetails({ branchId, id, onClose, onEdit }: { branchId: string | 
               {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDialog(null)} disabled={busy}>{t("Keep it")}</Button>
-                <Button variant="destructive" disabled={busy} onClick={() => act.remove.mutate(e.id, { onSuccess: onClose, onError: fail })}>{busy ? t("Deletingâ€¦") : t("Delete draft")}</Button>
+                <Button variant="destructive" disabled={busy} onClick={() => act.remove.mutate(e.id, { onSuccess: onClose, onError: fail })}>{busy ? t("Deleting…") : t("Delete draft")}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -412,7 +412,7 @@ function ProductionDetails({ branchId, id, onClose, onEdit }: { branchId: string
     <Sheet open onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-xl data-[side=right]:sm:max-w-xl">
         <SheetHeader className="border-b border-border p-4">
-          <SheetTitle className="flex flex-wrap items-center gap-2 pr-8">{e?.entryNo ?? t("Loadingâ€¦")}{e && <StatusBadge status={e.status} />}</SheetTitle>
+          <SheetTitle className="flex flex-wrap items-center gap-2 pr-8">{e?.entryNo ?? t("Loading…")}{e && <StatusBadge status={e.status} />}</SheetTitle>
           <SheetDescription>{t("Production: ingredients used and products made.")}</SheetDescription>
         </SheetHeader>
         {isLoading ? (
@@ -425,7 +425,7 @@ function ProductionDetails({ branchId, id, onClose, onEdit }: { branchId: string
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <div><dt className="text-xs text-muted-foreground">{t("Made at")}</dt><dd>{fmtDate(fmt, e.producedAt)}</dd></div>
               <div><dt className="text-xs text-muted-foreground">{t("Batch cost")}</dt><dd className="tabular-nums">{money(fmt, e.totalCost) ?? t("Not costed")}</dd></div>
-              {(e.shift || e.location) && <div><dt className="text-xs text-muted-foreground">{t("Shift / place")}</dt><dd>{[e.shift, e.location].filter(Boolean).join(" Â· ")}</dd></div>}
+              {(e.shift || e.location) && <div><dt className="text-xs text-muted-foreground">{t("Shift / place")}</dt><dd>{[e.shift, e.location].filter(Boolean).join(" · ")}</dd></div>}
               {e.batchRef && <div><dt className="text-xs text-muted-foreground">{t("Batch ref.")}</dt><dd>{e.batchRef}</dd></div>}
               {e.notes && <div className="col-span-2"><dt className="text-xs text-muted-foreground">{t("Narration")}</dt><dd>{e.notes}</dd></div>}
               {e.voidReason && <div className="col-span-2"><dt className="text-xs text-muted-foreground">{t("Reversed because")}</dt><dd>{e.voidReason}</dd></div>}
@@ -439,7 +439,7 @@ function ProductionDetails({ branchId, id, onClose, onEdit }: { branchId: string
                   {e.lines.filter((l) => l.role === role).map((l) => (
                     <li key={l.id} className="flex flex-wrap items-baseline gap-x-2 px-3 py-2.5">
                       <span className="min-w-0 flex-1 font-medium">{l.ingredient.name}{l.locationName && <span className="block text-xs font-normal text-muted-foreground">{role === "INPUT" ? t("from") : t("into")} {l.locationName}</span>}</span>
-                      <span className={cn("tabular-nums", role === "INPUT" ? "text-destructive" : "text-success")}>{role === "INPUT" ? "âˆ’" : "+"}{fmt.quantity(l.enteredQuantity)} {fmt.unit(l.enteredUnit)}</span>
+                      <span className={cn("tabular-nums", role === "INPUT" ? "text-destructive" : "text-success")}>{role === "INPUT" ? "−" : "+"}{fmt.quantity(l.enteredQuantity)} {fmt.unit(l.enteredUnit)}</span>
                       {role === "OUTPUT" && Number(l.rejectedQuantity) > 0 && <span className="w-full text-xs text-muted-foreground">{t("{rejectedQuantity} rejected (not stocked)", { rejectedQuantity: l.rejectedQuantity })}</span>}
                     </li>
                   ))}
@@ -473,7 +473,7 @@ function ProductionDetails({ branchId, id, onClose, onEdit }: { branchId: string
               {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDialog(null)} disabled={act.isPending}>{t("Not yet")}</Button>
-                <Button autoFocus disabled={act.isPending} onClick={() => act.mutate({ id: e.id, action: "post" }, { onSuccess: () => { setDialog(null); setDone(t("{entryNo} posted. Stock is updated.", { entryNo: e.entryNo })); }, onError: fail })}>{act.isPending ? t("Postingâ€¦") : t("Post and update stock")}</Button>
+                <Button autoFocus disabled={act.isPending} onClick={() => act.mutate({ id: e.id, action: "post" }, { onSuccess: () => { setDialog(null); setDone(t("{entryNo} posted. Stock is updated.", { entryNo: e.entryNo })); }, onError: fail })}>{act.isPending ? t("Posting…") : t("Post and update stock")}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -483,7 +483,7 @@ function ProductionDetails({ branchId, id, onClose, onEdit }: { branchId: string
               {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDialog(null)} disabled={removeDraft.isPending}>{t("Keep it")}</Button>
-                <Button variant="destructive" disabled={removeDraft.isPending} onClick={() => removeDraft.mutate(e.id, { onSuccess: onClose, onError: fail })}>{removeDraft.isPending ? t("Deletingâ€¦") : t("Delete draft")}</Button>
+                <Button variant="destructive" disabled={removeDraft.isPending} onClick={() => removeDraft.mutate(e.id, { onSuccess: onClose, onError: fail })}>{removeDraft.isPending ? t("Deleting…") : t("Delete draft")}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>

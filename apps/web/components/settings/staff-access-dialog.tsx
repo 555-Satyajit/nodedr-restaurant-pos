@@ -195,7 +195,7 @@ export function StaffAccessDialog({ member }: { member: StaffMember }) {
                 {changed.length === 0 ? t("No exceptions") : (changed.length === 1 ? t("{count} exception", { count: changed.length }) : t("{count} exceptions", { count: changed.length }))}
               </Badge>
               <Button onClick={onSave} disabled={save.isPending}>
-                {save.isPending ? t("Savingâ€¦") : t("Save access")}
+                {save.isPending ? t("Saving…") : t("Save access")}
               </Button>
             </DialogFooter>
           </>

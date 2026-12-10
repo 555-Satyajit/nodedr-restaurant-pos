@@ -65,11 +65,11 @@ export default function AreasPage() {
           {places.length === 0 && <span className="text-sm text-muted-foreground">{translate("No places yet. Add the dry store, fridge, freezer and so on to track what is where.")}</span>}
         </div>
         <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (name.trim()) act.create.mutate(name.trim(), { onSuccess: () => setName(""), onError: fail }); }}>
-          <Input aria-label={translate("New place")} list="place-list" className="max-w-56" placeholder={translate("Add a placeâ€¦")} value={name} onChange={(e) => setName(e.target.value)} />
+          <Input aria-label={translate("New place")} list="place-list" className="max-w-56" placeholder={translate("Add a place…")} value={name} onChange={(e) => setName(e.target.value)} />
           <datalist id="place-list">{missing.map((a) => (<option key={a} value={a} />))}</datalist>
           <Button type="submit" size="sm" variant="outline" disabled={!name.trim() || act.create.isPending}>{translate("Add place")}</Button>
         </form>
-        <p className="text-xs text-muted-foreground">{translate("An itemâ€™s total is still the one number sales, production and waste move. Each place says how much of it is there; what is not placed yet shows as Unassigned. Count a place under Stock take to fill it in.")}</p>
+        <p className="text-xs text-muted-foreground">{translate("An item’s total is still the one number sales, production and waste move. Each place says how much of it is there; what is not placed yet shows as Unassigned. Count a place under Stock take to fill it in.")}</p>
       </Card>
 
       {isLoading ? (
@@ -85,8 +85,8 @@ export default function AreasPage() {
                 <tr key={i.id} className="border-b border-border last:border-0">
                   <td className="px-3 py-2 font-medium">{i.name}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{fmt.quantity(i.total)} <span className="text-muted-foreground">{fmt.unit(i.unit)}</span></td>
-                  {places.map((p) => (<td key={p.id} className="px-3 py-2 text-right tabular-nums">{Number(i.levels[p.id]) ? i.levels[p.id] : <span className="text-muted-foreground">â€“</span>}</td>))}
-                  <td className={`px-3 py-2 text-right tabular-nums ${i.needsRecount ? "font-semibold text-destructive" : ""}`}>{i.needsRecount ? translate("Recount") : Number(i.unassigned) ? i.unassigned : <span className="text-muted-foreground">â€“</span>}</td>
+                  {places.map((p) => (<td key={p.id} className="px-3 py-2 text-right tabular-nums">{Number(i.levels[p.id]) ? i.levels[p.id] : <span className="text-muted-foreground">–</span>}</td>))}
+                  <td className={`px-3 py-2 text-right tabular-nums ${i.needsRecount ? "font-semibold text-destructive" : ""}`}>{i.needsRecount ? translate("Recount") : Number(i.unassigned) ? i.unassigned : <span className="text-muted-foreground">–</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -98,19 +98,19 @@ export default function AreasPage() {
         <section aria-label={translate("Recent moves")} className="flex flex-col gap-2">
           <h2 className="text-sm font-semibold">{translate("Recent moves")}</h2>
           <Card className="p-0"><ul className="divide-y divide-border text-sm">
-            {log.map((t) => (<li key={t.id} className="flex flex-wrap justify-between gap-2 px-4 py-2.5"><span><span className="font-medium">{t.item?.name}</span> {t.from} â†’ {t.to}</span><span className="text-muted-foreground tabular-nums">{fmt.quantity(t.quantity)} {fmt.unit(t.item?.unit)} Â· {t.by} Â· {new Date(t.createdAt).toLocaleString(fmt.localeTag)}</span></li>))}
+            {log.map((t) => (<li key={t.id} className="flex flex-wrap justify-between gap-2 px-4 py-2.5"><span><span className="font-medium">{t.item?.name}</span> {t.from} → {t.to}</span><span className="text-muted-foreground tabular-nums">{fmt.quantity(t.quantity)} {fmt.unit(t.item?.unit)} · {t.by} · {new Date(t.createdAt).toLocaleString(fmt.localeTag)}</span></li>))}
           </ul></Card>
         </section>
       )}
 
       <Dialog open={moving} onOpenChange={setMoving}>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader><DialogTitle>{translate("Move stock")}</DialogTitle><DialogDescription>{translate("From one place to another. The itemâ€™s total does not change.")}</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>{translate("Move stock")}</DialogTitle><DialogDescription>{translate("From one place to another. The item’s total does not change.")}</DialogDescription></DialogHeader>
           <div className="flex flex-col gap-3">
-            <select aria-label={translate("Item")} className={selectClass} value={item} onChange={(e) => { setItem(e.target.value); setUnit(""); }}><option value="">{translate("Choose itemâ€¦")}</option>{(stockItems ?? []).map((s) => (<option key={s.id} value={s.id}>{s.name}</option>))}</select>
+            <select aria-label={translate("Item")} className={selectClass} value={item} onChange={(e) => { setItem(e.target.value); setUnit(""); }}><option value="">{translate("Choose item…")}</option>{(stockItems ?? []).map((s) => (<option key={s.id} value={s.id}>{s.name}</option>))}</select>
             <div className="grid grid-cols-2 gap-2">
               <select aria-label={translate("From")} className={selectClass} value={from} onChange={(e) => setFrom(e.target.value)}><option value="">{translate("Unassigned")}</option>{places.map((p) => (<option key={p.id} value={p.id}>{p.name}</option>))}</select>
-              <select aria-label={translate("To")} className={selectClass} value={to} onChange={(e) => setTo(e.target.value)}><option value="">{translate("Toâ€¦")}</option>{places.filter((p) => p.id !== from).map((p) => (<option key={p.id} value={p.id}>{p.name}</option>))}</select>
+              <select aria-label={translate("To")} className={selectClass} value={to} onChange={(e) => setTo(e.target.value)}><option value="">{translate("To…")}</option>{places.filter((p) => p.id !== from).map((p) => (<option key={p.id} value={p.id}>{p.name}</option>))}</select>
             </div>
             <div className="grid grid-cols-[1fr_6rem] gap-2">
               <Input aria-label={translate("Quantity")} inputMode="decimal" placeholder={translate("Quantity")} value={qty} onChange={(e) => setQty(e.target.value)} />

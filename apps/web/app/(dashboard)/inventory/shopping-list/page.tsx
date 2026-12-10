@@ -39,7 +39,7 @@ export default function ShoppingListPage() {
             <ul className="divide-y divide-border text-sm">
               {expiring.map((e) => (
                 <li key={e.batchId} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-                  <span className="font-medium">{e.name}{e.storageLocation ? <span className="font-normal text-muted-foreground"> Â· {e.storageLocation}</span> : null}</span>
+                  <span className="font-medium">{e.name}{e.storageLocation ? <span className="font-normal text-muted-foreground"> · {e.storageLocation}</span> : null}</span>
                   <span className="flex items-center gap-2 tabular-nums">{fmt.quantity(e.quantity)} {fmt.unit(e.unit)}
                     <Badge variant={e.expired || e.daysLeft <= 1 ? "destructive" : "outline"}>{e.expired ? t("Expired") : e.daysLeft <= 0 ? t("Today") : (e.daysLeft === 1 ? t("{daysLeft} day", { daysLeft: e.daysLeft }) : t("{daysLeft} days", { daysLeft: e.daysLeft }))}</Badge></span>
                 </li>
@@ -64,8 +64,8 @@ export default function ShoppingListPage() {
               <ul className="divide-y divide-border text-sm">
                 {rows.map((r) => (
                   <li key={r.id} className="grid grid-cols-[1fr_auto] items-center gap-2 px-4 py-2.5">
-                    <span><span className="font-medium">{r.name}</span><span className="block text-xs text-muted-foreground">{t("{inStock} {unit} left", { inStock: r.inStock, unit: r.unit })}{r.daysLeft != null ? t(" (about {daysLeft} days at the recent pace)", { daysLeft: r.daysLeft }) : ""}{t(", minimum {minimum}, order up to {par}", { minimum: r.minimum, par: r.par })}{Number(r.onOrder) > 0 ? t(" Â· {onOrder} already on order", { onOrder: r.onOrder }) : ""}
-                      {r.supplier ? ` Â· ${r.supplier.name}` : ""}{r.storageLocation ? ` Â· ${r.storageLocation}` : ""}
+                    <span><span className="font-medium">{r.name}</span><span className="block text-xs text-muted-foreground">{t("{inStock} {unit} left", { inStock: r.inStock, unit: r.unit })}{r.daysLeft != null ? t(" (about {daysLeft} days at the recent pace)", { daysLeft: r.daysLeft }) : ""}{t(", minimum {minimum}, order up to {par}", { minimum: r.minimum, par: r.par })}{Number(r.onOrder) > 0 ? t(" · {onOrder} already on order", { onOrder: r.onOrder }) : ""}
+                      {r.supplier ? ` · ${r.supplier.name}` : ""}{r.storageLocation ? ` · ${r.storageLocation}` : ""}
                     </span></span>
                     <span className="text-right">
                       <span className="block text-base font-semibold tabular-nums">{fmt.quantity(r.toBuy)} {fmt.unit(r.unit)}</span>

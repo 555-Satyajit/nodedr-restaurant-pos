@@ -54,7 +54,7 @@ export default function RolesPage() {
           <div>
             <h2 className="text-[18px] font-medium text-foreground">{t("Roles & permissions")}</h2>
             <p className="text-sm text-muted-foreground">
-              {t("Seeded roles cover the common staff types. Create a custom role â€” a display screen, a valet, a host â€” with exactly the permissions it needs.")}
+              {t("Seeded roles cover the common staff types. Create a custom role — a display screen, a valet, a host — with exactly the permissions it needs.")}
             </p>
           </div>
           <Button size="sm" onClick={() => setCreateOpen(true)}>
@@ -93,7 +93,7 @@ export default function RolesPage() {
                   <TableCell className="text-muted-foreground">{t("{count} granted", { count: role.permissions.length })}</TableCell>
                   <TableCell className="text-right">
                     {role.isSystem ? (
-                      <span className="text-xs text-muted-foreground">â€”</span>
+                      <span className="text-xs text-muted-foreground">—</span>
                     ) : (
                       <div className="flex items-center justify-end gap-1">
                         <Button variant="ghost" size="sm" onClick={() => setEditingRole(role)}>

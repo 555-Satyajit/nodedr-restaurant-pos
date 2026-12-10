@@ -65,7 +65,7 @@ function reportCell(fmt: StaffFormat, value: string | number | null, column: str
   if (value && ["Day", "Status", "Method", "Reason", "Type"].includes(column)) return fmt.code(value.toUpperCase().replaceAll(" ", "_"));
   if (value && column === "Unit") return fmt.unit(value);
   if (value && column === "Paid by") return value.split(" + ").map(fmt.code).join(" + ");
-  return value ?? "â€”";
+  return value ?? "—";
 }
 
 export default function ReportsPage() {
@@ -153,7 +153,7 @@ export default function ReportsPage() {
             <Input aria-label={t("Report from date")} type="date" className="w-40" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} />
             <Input aria-label={t("Report to date")} type="date" className="w-40" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} />
             {data?.rowOrderIds && (
-              <Input aria-label={t("Find a bill")} placeholder={t("Find bill, customer, paymentâ€¦")} className="w-56" value={find} onChange={(e) => setFind(e.target.value)} />
+              <Input aria-label={t("Find a bill")} placeholder={t("Find bill, customer, payment…")} className="w-56" value={find} onChange={(e) => setFind(e.target.value)} />
             )}
             <Button variant="outline" size="sm" onClick={() => window.print()}>
               <Printer className="mr-2 h-4 w-4" /> {t("Print")}
@@ -179,7 +179,7 @@ export default function ReportsPage() {
             )}
             {key === "counts-variance" && (
               <p className="mb-3 max-w-4xl text-sm text-muted-foreground">
-                {t("Between the opening count (latest stock count on or before the start date) and the closing count (latest on or before the end date). Actual usage is what physically disappeared: opening + received âˆ’ sent back âˆ’ closing. An ingredient not counted at both ends shows a dash. Book usage and waste are what the ledger recorded; count corrections are the stock-take adjustments themselves.")}
+                {t("Between the opening count (latest stock count on or before the start date) and the closing count (latest on or before the end date). Actual usage is what physically disappeared: opening + received − sent back − closing. An ingredient not counted at both ends shows a dash. Book usage and waste are what the ledger recorded; count corrections are the stock-take adjustments themselves.")}
               </p>
             )}
             <p className="mb-3 hidden text-xs text-muted-foreground print:block">{t("{from} to {to}", { from: fmt.day(range.from), to: fmt.day(range.to) })}</p>
