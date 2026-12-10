@@ -189,9 +189,9 @@ export default function DashboardPage() {
                   )}
                 />
               </span>
-              {realtime === "live" ? "Live" : realtime === "connecting" ? "ConnectingÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦" : "Not updating"}
+              {realtime === "live" ? "Live" : realtime === "connecting" ? "ConnectingÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦" : "Not updating"}
             </span>
-            <span className="text-xs text-muted-foreground hidden sm:inline">Ãƒâ€šÃ‚Â· {today}</span>
+            <span className="text-xs text-muted-foreground hidden sm:inline">ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· {today}</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {greeting}
@@ -323,7 +323,7 @@ export default function DashboardPage() {
 
       <div {...slot("top", "charts", "grid grid-cols-1 items-start gap-4 lg:grid-cols-2")}>
         <TrendChart
-          title={`Revenue ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â last ${prefs.trendDays} days`}
+          title={`Revenue ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â last ${prefs.trendDays} days`}
           icon={TrendingUp}
           data={trends?.revenue ?? []}
           valueKey="amount"
@@ -333,14 +333,14 @@ export default function DashboardPage() {
           emptyMessage={`No paid orders in the last ${prefs.trendDays} days yet.`}
         />
         <TrendChart
-          title={`Food waste cost ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â last ${prefs.trendDays} days`}
+          title={`Food waste cost ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â last ${prefs.trendDays} days`}
           icon={Trash2}
           data={trends?.waste ?? []}
           valueKey="cost"
           color="var(--warning)"
           valueFormatter={(v) => formatCurrency(v)}
           isLoading={trendsLoading}
-          emptyMessage={`No waste logged in the last ${prefs.trendDays} days ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â nice.`}
+          emptyMessage={`No waste logged in the last ${prefs.trendDays} days ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â nice.`}
         />
       </div>
 
@@ -394,7 +394,7 @@ export default function DashboardPage() {
           </div>
           <div className="flex flex-col divide-y divide-border/60">
             {data?.recentOrders.length === 0 && (
-              <p className="py-4 text-xs text-muted-foreground">Ã¢â‚¬â€</p>
+              <p className="py-4 text-xs text-muted-foreground">ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â</p>
             )}
             {data?.recentOrders.map((order) => {
               const isOnline = ONLINE_ORDER_TYPES.has(order.type);
@@ -492,11 +492,11 @@ export default function DashboardPage() {
   );
 }
 
-// Online orders waiting for a decision ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â shown on top so they can't be missed.
+// Online orders waiting for a decision ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â shown on top so they can't be missed.
 function PendingOrdersBanner({ branchId }: { branchId: string | null }) {
   const { data } = useManagedOrders(branchId, "pending");
-  if (!data || data.length === 0) return null;
   const { t } = useI18n();
+  if (!data || data.length === 0) return null;
   return (
     <Card className="flex flex-col gap-3.5 border-primary/40 bg-primary/5 p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between rounded-2xl shadow-2xs">
       <div className="flex items-center gap-3">
